@@ -13,8 +13,8 @@ export const vi = {
   },
   hero: {
     name: "Nguyễn Huỳnh",
-    title: "Lập trình viên Fullstack",
-    description: "4 năm kinh nghiệm chuyên về React.js, Next.js, Node.js và NestJS.\nXây dựng ứng dụng web có khả năng mở rộng với công nghệ hiện đại và thực hành tốt nhất.",
+    title: "Lập trình viên Full-stack Senior",
+    description: "5 năm kinh nghiệm chuyên về React.js, Next.js, Node.js và NestJS.\nXây dựng ứng dụng web có khả năng mở rộng với công nghệ hiện đại và thực hành tốt nhất.",
     email: "nghuynh.dev@gmail.com",
     phone: "+84 327 514 700",
     location: "Thành phố Hồ Chí Minh, Việt Nam"
@@ -23,7 +23,7 @@ export const vi = {
     title: "Kinh nghiệm làm việc",
     hyperpush: {
       company: "Accenture",
-      position: "Lập trình viên Full-stack",
+      position: "Lập trình viên Full-stack Senior",
       duration: "05/2025 – Hiện tại",
       description: [
         "Thiết kế hệ thống quét dữ liệu phân tán trên Kubernetes: worker chạy bằng KEDA ScaledJob, tự scale theo độ dài Redis queue; giới hạn concurrency toàn hệ thống qua Redis để không vượt rate limit của bên thứ ba",
@@ -142,7 +142,7 @@ export const vi = {
     title: "Tổng quan", 
     subtitle: "Khám phá hành trình, kỹ năng và đam mê tạo ra những giải pháp sáng tạo của tôi",
     aboutTitle: "Về tôi",
-    aboutDescription: "Tôi là Nguyễn Huỳnh (Huynh Nguyen), lập trình viên full stack với chuyên môn về các công nghệ web hiện đại. Tôi yêu thích tạo ra những giải pháp sáng tạo tạo ra sự khác biệt trong cuộc sống của mọi người.",
+    aboutDescription: "Tôi là Nguyễn Huỳnh (Huynh Nguyen), lập trình viên full stack senior với chuyên môn về các công nghệ web hiện đại. Tôi yêu thích tạo ra những giải pháp sáng tạo tạo ra sự khác biệt trong cuộc sống của mọi người.",
     missionTitle: "Sứ mệnh của tôi",
     missionDescription: "Tận dụng công nghệ để giải quyết các vấn đề thực tế và tạo ra những trải nghiệm có ý nghĩa thông qua code sạch, hiệu quả và có khả năng mở rộng.",
     approachTitle: "Phương pháp của tôi", 

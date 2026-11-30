@@ -2,9 +2,9 @@ import type { Metadata } from 'next'
 import HomePage, { homeAlternates } from '@/components/HomePage'
 import { HOME_URLS } from '@/lib/blog-i18n'
 
-const TITLE = 'Nguyễn Huỳnh (Huynh Nguyen) - Lập trình viên Full Stack'
+const TITLE = 'Nguyễn Huỳnh (Huynh Nguyen) Portfolio - Lập trình viên Full Stack Senior'
 const DESCRIPTION =
-  'Nguyễn Huỳnh (Huynh Nguyen), lập trình viên Full Stack tại TP. Hồ Chí Minh với 4 năm xây dựng ứng dụng web bằng React.js, Next.js và NestJS.'
+  'Portfolio của Nguyễn Huỳnh (Huynh Nguyen), lập trình viên Full Stack Senior tại TP. Hồ Chí Minh với 5 năm xây dựng ứng dụng web bằng React.js, Next.js và NestJS.'
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },

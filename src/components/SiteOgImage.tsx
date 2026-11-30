@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og'
 
-export const siteOgAlt = 'Nguyen Huynh - Full Stack Developer'
+export const siteOgAlt = 'Nguyen Huynh - Senior Full Stack Developer'
 export const siteOgSize = { width: 1200, height: 630 }
 
 /** Default social image, used by the opengraph-image route of each root layout. */
@@ -20,7 +20,7 @@ export default function renderSiteOgImage() {
         }}
       >
         <div style={{ fontSize: 88, fontWeight: 700 }}>Nguyen Huynh</div>
-        <div style={{ fontSize: 48, color: '#3b9dff', marginTop: 16 }}>Full Stack Developer</div>
+        <div style={{ fontSize: 48, color: '#3b9dff', marginTop: 16 }}>Senior Full Stack Developer</div>
         <div style={{ fontSize: 32, color: '#c7ccd6', marginTop: 48 }}>
           React.js · Next.js · Node.js · NestJS · TypeScript
         </div>

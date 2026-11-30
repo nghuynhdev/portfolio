@@ -24,7 +24,8 @@ const socials = [
 
 const footerText = {
   vi: {
-    tagline: 'Nguyễn Huỳnh — Full Stack Developer tại TP.HCM. React.js, Next.js, Node.js, NestJS.',
+    taglineName: 'Nguyễn Huỳnh',
+    tagline: ' — Senior Full Stack Developer tại TP.HCM. React.js, Next.js, Node.js, NestJS.',
     linksLabel: 'Liên kết nhanh',
     links: 'Liên kết',
     connect: 'Kết nối',
@@ -33,7 +34,8 @@ const footerText = {
     contact: 'Liên hệ',
   },
   en: {
-    tagline: 'Nguyen Huynh — Full Stack Developer in Ho Chi Minh City. React.js, Next.js, Node.js, NestJS.',
+    taglineName: 'Nguyen Huynh',
+    tagline: ' — Senior Full Stack Developer in Ho Chi Minh City. React.js, Next.js, Node.js, NestJS.',
     linksLabel: 'Quick links',
     links: 'Links',
     connect: 'Connect',
@@ -66,6 +68,12 @@ export default function Footer() {
               Huynh.
             </Link>
             <p className="mt-3 text-sm leading-relaxed text-gray-600 dark:text-gray-400">
+              <Link
+                href={homeUrl(language)}
+                className="font-semibold text-gray-800 dark:text-white hover:text-accent transition-colors"
+              >
+                <strong>{f.taglineName}</strong>
+              </Link>
               {f.tagline}
             </p>
           </div>

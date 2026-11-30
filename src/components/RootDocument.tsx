@@ -31,8 +31,8 @@ const inter = Inter({
 })
 
 const SITE_URL = 'https://www.huynhnguyen.info.vn'
-const SITE_TITLE = 'Nguyễn Huỳnh (Huynh Nguyen) - Full Stack Developer'
-const SITE_DESCRIPTION = 'Nguyễn Huỳnh (Huynh Nguyen), Full Stack Developer in Ho Chi Minh City with 4 years building web apps in React.js, Next.js and NestJS.'
+const SITE_TITLE = 'Nguyễn Huỳnh (Huynh Nguyen) Portfolio - Senior Full Stack Developer'
+const SITE_DESCRIPTION = 'Portfolio of Nguyễn Huỳnh (Huynh Nguyen), Senior Full Stack Developer in Ho Chi Minh City with 5 years building web apps in React.js, Next.js and NestJS.'
 const NAME_VARIANTS = ['Nguyễn Huỳnh', 'Huỳnh Nguyễn', 'Huynh Nguyen', 'Huynhnguyen', 'Huỳnh', 'Huynh']
 
 export const siteViewport: Viewport = {
@@ -48,7 +48,17 @@ export const siteMetadata: Metadata = {
   description: SITE_DESCRIPTION,
   keywords: [
     'Nguyen Huynh',
+    'Huynh Nguyen',
+    'Nguyễn Huỳnh',
+    'Huỳnh Nguyễn',
+    'Huynh portfolio',
+    'Huynh Nguyen portfolio',
+    'Nguyen Huynh portfolio',
+    'Huỳnh Nguyễn portfolio',
+    'Nguyễn Huỳnh portfolio',
+    'Huynh developer portfolio',
     'Huynh.',
+    'Senior Full Stack Developer',
     'Full Stack Developer',
     'React.js Developer',
     'Next.js Developer', 
@@ -124,7 +134,7 @@ export default function RootDocument({
     '@id': `${SITE_URL}/#person`,
     name: 'Nguyen Huynh',
     alternateName: NAME_VARIANTS,
-    description: 'Full Stack Developer with 4 years of experience specializing in React.js, Next.js, Node.js, and NestJS',
+    description: 'Senior Full Stack Developer with 5 years of experience specializing in React.js, Next.js, Node.js, and NestJS',
     url: SITE_URL,
     image: `${SITE_URL}/assets/images/avt-v2.webp`,
     sameAs: [
@@ -132,7 +142,7 @@ export default function RootDocument({
       'https://github.com/nghuynhdev',
       'https://www.linkedin.com/in/nghuynhdev/'
     ],
-    jobTitle: 'Full Stack Developer',
+    jobTitle: 'Senior Full Stack Developer',
     worksFor: {
       '@type': 'Organization',
       name: 'Accenture'

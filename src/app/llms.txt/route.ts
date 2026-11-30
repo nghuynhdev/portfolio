@@ -17,7 +17,7 @@ function postList(lang: BlogLang): string {
 export function GET() {
   const body = `# Nguyễn Huỳnh (Huynh Nguyen)
 
-> Portfolio and technical blog of Nguyễn Huỳnh, a Full Stack Developer in Ho Chi Minh City, Vietnam (React.js, Next.js, Node.js, NestJS). The blog covers practical AI for developers (LLMs, RAG, AI agents, MCP, Claude Code) and web technology. Every article exists in Vietnamese and English.
+> Portfolio and technical blog of Nguyễn Huỳnh, a Senior Full Stack Developer in Ho Chi Minh City, Vietnam (React.js, Next.js, Node.js, NestJS). The blog covers practical AI for developers (LLMs, RAG, AI agents, MCP, Claude Code) and web technology. Every article exists in Vietnamese and English.
 
 ## Site
 

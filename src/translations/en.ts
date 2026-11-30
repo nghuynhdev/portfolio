@@ -13,8 +13,8 @@ export const en = {
   },
   hero: {
     name: "Nguyen Huynh",
-    title: "Fullstack Developer",
-    description: "4 years of experience specializing in React.js, Next.js, Node.js, and NestJS.\nBuilding scalable web applications with modern technologies and best practices.",
+    title: "Senior Full-stack Developer",
+    description: "5 years of experience specializing in React.js, Next.js, Node.js, and NestJS.\nBuilding scalable web applications with modern technologies and best practices.",
     email: "nghuynh.dev@gmail.com",
     phone: "+84 327 514 700",
     location: "Ho Chi Minh, Vietnam"
@@ -23,7 +23,7 @@ export const en = {
     title: "Work Experience",
     hyperpush: {
       company: "Accenture",
-      position: "Full-stack Developer",
+      position: "Senior Full-stack Developer",
       duration: "05/2025 – Present",
       description: [
         "Designed a distributed scanning system on Kubernetes: KEDA ScaledJob workers scale with Redis queue length, and system-wide concurrency limits in Redis keep it within third-party rate limits",
@@ -142,7 +142,7 @@ export const en = {
     title: "Overview",
     subtitle: "Discover my journey, skills, and passion for creating innovative solutions",
     aboutTitle: "About Me",
-    aboutDescription: "I'm Nguyễn Huỳnh, also written Nguyen Huynh or Huynh Nguyen, a full stack developer with expertise in modern web technologies. I love creating innovative solutions that make a difference in people's lives.",
+    aboutDescription: "I'm Nguyễn Huỳnh, also written Nguyen Huynh or Huynh Nguyen, a senior full stack developer with expertise in modern web technologies. I love creating innovative solutions that make a difference in people's lives.",
     missionTitle: "My Mission",
     missionDescription: "To leverage technology to solve real-world problems and create meaningful experiences through clean, efficient, and scalable code.",
     approachTitle: "My Approach",

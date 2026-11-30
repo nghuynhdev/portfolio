@@ -4,6 +4,17 @@ import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
 import { useLanguage } from '@/contexts/LanguageContext'
 
+// Name variants and job title rendered as <strong> so they stand out to readers and crawlers.
+const EMPHASIS = /(Nguyễn Huỳnh|Nguyen Huynh|Huynh Nguyen|lập trình viên full stack senior|senior full stack developer)/i
+
+function emphasize(text: string) {
+  return text.split(EMPHASIS).map((part, i) =>
+    i % 2 === 1
+      ? <strong key={i} className="font-semibold text-gray-800 dark:text-white">{part}</strong>
+      : part
+  )
+}
+
 export default function Overview() {
   const { t } = useLanguage()
   const ref = useRef(null)
@@ -46,7 +57,7 @@ export default function Overview() {
   ]
 
   const stats = [
-    { value: "4+", label: t.overview.yearsExperience, color: "text-accent" },
+    { value: "5+", label: t.overview.yearsExperience, color: "text-accent" },
     { value: "20+", label: t.overview.projectsCompleted, color: "text-emerald-700 dark:text-emerald-400" },
     { value: "10+", label: t.overview.technologies, color: "text-purple-600 dark:text-purple-400" },
   ]
@@ -91,7 +102,7 @@ export default function Overview() {
                     </div>
                     <h3 className="text-2xl font-bold text-gray-800 dark:text-white">{card.title}</h3>
                   </div>
-                  <p className="text-gray-600 dark:text-gray-300 leading-relaxed">{card.description}</p>
+                  <p className="text-gray-600 dark:text-gray-300 leading-relaxed">{emphasize(card.description)}</p>
                 </motion.div>
               ))}
             </div>
