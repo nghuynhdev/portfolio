@@ -47,7 +47,7 @@ export default function Skills() {
       title: t.skills.mobile,
       skills: [
         { name: "React Native", level: 75 },
-        { name: "Telegram Bots", level: 80 },
+        { name: "Chatbots", level: 80 },
         { name: "Browser Extensions", level: 75 },
         { name: "Performance Optimization", level: 80 },
         { name: "Testing", level: 70 },

@@ -17,7 +17,7 @@ export default function Experience() {
     },
     {
       key: 'okvip',
-      technologies: ["React.js", "Next.js", "Node.js", "NestJS", "Telegram API"]
+      technologies: ["React.js", "Next.js", "Node.js", "NestJS", "Redis"]
     },
     {
       key: 'nashtech',

@@ -26,10 +26,12 @@ export const vi = {
       position: "Lập trình viên Full-stack",
       duration: "05/2025 – Hiện tại",
       description: [
-        "Phát triển công cụ nội bộ tích hợp Telegram và Signal API để nhận thông báo thời gian thực, hỗ trợ và nâng cao hiệu suất vận hành đội nhóm",
-        "Xây dựng giao diện frontend hiện đại, tối ưu SEO với React.js, Next.js; thiết kế kiến trúc module độc lập có thể nhúng vào website bên thứ ba",
-        "Triển khai Kubernetes horizontal pod scaling cho tác vụ cào dữ liệu và xử lý song song phân tán trên quy mô lớn",
-        "Tối ưu backend với Redis caching; phát triển browser extension và tích hợp API bên thứ ba trên nhiều nền tảng"
+        "Thiết kế hệ thống quét dữ liệu phân tán trên Kubernetes: worker chạy bằng KEDA ScaledJob, tự scale theo độ dài Redis queue; giới hạn concurrency toàn hệ thống qua Redis để không vượt rate limit của bên thứ ba",
+        "Xây dựng widget live chat nhúng vào website bên thứ ba bằng một thẻ script, cách ly CSS bằng Shadow DOM, realtime qua Socket.IO + Redis adapter để chạy nhiều instance",
+        "Xây dựng Notification Hub (NestJS, PostgreSQL): kiểm tra tracking link và domain theo lịch, gửi cảnh báo đúng team qua chat bot, cung cấp push API cho các dự án khác",
+        "Phát triển backend GraphQL realtime cho nền tảng livestream (NestJS, Redis Pub/Sub, Bull queue, S3)",
+        "Phát triển nền tảng dữ liệu trực tiếp bằng Next.js: cập nhật kết quả realtime, thống kê, bảng xếp hạng và tính năng dự đoán bằng AI",
+        "Xây dựng frontend Next.js tối ưu SEO/PageSpeed có phát video HLS, cùng các trang CMS bằng React + Vite"
       ]
     },
     okvip: {
@@ -37,11 +39,11 @@ export const vi = {
       position: "Lập trình viên Full-stack",
       duration: "04/2024 - 05/2025",
       description: [
-        "Thiết kế, xây dựng và bảo trì các công cụ nội bộ, trang web marketing thương hiệu và các nền tảng kỹ thuật số khác",
-        "Phát triển các dự án liên quan đến livestream, nền tảng xổ số, streaming phim và chatbot Telegram",
-        "Thường xuyên đóng góp như một thành viên chính trong dự án",
-        "Chuyên về React.js, Next.js, Node.js và NestJS",
-        "Tối ưu hóa hiệu suất và nâng cao khả năng mở rộng hệ thống"
+        "Phát triển nền tảng dữ liệu trực tiếp bằng Next.js: cập nhật kết quả realtime, thống kê, bảng xếp hạng và tính năng dự đoán bằng AI",
+        "Phát triển backend Node.js đồng bộ dữ liệu từ API bên thứ ba qua hàng chục job định kỳ, cache bằng Redis, lưu MySQL, đẩy thông báo qua Firebase",
+        "Xây dựng frontend livestream bằng React + Vite với trình phát video HLS",
+        "Tham gia phát triển nền tảng video theo yêu cầu (VOD) và chatbot tự động",
+        "Thường xuyên đóng góp với vai trò thành viên chủ chốt (key member) trong các dự án"
       ]
     },
     nashtech: {
@@ -49,9 +51,9 @@ export const vi = {
       position: "Lập trình viên Full-stack",
       duration: "03/2022 – 04/2024",
       description: [
-        "Phát triển và bảo trì các dự án outsourcing cho khách hàng quốc tế",
-        "Chuyên về React.js, Laravel và CMS dựa trên PHP (Moodle)",
-        "Tối ưu hóa hiệu suất và nâng cao khả năng mở rộng hệ thống"
+        "Phát triển và bảo trì sản phẩm cho khách hàng quốc tế trong mô hình outsourcing, phối hợp trực tiếp với đội ngũ phía khách hàng",
+        "Xây dựng ứng dụng web với React.js và Laravel; tùy biến, mở rộng hệ thống quản lý học tập Moodle theo nghiệp vụ riêng của khách hàng",
+        "Cải thiện hiệu năng và khả năng mở rộng của hệ thống, giúp sản phẩm vận hành ổn định khi lượng người dùng tăng"
       ]
     }
   },

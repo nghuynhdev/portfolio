@@ -26,10 +26,12 @@ export const en = {
       position: "Full-stack Developer",
       duration: "05/2025 – Present",
       description: [
-        "Developed internal tools integrating Telegram and Signal APIs for real-time notifications, boosting team operational efficiency",
-        "Built modern, SEO-optimized frontend interfaces with React.js and Next.js; architected self-contained modular systems embeddable into third-party websites",
-        "Implemented Kubernetes horizontal pod scaling for large-scale data crawling and parallel distributed processing",
-        "Scaled backend services with Redis caching; developed browser extensions and integrated third-party APIs across platforms"
+        "Designed a distributed scanning system on Kubernetes: KEDA ScaledJob workers scale with Redis queue length, and system-wide concurrency limits in Redis keep it within third-party rate limits",
+        "Built a live chat widget that third-party sites embed with a single script tag, isolated with Shadow DOM, with real-time messaging over Socket.IO and a Redis adapter for multi-instance scaling",
+        "Built a notification hub (NestJS, PostgreSQL) that runs scheduled tracking-link and domain checks, routes alerts to the right team via chat bot, and exposes a push API for other projects",
+        "Developed a real-time GraphQL backend for a livestreaming platform (NestJS, Redis Pub/Sub, Bull queues, S3)",
+        "Developed a live data platform in Next.js with real-time results, statistics, rankings, and AI-powered predictions",
+        "Built SEO- and PageSpeed-optimized Next.js frontends with HLS playback, plus React + Vite admin CMSs"
       ]
     },
     okvip: {
@@ -37,11 +39,11 @@ export const en = {
       position: "Full-stack Developer",
       duration: "04/2024 - 05/2025",
       description: [
-        "Designed, built, and maintained internal tools, branded marketing websites, and various digital platforms",
-        "Developed projects related to livestreaming, lottery platforms, movie streaming, and Telegram chatbots",
-        "Frequently contributed as a key member in project",
-        "Specialized in React.js, Next.js, Node.js, and NestJS",
-        "Optimized performance and enhanced system scalability"
+        "Developed a live data platform in Next.js with real-time results, statistics, rankings, and AI-powered predictions",
+        "Developed a Node.js backend that syncs data from third-party APIs through dozens of scheduled jobs, with Redis caching, MySQL storage, and Firebase push notifications",
+        "Built a livestreaming frontend in React + Vite with HLS video playback",
+        "Contributed to a video-on-demand (VOD) platform and automated chatbots",
+        "Regularly contributed as a key member of project teams"
       ]
     },
     nashtech: {
@@ -49,9 +51,9 @@ export const en = {
       position: "Full-stack Developer",
       duration: "03/2022 – 04/2024",
       description: [
-        "Developed and maintained outsourcing projects for international clients",
-        "Specialized in React.js, Laravel, and PHP-based CMS (Moodle)",
-        "Optimized performance and enhanced system scalability"
+        "Developed and maintained products for international clients in an outsourcing model, working directly with client-side teams",
+        "Built web applications with React.js and Laravel; customized and extended the Moodle learning management system to fit each client's business needs",
+        "Improved system performance and scalability so products stayed stable as user numbers grew"
       ]
     }
   },
