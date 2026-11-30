@@ -14,27 +14,25 @@ cover: /images/blog/04-rag-tu-a-z-cho-dev-js-v2.webp
 
 **RAG (Retrieval-Augmented Generation) is a technique that lets an LLM answer from your own documents: before asking the model, the system finds the few most relevant passages and adds them to the prompt as context.** The model then answers from your private, up-to-date data without being retrained.
 
-The eternal question when building a company chatbot: "how do I make it answer based on our internal documents?". Many people's first instinct is to stuff every document into the prompt. Try it and two problems show up immediately: the documents are longer than the [context window](https://platform.claude.com/docs/en/build-with-claude/context-windows), and every question resends a mountain of text, which is slow and burns money.
+Build a chatbot for a company and you will almost always be asked to make it answer from the internal documents. Many people's first instinct is to stuff every document into the prompt. Try it and two problems show up immediately: the documents are longer than the [context window](https://platform.claude.com/docs/en/build-with-claude/context-windows), and every question resends a mountain of text, which is slow and burns money.
 
-The right answer is RAG. It sounds grand, but the model doesn't need to remember all your documents; it only needs to read the right excerpt you hand it.
+The right approach is RAG. The name sounds grand, but the idea is simple: the model doesn't need to remember all your documents, only to read the right excerpt you hand it.
 
 ## A recap from the first post: embeddings
 
-RAG is built on [embeddings](https://platform.claude.com/docs/en/build-with-claude/embeddings). As covered in [how LLMs work](/ai-for-devs/llm-hoat-dong-the-nao-cho-dev), an embedding turns a piece of text into a vector (a list of numbers), and two passages with **similar meaning** have vectors that are **close together**. That lets us search by *meaning* rather than exact keywords — a user asking "how do I get my money back" still finds the passage titled "refund policy".
+RAG is built on [embeddings](https://platform.claude.com/docs/en/build-with-claude/embeddings). As covered in [how LLMs work](/ai-for-devs/llm-hoat-dong-the-nao-cho-dev), an embedding turns a piece of text into a vector (a list of numbers), and two passages with similar meaning have vectors that are close together. That lets us search by meaning rather than exact keywords: a user asking "how do I get my money back" still finds the passage titled "refund policy".
 
 ## The RAG flow has two phases
 
-**Phase 1 — Indexing (done once, or whenever the documents change):**
+**Phase 1: indexing** (done once, or whenever the documents change)
 1. Split documents into small pieces (chunks).
 2. Compute an embedding for each chunk.
 3. Store chunk + vector in a vector store.
 
-**Phase 2 — Querying (every time a user asks):**
+**Phase 2: querying** (every time a user asks)
 1. Compute the embedding of the question.
 2. Find the few chunks whose vectors are closest.
 3. Paste those chunks into the prompt and ask the model.
-
-That's it. Now for the code.
 
 ## Indexing: split and embed
 
@@ -97,22 +95,22 @@ async function ask(question: string) {
 }
 ```
 
-Notice the `instructions`: they force the model to stick to the context and give it permission to say "I don't know". This is the single strongest lever against hallucination — far better for it to admit it doesn't know than to invent a company policy that doesn't exist.
+The `instructions` force the model to stick to the context and give it permission to say "I don't know". This does more against hallucination than anything else here. It is far better for it to admit it doesn't know than to invent a company policy that doesn't exist.
 
 ## What actually decides quality (and is often done sloppily)
 
 Getting RAG to *run* takes an afternoon. Whether it runs *well* comes down to these points:
 
 - **Chunking.** Too small and you lose context; too large and you add noise and tokens. Splitting by structure (headings, paragraphs) beats blindly splitting by character count. Use overlap so sentences aren't cut between two chunks.
-- **How many chunks to retrieve (top-k).** Too few and information is missing; too many and the model's attention is diluted and the call gets expensive. Three to six is usually reasonable — measure it.
+- **How many chunks to retrieve (top-k).** Too few and information is missing; too many and the model's attention is diluted and the call gets expensive. Three to six is usually reasonable, but measure it.
 - **Source document quality.** Garbage in, garbage out. Scanned PDFs, broken tables and duplicated content all drag quality down.
 - **Citations.** Store an id or path with each chunk and have the model return its "sources" so users can verify. It builds trust and makes debugging much easier when an answer is wrong.
 - **Evaluation.** Build a set of questions with known correct answers, and rerun it every time you change chunking or top-k to see whether things got better or worse. I have a separate post on [evals](/ai-for-devs/evals-do-chat-luong-llm).
 
 ## When to use RAG, and when not to
 
-RAG fits when knowledge changes often (documentation, products, prices) and you need answers grounded in sources. If you only need the model to be good at a general skill (writing, translating), you don't need RAG. And don't confuse RAG with "teaching" the model new knowledge — the model learns nothing; you are just handing it documents to read at question time.
+RAG fits when knowledge changes often (documentation, products, prices) and you need answers grounded in sources. If you only need the model to be good at a general skill (writing, translating), you don't need RAG. RAG also doesn't "teach" the model new knowledge. The model learns nothing; you are just handing it documents to read at question time.
 
-Once you see it as "go find, then paste into the prompt", RAG stops looking like magic. It is a search problem plus some data discipline — very much a developer's kind of problem. When the basic version works, the next step is [production RAG: ingestion, hybrid search and reranking](/ai-for-devs/rag-production-tu-ingestion-den-hybrid-search).
+Seen as "go find, then paste into the prompt", RAG is a search problem plus some data discipline, the kind of work developers already know. When the basic version works, the next step is [production RAG: ingestion, hybrid search and reranking](/ai-for-devs/rag-production-tu-ingestion-den-hybrid-search).
 
 Have a question about RAG for your project? Feel free to [get in touch](/#contact).

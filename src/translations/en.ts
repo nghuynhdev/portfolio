@@ -14,7 +14,7 @@ export const en = {
   hero: {
     name: "Nguyen Huynh",
     title: "Senior Full-stack Developer",
-    description: "5 years of experience specializing in React.js, Next.js, Node.js, and NestJS.\nBuilding scalable web applications with modern technologies and best practices.",
+    description: "5 years of experience with React.js, Next.js, Node.js and NestJS.\nI build web apps end to end, from the interface to the APIs, queues and infrastructure behind it.",
     email: "nghuynh.dev@gmail.com",
     phone: "+84 327 514 700",
     location: "Ho Chi Minh, Vietnam"
@@ -35,7 +35,7 @@ export const en = {
       ]
     },
     okvip: {
-      company: "Asia Digital",
+      company: "Growza",
       position: "Full-stack Developer",
       duration: "04/2024 - 05/2025",
       description: [
@@ -66,15 +66,15 @@ export const en = {
     coreStrengths: "Core Strengths",
     performance: {
       title: "Performance Optimization",
-      description: "Expert in optimizing web applications for better performance and scalability"
+      description: "Making web apps faster and able to handle more users"
     },
     cleanCode: {
       title: "Clean Code",
-      description: "Passionate about writing clean, maintainable code following best practices"
+      description: "Writing code the next person can read and change without fear"
     },
     teamwork: {
       title: "Team Collaboration",
-      description: "Strong teamwork and collaboration skills with quick adaptability"
+      description: "Works well in a team and settles into new projects quickly"
     }
   },
   education: {
@@ -84,20 +84,20 @@ export const en = {
     accomplishmentsTitle: "Key Accomplishments",
     degree: "Bachelor of Software Technology",
     university: "Post and Telecommunication Institute of Technology University",
-    degreeDescription: "Major in Software Technology with focus on modern web development, database systems, and software engineering principles.",
+    degreeDescription: "Major in Software Technology, with coursework in web development, database systems and software engineering.",
     hackathon: {
       title: "HACKATHON - In Devs We Trust",
       company: "Nashtech Vietnam",
-      description: "Programming algorithm contest with team competition format. Competed against multiple teams with ranking based on total points scored."
+      description: "A team algorithm contest. Teams were ranked by total points scored."
     },
     accomplishments: {
       quickLearner: {
         title: "Quick Learner",
-        description: "High adaptability with ability to quickly master new technologies and frameworks"
+        description: "Picks up new technologies and frameworks quickly"
       },
       timeManagement: {
         title: "Time Management",
-        description: "Skilled in time estimation and project planning with consistent delivery"
+        description: "Estimates work realistically and delivers on schedule"
       },
       international: {
         title: "International Experience",
@@ -105,7 +105,7 @@ export const en = {
       },
       performance: {
         title: "Performance Focus",
-        description: "Passionate about clean code, best practices, and performance optimization"
+        description: "Cares about readable code and fast software"
       }
     }
   },
@@ -114,7 +114,7 @@ export const en = {
     locationLabel: "Location",
     title: "Get In Touch",
     subtitle: "Let's Connect",
-    description: "I'm always interested in new opportunities and collaborations. Whether you have a project in mind or just want to say hello, feel free to reach out!",
+    description: "I'm open to new roles and collaborations. If you have a project in mind, or just want to say hello, send me a message.",
     form: {
       title: "Send a Message",
       name: "Your Name",
@@ -130,7 +130,7 @@ export const en = {
     },
     availability: {
       title: "Currently Available",
-      description: "Open to full-time opportunities, freelance projects, and consulting work. Specializing in React.js, Next.js, Node.js, and NestJS development."
+      description: "Open to full-time roles, freelance projects and consulting, mostly React.js, Next.js, Node.js and NestJS work."
     },
     footer: "<b>© 2026</b> Website designed and developed by <b>Huynh.</b>"
   },
@@ -140,24 +140,24 @@ export const en = {
     projectsCompleted: "Projects Completed",
     technologies: "Technologies",
     title: "Overview",
-    subtitle: "Discover my journey, skills, and passion for creating innovative solutions",
+    subtitle: "A short introduction to who I am and how I work",
     aboutTitle: "About Me",
-    aboutDescription: "I'm Nguyễn Huỳnh, also written Nguyen Huynh or Huynh Nguyen, a senior full stack developer with expertise in modern web technologies. I love creating innovative solutions that make a difference in people's lives.",
+    aboutDescription: "I'm Nguyễn Huỳnh, also written Nguyen Huynh or Huynh Nguyen, a senior full stack developer working with modern web technologies. I like building products that solve a real problem for the people who use them.",
     missionTitle: "My Mission",
-    missionDescription: "To leverage technology to solve real-world problems and create meaningful experiences through clean, efficient, and scalable code.",
+    missionDescription: "To solve real problems with software, using code that stays clean and fast as the product grows.",
     approachTitle: "My Approach",
-    approachDescription: "I believe in continuous learning, attention to detail, and collaborative problem-solving to deliver high-quality solutions."
+    approachDescription: "I keep learning and pay attention to details. When a problem is hard, I would rather work it out with the team."
   },
   latestPosts: {
     eyebrow: "Blog",
     title: "Latest articles",
-    subtitle: "Practical notes on web tech and building products with AI — React, Next.js, LLMs, RAG and Claude Code.",
+    subtitle: "Practical notes on web development and building products with AI: React, Next.js, LLMs, RAG and Claude Code.",
     viewAll: "View all articles",
     readMore: "Read"
   },
   portfolio: {
     title: "Portfolio & Projects",
-    subtitle: "A showcase of my recent work and personal projects",
+    subtitle: "Recent work and personal projects",
     addProject: "Add New Project",
     featured: "Featured Projects",
     otherProjects: "Other Projects",

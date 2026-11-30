@@ -12,11 +12,9 @@ cover: /images/blog/12-context-engineering-va-memory-v2.webp
 
 # Context Engineering: Helping AI Remember the Right Things at the Right Time
 
-**Context engineering is designing what goes into the context window on each model call: instructions, task state, conversation history, memory and tool evidence.** The prompt is only one part of it. The goal is for the model to have exactly the information it needs for the next step, nothing missing and nothing extra.
+Context engineering is designing what goes into the context window on each model call: instructions, task state, conversation history, memory and tool evidence. The prompt is only one part of it. The goal is for the model to have exactly the information it needs for the next step, nothing missing and nothing extra.
 
-A long chat can contain the original request, three changes of mind, old error logs and a tool that returned thousands of lines. Resending all of it is expensive; dropping the earliest messages can lose an important constraint. The practical problem is choosing what information the model needs for its next step.
-
-Choosing that information turn by turn is the job of context engineering.
+A long chat can contain the original request, three changes of mind, old error logs and a tool that returned thousands of lines. Resending all of it is expensive; dropping the earliest messages can lose an important constraint. On every turn, the work is picking out what the model needs for its next step.
 
 ## Separate three things that all get called "memory"
 
@@ -57,7 +55,7 @@ The inputs are [measured token](https://platform.claude.com/docs/en/build-with-c
 
 A good summary must keep "the customer chose option B and has not allowed sending the email", not just "options were discussed". A state template might include the goal, decisions, constraints, completed steps, open questions and source IDs.
 
-A model-written summary can still be wrong. Keep the original history in a controlled store, along with which messages the summary covers. State with consequences — approvals, amounts, access rights — should come from your application's structured data. A summary sentence must never create permission to act.
+A model-written summary can still be wrong. Keep the original history in a controlled store, along with which messages the summary covers. State with consequences, such as approvals, amounts and access rights, should come from your application's structured data. A summary sentence must never create permission to act.
 
 When compacting history, keep tool call and tool result pairs intact as the API requires. Cutting a pair in half can make the request invalid or mislead the model about what happened.
 

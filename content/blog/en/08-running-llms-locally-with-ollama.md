@@ -12,7 +12,7 @@ cover: /images/blog/08-chay-llm-local-voi-ollama-v2.webp
 
 # Running LLMs Locally with Ollama: When It Makes Sense and When It Doesn't
 
-Two things make developers want to run an LLM on their own machine: no per-token bill, and data that never leaves the machine. Both are legitimate. But before you excitedly rip out OpenAI, you need to look honestly at the cost. This post gets a local model running in a few minutes with [Ollama](https://ollama.com/), then talks frankly about when to use it and when not to.
+Two things make developers want to run an LLM on their own machine: no per-token bill, and data that never leaves the machine. Both reasons are legitimate, but before you rip out OpenAI you should know what running locally costs. The first half gets a local model running in a few minutes with [Ollama](https://ollama.com/); the second covers when to use it and when not to.
 
 ## Up and running in minutes
 
@@ -57,24 +57,24 @@ That means code written for the cloud can point at a local model during developm
 
 ## When local is genuinely worth it
 
-- **Sensitive data that may not leave the machine** (medical, legal, internal). This is the strongest reason, and sometimes it's mandatory.
+- **Sensitive data that may not leave the machine** (medical, legal, internal). This reason carries the most weight, and sometimes it's mandatory.
 - **High volume, simple tasks.** Bulk offline labeling, classification and summarization can be much cheaper locally than paying for cloud tokens.
 - **Development and testing.** Experiment freely with no bill and no network.
 - **You need to work offline**, or network latency is a problem.
 
 ## When not to fool yourself
 
-This needs saying plainly, because it's where many people get disillusioned:
+These are the points where many people get disillusioned:
 
-- **Quality doesn't match top cloud models.** A model that fits on a laptop is considerably smaller and weaker than the big models in the cloud. For deep reasoning or complex code, the gap is real.
+- **Quality doesn't match top cloud models.** A model that fits on a laptop is considerably smaller and weaker than the big models in the cloud. For deep reasoning or complex code, the gap shows.
 - **"Free" is only half true.** You don't pay for tokens, but you pay in hardware (RAM/GPU), electricity and operational effort. Serving many concurrent users needs GPUs that aren't cheap; at that point the cloud is often more economical again.
-- **Operating it at scale isn't simple.** Running it for yourself is easy; serving production traffic with many concurrent requests — handling scaling, updates and monitoring yourself — is a whole area of work.
+- **Operating it at scale isn't simple.** Running it for yourself is easy; serving production traffic with many concurrent requests, while handling scaling, updates and monitoring yourself, is a whole area of work.
 - **Speed depends on your machine.** On a laptop without a GPU, large models run too slowly for real-time use.
 
 ## The short version
 
-Use local for: development and testing, sensitive data, and simple batch tasks. Use the cloud for: top quality and serving many users without owning the infrastructure. A pragmatic architecture is **hybrid**: local for the sensitive or cheap parts, cloud for the hard parts — and thanks to the OpenAI-compatible endpoint, switching is just changing `baseURL`.
+Use local for: development and testing, sensitive data, and simple batch tasks. Use the cloud for: top quality and serving many users without owning the infrastructure. A pragmatic architecture is **hybrid**: local for the sensitive or cheap parts, cloud for the hard parts. Thanks to the OpenAI-compatible endpoint, switching is just changing `baseURL`.
 
-Ollama lowers the barrier to almost zero, so give it a try. Just stay clear-headed: local solves *privacy* and *cost at high volume* (other ways to cut cost are in [the LLM cost optimization post](/ai-for-devs/giam-chi-phi-do-tre-llm-production)); it isn't a silver bullet that replaces everything.
+Ollama lowers the barrier to almost zero, so give it a try. Local only solves *privacy* and *cost at high volume*, though (other ways to cut cost are in [the LLM cost optimization post](/ai-for-devs/giam-chi-phi-do-tre-llm-production)); it won't replace the cloud for every job.
 
 If you're weighing local versus cloud for a specific project and want to talk it through, [get in touch with me here](/#contact).

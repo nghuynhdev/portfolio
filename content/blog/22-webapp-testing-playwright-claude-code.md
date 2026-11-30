@@ -93,6 +93,6 @@ Khi test lỗi, lưu cả bước tái hiện và trạng thái URL/dữ liệu.
 
 Dùng tài khoản cùng dữ liệu kiểm thử cho thao tác có ghi dữ liệu. Không chạy thử gửi email hay xóa bản ghi thật chỉ vì kịch bản yêu cầu bấm nút cuối. Với các dịch vụ ngoài, chọn môi trường test hoặc mock có chủ đích và ghi giới hạn đó.
 
-Sau khi sửa một lỗi, chạy lại đúng hành trình đã làm nó xuất hiện. Báo cáo tốt nêu được điều gì đã được chứng minh và điều gì chưa; đó là nền để kết hợp với [review UI](/ai-for-devs/lam-ui-voi-claude-code-skills) và quy trình [debug có bằng chứng](/ai-for-devs/superpowers-debugging-claude-code).
+Sau khi sửa một lỗi, chạy lại đúng hành trình đã làm nó xuất hiện. Báo cáo tốt nêu được điều gì đã được chứng minh và điều gì chưa, rồi có thể dùng tiếp cùng [review UI](/ai-for-devs/lam-ui-voi-claude-code-skills) và quy trình [debug có bằng chứng](/ai-for-devs/superpowers-debugging-claude-code).
 
 Blog và [trang giới thiệu của mình](/) đều chạy cùng một ứng dụng Next.js, nên bộ test này bảo vệ cả hai.

@@ -42,7 +42,7 @@ Thấy một trong hai dấu hiệu này thì mới đáng nghi. Còn nếu cả
 
 Google nói rõ trong [tài liệu về công cụ Disavow](https://support.google.com/webmasters/answer/2648487) rằng trong hầu hết trường hợp, họ tự đánh giá được link nào đáng tin mà không cần bạn hướng dẫn, và đa số trang web không cần dùng tới công cụ này.
 
-Nghĩ một chút thì cũng hợp lý. Nếu link rác trỏ về là đủ để một trang bị phạt, thì ai cũng hạ được đối thủ chỉ bằng vài chục nghìn tiền mua link. Google buộc phải xử lý chuyện này từ lâu, và cách của họ là bỏ qua link rác thay vì trừng phạt trang nhận link.
+Nếu link rác trỏ về là đủ để một trang bị phạt, thì ai cũng hạ được đối thủ chỉ bằng vài chục nghìn tiền mua link. Google buộc phải xử lý chuyện này từ lâu, và cách của họ là bỏ qua link rác thay vì trừng phạt trang nhận link.
 
 ### Xem mình có bị phạt thật không
 
@@ -82,11 +82,9 @@ Sau khi tải lên, Google cần vài tuần để áp dụng. Việc xét duy�
 
 ## Bị bắn traffic: chặn ở cửa
 
-Trước hết nói về tác hại thật của nó. Nhiều người lo rằng bot vào rồi thoát ngay làm tỷ lệ thoát tăng, và Google nhìn thấy sẽ đánh tụt hạng. Người của Google đã nhiều lần nói họ không dùng dữ liệu Google Analytics để xếp hạng.
+Nhiều người lo rằng bot vào rồi thoát ngay làm tỷ lệ thoát tăng, và Google nhìn thấy sẽ đánh tụt hạng. Người của Google đã nhiều lần nói họ không dùng dữ liệu Google Analytics để xếp hạng.
 
-Tác hại thật nằm ở chỗ khác.
-
-Nặng nhất là server quá tải. Web chậm hoặc trả lỗi, khách thật bỏ đi, và nếu Googlebot liên tục gặp lỗi khi vào thu thập thì thứ hạng bị ảnh hưởng thật.
+Tác hại thật, và nặng nhất, là server quá tải. Web chậm hoặc trả lỗi, khách thật bỏ đi, và nếu Googlebot liên tục gặp lỗi khi vào thu thập thì thứ hạng bị ảnh hưởng thật.
 
 Kế đó là số liệu bị nhiễu: lượt truy cập thật lẫn trong lượt ảo, nên bạn không còn biết chiến dịch nào đang hiệu quả. Cuối cùng là tiền. Bạn trả cho băng thông và tài nguyên server mà bot ngốn, và trả cả tiền quảng cáo nếu bot bấm vào quảng cáo.
 
@@ -143,7 +141,7 @@ Tất cả những điều trên chỉ có tác dụng khi lưu lượng thật 
 
 Đừng disavow hàng loạt cho yên tâm, vì bạn có thể tự tay bỏ đi những link đang giúp mình. Cũng đừng chặn hẳn cả dải IP hay cả quốc gia khi chưa xem số liệu, kẻo chặn luôn khách của mình.
 
-Và đừng bắn lại đối thủ. Chưa nói tới chuyện đạo đức, link bạn mua để hại người khác nhiều khả năng bị Google bỏ qua. Tiền mất mà không được gì.
+Và đừng bắn lại đối thủ. Chưa nói tới chuyện đạo đức, link bạn mua để hại người khác nhiều khả năng bị Google bỏ qua.
 
 ## Thứ tự xử lý, gọn lại
 

@@ -18,22 +18,22 @@ Those three problems map to three steps of a UI workflow, and each step has a ma
 
 | Step | Question | Skill |
 |---|---|---|
-| 1. Direction | How are color, type, spacing and components used consistently? | **UI UX Pro Max** |
-| 2. Implementation | What should this page emphasize to have its own identity? | **frontend-design** (Anthropic) |
-| 3. Review | Are there interaction, accessibility or state problems that were missed? | **Web Design Guidelines** (Vercel) |
+| 1. Direction | How are color, type, spacing and components used consistently? | UI UX Pro Max |
+| 2. Implementation | What should this page emphasize to have its own identity? | frontend-design (Anthropic) |
+| 3. Review | Are there interaction, accessibility or state problems that were missed? | Web Design Guidelines (Vercel) |
 
 Use all three in order; each step has its own output: design decisions, the interface, and a list of issues with evidence. If you're not sure how skills differ from plugins and MCP, read [choosing skills for Claude Code](/ai-for-devs/chon-skill-cho-claude-code) first.
 
 ## Step 1 — UI UX Pro Max: settle the design system before drawing
 
-**UI UX Pro Max** by `nextlevelbuilder` provides design guidance with lookup data on styles, color palettes, typography and UX. It's a community skill; the [original repo](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) is where to check installation instructions and updates. According to the README, type these inside a Claude Code session (not the terminal):
+UI UX Pro Max is a community skill by `nextlevelbuilder` that provides design guidance with lookup data on styles, color palettes, typography and UX. The [original repo](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) is where to check installation instructions and updates. According to the README, type these inside a Claude Code session (not the terminal):
 
 ```text
 /plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill
 /plugin install ui-ux-pro-max@ui-ux-pro-max-skill
 ```
 
-Some of the skill's lookups use Python — installing the plugin doesn't mean your machine has the runtime. If a tool is missing, handle it as the message says; don't let Claude skip the step and still report that it applied everything.
+Some of the skill's lookups use Python, and installing the plugin doesn't mean your machine has the runtime. If a tool is missing, handle it as the message says; don't let Claude skip the step and still report that it applied everything.
 
 A good brief has a subject, users and a main job:
 
@@ -47,11 +47,11 @@ Before editing, state the direction for typography, spacing, color and hierarchy
 Check mobile, empty state, loading and data-loading errors too.
 ```
 
-Don't settle for one nice screenshot. Ask for **reusable rules**: type sizes, spacing, semantic colors, primary/secondary buttons, focus states. If the repo already has design tokens, map to those before creating new ones. Suggestions in the project's `SKILL.md` are reference input; the final decision still has to fit the brand and the content.
+Don't settle for one nice screenshot. Ask Claude to write down reusable rules: type sizes, spacing, semantic colors, primary/secondary buttons, focus states. If the repo already has design tokens, map to those before creating new ones. Suggestions in the project's `SKILL.md` are reference input; the final decision still has to fit the brand and the content.
 
 ## Step 2 — frontend-design: add deliberate emphasis
 
-The **frontend-design** skill in the `anthropics/skills` repo focuses on visual direction, typography and deliberate design choices — a good fit when building new UI or reworking a look. Install it with the Skills CLI in the terminal:
+The frontend-design skill in the `anthropics/skills` repo focuses on visual direction, typography and deliberate design choices. It's a good fit when building new UI or reworking a look. Install it with the Skills CLI in the terminal:
 
 ```bash
 npx skills add anthropics/skills --skill frontend-design -a claude-code
@@ -67,13 +67,13 @@ Prioritize a runnable example together with getting-started instructions.
 Keep the logo, brand colors and the tokens settled in the previous step; write in Vietnamese.
 ```
 
-Choose **one** point of emphasis that serves the content: an image-processing library opens with a before/after interaction, a CLI tool opens with a sample command and its output, a technical blog shows featured posts and a reading path. Not every page needs to be unusual — a login page needs to be clear and familiar. Ask Claude to explain what the emphasis helps the reader understand or decide; if it can't answer, drop it.
+Choose **one** point of emphasis that serves the content: an image-processing library opens with a before/after interaction, a CLI tool opens with a sample command and its output, a technical blog shows featured posts and a reading path. Not every page needs to be unusual. A login page needs to be clear and familiar. Ask Claude to explain what the emphasis helps the reader understand or decide; if it can't answer, drop it.
 
 Two notes when combining with step 1: keep the settled tokens as constraints rather than letting each skill pick its own palette; and don't let the AI invent testimonials, numbers or product images to fill the layout.
 
 ## Step 3 — Web Design Guidelines: evidence-based review
 
-Vercel's **web-design-guidelines** skill reviews UI code against the [Web Interface Guidelines](https://vercel.com/design/guidelines). Its source is in `vercel-labs/agent-skills`:
+Vercel's web-design-guidelines skill reviews UI code against the [Web Interface Guidelines](https://vercel.com/design/guidelines). Its source is in `vercel-labs/agent-skills`:
 
 ```bash
 npx skills add vercel-labs/agent-skills --skill web-design-guidelines -a claude-code

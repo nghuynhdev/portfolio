@@ -70,7 +70,7 @@ function scoreItem(item: IndexedItem, tokens: string[]): number {
 }
 ```
 
-There is nothing special about 12, 8, 7, 4 and 2. What matters is the order: title over tags, tags over keywords, keywords over description. The start-of-word rule makes `rag` prefer a post with "RAG" as its own word over one that contains "storage".
+You can change 12, 8, 7, 4 and 2 as long as the order holds: title over tags, tags over keywords, keywords over description. The start-of-word rule makes `rag` prefer a post with "RAG" as its own word over one that contains "storage".
 
 When two posts tie, the newer one comes first. That needs no extra code: the input list is already newest-first, and `Array.prototype.sort` keeps equal elements in their original order.
 
@@ -114,8 +114,6 @@ A decent suggestion box has to work without a mouse. This part follows the WAI-A
 One small bug is easy to hit: clicking a suggestion blurs the input, and the panel closes before the click takes effect. Calling `preventDefault()` on the panel's `mousedown` event keeps focus in the input, and the click goes through normally.
 
 ## When this stops being enough
-
-This approach has clear limits:
 
 - **A few hundred posts:** sending every title and description with each page view starts to cost. Move the index into its own JSON file and load it only when the reader focuses the search box.
 - **Searching full post content:** use a build-time indexer such as [Pagefind](https://pagefind.app/), or a library such as FlexSearch or [MiniSearch](https://github.com/lucaong/minisearch).

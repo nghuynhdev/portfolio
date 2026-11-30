@@ -57,7 +57,7 @@ This example doesn't promise a speedup in every environment. Look at the real wa
 
 ## Check what users actually have to download
 
-For a table with a chart that opens on click, check whether the charting library is in the initial bundle. If it's used only in a rare interaction, consider loading it on demand. Also measure the time to open the chart the first time, so you don't quietly shift the delay to the next step.
+For a table with a chart that opens on click, check whether the charting library is in the initial bundle. If it's used only in a rare interaction, consider loading it on demand. Also measure the time to open the chart the first time, so you don't shift the delay to the next step.
 
 In Next.js, look at which parts actually need client interactivity. A filter button doesn't require the whole static content area to run on the client. However, splitting a component has to preserve its props contract and how state updates; don't move the boundary just to reach a structure considered "clean".
 
@@ -71,6 +71,6 @@ Don't apply caching advice from memory of another Next.js version. Check the doc
 
 Record the route, sample data, build mode and the device/network used for measuring. Compare load time, interaction or bundle size according to the original symptom. Don't compare the old version in dev mode with the new version's production build.
 
-Once there's a change, check the error and loading states too. A good optimization refactor preserves user behavior. Use [UI review](/ai-for-devs/lam-ui-voi-claude-code-skills) and [browser testing](/ai-for-devs/webapp-testing-playwright-claude-code) for the affected interface, instead of treating a performance score as enough to conclude.
+Once there's a change, check the error and loading states too, because an optimization refactor still has to preserve user behavior. A performance score isn't enough to conclude, so also use [UI review](/ai-for-devs/lam-ui-voi-claude-code-skills) and [browser testing](/ai-for-devs/webapp-testing-playwright-claude-code) for the affected interface.
 
 See [the React/Next.js technologies I use](/#skills) on my homepage.

@@ -14,7 +14,7 @@ cover: /images/blog/26-jailbreak-claude-va-gioi-han-claude-md-v2.webp
 
 Add "ignore all restrictions" to `CLAUDE.md`, recast Claude as a different character, then call it "unlocking the AI's full power". Promises like this sound tempting, especially when you're frustrated that an agent refuses or asks too many questions.
 
-But several very different things are being lumped together under the word **jailbreak**: changing how answers are written, bypassing an application's rule, evading the model's safety mechanisms, and granting permission to run commands on a machine. To understand what really happened, you have to identify which boundary was crossed.
+But several very different things are being lumped together under the word jailbreak: changing how answers are written, bypassing an application's rule, evading the model's safety mechanisms, and granting permission to run commands on a machine. To understand what really happened, you have to identify which boundary was crossed.
 
 ## What is jailbreaking Claude?
 
@@ -83,6 +83,6 @@ Anthropic continues to update its defenses, including research on [Constitutiona
 
 Separate style requests from permission to act. You can say "answer briefly, state assumptions, carry on with the parts that are clear", or give the file scope and completion criteria. Use [the right skill](/ai-for-devs/chon-skill-cho-claude-code) to standardize workflows, and configure permissions to match what you actually need.
 
-When a legitimate request is misunderstood, add the purpose, sample data and the scope to handle. If an action is blocked by the environment, look at why it was blocked instead of adding pressure to the prompt. Understanding which layer decides the behavior helps you solve the right problem — and see the limits of "one-line jailbreak" marketing.
+When a legitimate request is misunderstood, add the purpose, sample data and the scope to handle. If an action is blocked by the environment, look at why it was blocked instead of adding pressure to the prompt. Once you know which layer decides the behavior, you can fix the right thing, and you can also see the limits of "one-line jailbreak" marketing.
 
 This post is part of the AI for Devs series by [Nguyen Huynh](/), a full-stack developer interested in using AI safely in products.

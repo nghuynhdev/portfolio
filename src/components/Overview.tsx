@@ -30,7 +30,7 @@ export default function Overview() {
         </svg>
       ),
       title: t.overview?.aboutTitle || "About Me",
-      description: t.overview?.aboutDescription || "I am a passionate developer with expertise in modern web technologies.",
+      description: t.overview?.aboutDescription || "I'm a full stack developer working with modern web technologies.",
     },
     {
       delay: 0.21,
@@ -41,7 +41,7 @@ export default function Overview() {
         </svg>
       ),
       title: t.overview?.missionTitle || "My Mission",
-      description: t.overview?.missionDescription || "To leverage technology to solve real-world problems.",
+      description: t.overview?.missionDescription || "To solve real problems with software.",
     },
     {
       delay: 0.28,
@@ -52,7 +52,7 @@ export default function Overview() {
         </svg>
       ),
       title: t.overview?.approachTitle || "My Approach",
-      description: t.overview?.approachDescription || "I believe in continuous learning, attention to detail, and collaborative problem-solving.",
+      description: t.overview?.approachDescription || "I keep learning and pay attention to details.",
     },
   ]
 
@@ -75,7 +75,7 @@ export default function Overview() {
             {t.overview?.title || "Overview"}
           </h2>
           <p className="text-lg text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-            {t.overview?.subtitle || "Discover my journey, skills, and passion for creating innovative solutions"}
+            {t.overview?.subtitle || "A short introduction to who I am and how I work"}
           </p>
         </motion.div>
 

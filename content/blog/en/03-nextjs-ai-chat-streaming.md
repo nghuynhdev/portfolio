@@ -12,9 +12,9 @@ cover: /images/blog/03-tich-hop-ai-vao-nextjs-streaming-v2.webp
 
 # Adding AI to a Next.js App: Building a Proper Streaming Chat
 
-The first AI chat box I built had a fatal UX flaw: after you hit send, a spinner spun for 12–15 seconds and then the whole answer appeared in one block. Users thought it had frozen and hit send again. Meanwhile ChatGPT's text flowed out smoothly — and the secret wasn't a faster model, it was **streaming** each token back as soon as the model produced it.
+The first AI chat box I built had a fatal UX flaw: after you hit send, a spinner spun for 12–15 seconds and then the whole answer appeared in one block. Users thought it had frozen and hit send again. Meanwhile ChatGPT's text flowed out smoothly. Its model didn't need to be faster: it streamed each token back as soon as the model produced it.
 
-This post goes straight to building a streaming chat in the Next.js App Router that works and avoids the usual traps.
+Here is how to build a streaming chat in the Next.js App Router that works and avoids the usual traps.
 
 ## Why stream at all
 
@@ -23,7 +23,7 @@ Two very practical reasons:
 - **It feels fast.** Models generate tokens gradually; streaming shows text from the first token instead of waiting for the last. Time to first text is a few hundred milliseconds, even if the whole answer takes ten seconds.
 - **It avoids timeouts.** A long answer can exceed the time limit of a normal request. Streaming keeps the connection open and pushes data continuously, so it is less likely to be cut off.
 
-A common misconception: "you need the Edge runtime to stream". You don't. In Next.js, a [route handler](https://nextjs.org/docs/app/api-reference/file-conventions/route) on the regular Node.js runtime streams fine (`ReadableStream`, [SSE](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events)) and keeps the full Node API. Don't add `export const runtime = 'edge'` just to stream.
+Many people assume you need the Edge runtime to stream, but in Next.js a [route handler](https://nextjs.org/docs/app/api-reference/file-conventions/route) on the regular Node.js runtime streams fine (`ReadableStream`, [SSE](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events)) and keeps the full Node API. Don't add `export const runtime = 'edge'` just to stream.
 
 ## Server side: a route handler that pushes tokens
 
@@ -49,7 +49,7 @@ export async function POST(req: Request) {
 }
 ```
 
-The API key lives in a server-side environment variable (for example `OPENAI_API_KEY`), which the SDK reads automatically. Never call the provider directly from the client — a leaked key means lost money.
+The API key lives in a server-side environment variable (for example `OPENAI_API_KEY`), which the SDK reads automatically. Never call the provider directly from the client, because a leaked key means lost money.
 
 ## Client side: `useChat` handles the fiddly parts
 
@@ -97,7 +97,7 @@ export default function Chat() {
 }
 ```
 
-Text appears progressively in `messages`. The **Stop** button calls `stop()` to cancel mid-stream — a small thing, but users really want it when the model starts rambling.
+Text appears progressively in `messages`. The Stop button calls `stop()` to cancel mid-stream. It's a small thing, but users really want it when the model starts rambling.
 
 ## Traps I've fallen into
 
@@ -108,6 +108,6 @@ Text appears progressively in `messages`. The **Stop** button calls `stop()` to 
 
 ## Turning it into a real product
 
-Once it runs, the next things to add: store conversation history in a database (remember the context window from [the first post in the series](/ai-for-devs/llm-hoat-dong-the-nao-cho-dev) — longer means more expensive), bring your own data into answers with [RAG](/ai-for-devs/rag-tu-a-z-cho-dev-js), and let the model call tools with [tool calling](/ai-for-devs/ai-agent-dau-tien-function-calling). Before going to production, read about [timeouts, retries and fallbacks](/ai-for-devs/do-tin-cay-llm-timeout-retry-idempotency) so one network error doesn't turn into three invoices. But the skeleton is just this: a streaming route handler, a hook on the client, and discipline about cost and cancellation. Next.js is the stack I use every day (see [the skills I work with](/#skills)), which is why this post goes straight to the App Router.
+Once it runs, add a few more things: store conversation history in a database (remember the context window from [the first post in the series](/ai-for-devs/llm-hoat-dong-the-nao-cho-dev): longer means more expensive), bring your own data into answers with [RAG](/ai-for-devs/rag-tu-a-z-cho-dev-js), and let the model call tools with [tool calling](/ai-for-devs/ai-agent-dau-tien-function-calling). Before going to production, read about [timeouts, retries and fallbacks](/ai-for-devs/do-tin-cay-llm-timeout-retry-idempotency) so one network error doesn't turn into three invoices. The skeleton itself is only a streaming route handler, a hook on the client, and discipline about cost and cancellation. Next.js is the stack I use every day (see [the skills I work with](/#skills)), which is why this post goes straight to the App Router.
 
-Once you have a chat box with smoothly flowing text, you'll find the "AI" part is the easy part; the hard and valuable parts are UX, limits and error handling — exactly a full-stack developer's job.
+Once you have a chat box with smoothly flowing text, you'll find that calling the AI is the easy part. Most of the time goes into UX, limits and error handling, which is familiar full-stack work.

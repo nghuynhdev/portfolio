@@ -12,7 +12,7 @@ cover: /images/blog/17-dung-ai-viet-code-va-kiem-chung-v2.webp
 
 # Dùng AI viết code: giao việc rõ và kiểm chứng bằng hành vi
 
-Một bản sửa dài 300 dòng có thể được sinh trong vài phút. Đọc xem nó có giữ đúng quyền truy cập, xử lý lỗi cũ và không đổi hành vi ngoài yêu cầu lại mất nhiều thời gian hơn. Tốc độ gõ code không phải thước đo đủ tốt cho tốc độ hoàn thành công việc.
+Một bản sửa dài 300 dòng có thể được sinh trong vài phút. Đọc xem nó có giữ đúng quyền truy cập, xử lý lỗi cũ và không đổi hành vi ngoài yêu cầu lại mất nhiều thời gian hơn, nên tốc độ gõ code chưa đủ để đo tốc độ hoàn thành công việc.
 
 Mình thích dùng AI như một cộng sự có thể đọc, đề xuất và sửa code, còn tiêu chí hoàn tất phải đến từ hành vi cần đạt. Quy trình này áp dụng được với nhiều coding assistant, không phụ thuộc tên model.
 
@@ -75,6 +75,6 @@ Xem AI có thêm dependency, đổi lockfile, sửa cấu hình hoặc nới val
 
 ## AI review là một nguồn gợi ý
 
-AI có thể chỉ ra lỗi thật, bỏ sót lỗi hoặc báo nhầm. [Tài liệu responsible use của GitHub](https://github.com/github/docs/blob/main/content/copilot/responsible-use/agents.md) cũng nêu các giới hạn như bỏ sót vấn đề và đề xuất code sai hoặc không an toàn. Một lời nhận xét tự tin vẫn cần kiểm tra trên code và hành vi thực tế. Mình dùng AI viết code hằng ngày trong công việc [fullstack](/#overview), và quy trình dưới đây là thứ giúp mình vẫn tin được code mình merge.
+AI có thể chỉ ra lỗi thật, bỏ sót lỗi hoặc báo nhầm. [Tài liệu responsible use của GitHub](https://github.com/github/docs/blob/main/content/copilot/responsible-use/agents.md) cũng nêu các giới hạn như bỏ sót vấn đề và đề xuất code sai hoặc không an toàn. Một lời nhận xét tự tin vẫn cần kiểm tra trên code và hành vi thực tế. Mình dùng AI viết code hằng ngày trong công việc [fullstack](/#overview), và quy trình trong bài này là thứ giúp mình vẫn tin được code mình merge.
 
 Để đo hiệu quả, theo dõi thời gian từ lúc bắt đầu đến khi thay đổi được xác nhận, số vòng sửa và lỗi lọt sau merge. Khi đề bài, diff và bằng chứng kiểm tra đều rõ, AI giúp giảm nhiều công việc lặp mà vẫn để developer nắm được phần mình chuẩn bị đưa vào sản phẩm.

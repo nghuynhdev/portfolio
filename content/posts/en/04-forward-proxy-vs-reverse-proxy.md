@@ -14,7 +14,7 @@ cover: /images/blog/posts/04-forward-proxy-va-reverse-proxy-v2.webp
 
 The first time you put a Node.js app on a real server, you run into the term "reverse proxy": every guide tells you to put Nginx in front. "Forward proxy" tends to show up somewhere else entirely, in the network settings of a company laptop. The names are close, and on paper both are a box between a client and a server.
 
-They differ in one thing: **who set the box up, and who it works for.**
+They differ in who set the box up and who it works for.
 
 ## A proxy is just a middleman
 
@@ -50,7 +50,7 @@ Host: example.com:443
 
 The proxy opens a TCP connection to `example.com` and then passes data back and forth without reading it. In [MDN's words](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods/CONNECT), it forwards data "blindly" until the tunnel is closed. The TLS handshake happens directly between the browser and the website, inside that tunnel.
 
-The result is that the proxy knows **which site** you visit but cannot read the **content**. It can block by domain. It cannot read your password.
+The result is that the proxy knows which site you visit but cannot read the content. It can block by domain. It cannot read your password.
 
 There is one exception: a company that installs its own root certificate on employee machines. The proxy can then decrypt the traffic, inspect it and encrypt it again. Company-issued laptops are often set up this way, so don't assume HTTPS on a work machine is private.
 

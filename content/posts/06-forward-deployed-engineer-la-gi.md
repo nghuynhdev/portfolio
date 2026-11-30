@@ -12,7 +12,7 @@ date: 2026-11-14
 
 Mở trang tuyển dụng của OpenAI hay Anthropic lúc này, bạn sẽ thấy một chức danh không có trong giáo trình nào: Forward Deployed Engineer, gọi tắt là FDE. Lương cao, yêu cầu vài năm kinh nghiệm, và phần mô tả nghe vừa giống lập trình viên vừa giống người đi gặp khách.
 
-FDE là kỹ sư phần mềm làm việc **bên trong** tổ chức của khách hàng, chịu trách nhiệm đưa sản phẩm của công ty mình chạy được thật trong hệ thống của họ. Họ không bán hàng, cũng không viết báo cáo tư vấn. Họ viết code, deploy, sửa lỗi production, chỉ là "production" ở đây nằm trong nhà người khác.
+FDE là kỹ sư phần mềm làm việc bên trong tổ chức của khách hàng, chịu trách nhiệm đưa sản phẩm của công ty mình chạy được thật trong hệ thống của họ. Họ không bán hàng, cũng không viết báo cáo tư vấn. Họ viết code, deploy, sửa lỗi production, chỉ là "production" ở đây nằm trong nhà người khác.
 
 ## Chức danh này đến từ Palantir
 
@@ -49,11 +49,11 @@ Chỗ khác consultant được chính các Delta của Palantir nói rõ: consu
 
 Với solutions engineer thì khác ở thời điểm. Solutions engineer giúp thắng hợp đồng. FDE làm cho hợp đồng đó không bị hủy năm sau.
 
-Ranh giới giữa các công ty không chặt. Có nơi gọi solutions engineer là FDE cho dễ tuyển, có nơi gọi FDE là "implementation engineer". Đọc phần mô tả công việc, đừng đọc chức danh.
+Ranh giới giữa các công ty không chặt. Có nơi gọi solutions engineer là FDE cho dễ tuyển, có nơi gọi FDE là "implementation engineer". Phần mô tả công việc cho biết nhiều hơn chức danh.
 
 ## Kỹ năng cần có
 
-Phần kỹ thuật không có gì bí ẩn, chỉ rộng. Bạn phải đọc nhanh một codebase lạ, nối vào API và database của người khác, deploy lên hạ tầng mình không chọn. Tin của OpenAI ghi rõ cần viết code production cả frontend lẫn backend bằng Python, JavaScript hoặc tương đương, và đã từng xây hệ thống chạy bằng LLM.
+Phần kỹ thuật đòi hỏi biết rộng. Bạn phải đọc nhanh một codebase lạ, nối vào API và database của người khác, deploy lên hạ tầng mình không chọn. Tin của OpenAI ghi rõ cần viết code production cả frontend lẫn backend bằng Python, JavaScript hoặc tương đương, và đã từng xây hệ thống chạy bằng LLM.
 
 Với người làm full stack theo hướng React, Next.js, Node.js, NestJS, phần lớn bộ kỹ năng đã có sẵn: dựng một giao diện nội bộ nhanh, viết service gọi API bên thứ ba, xử lý auth và phân quyền. Phần hay thiếu là đánh giá chất lượng đầu ra của model (bài về [evals cho LLM](/ai-for-devs/evals-do-chat-luong-llm) nói chuyện này) và làm hệ thống chịu được khi API của khách chậm hoặc trả lỗi.
 
@@ -110,7 +110,7 @@ export class AcmeTicketSource implements TicketSource {
 
 Phần còn lại của hệ thống, ví dụ pipeline phân loại ticket bằng LLM, chỉ nhận `TicketSource`. Khi khách thứ hai dùng Zendesk thay vì database riêng, bạn viết `ZendeskTicketSource`, lõi không đổi một dòng.
 
-Đi kèm là một quy tắc: thứ gì bạn phải viết lần thứ hai cho khách thứ hai thì đưa về lõi, và báo cho đội sản phẩm. Cả OpenAI lẫn Anthropic đều ghi việc này vào mô tả công việc: gom các mẫu triển khai lặp lại thành công cụ dùng chung và đưa phản hồi từ thực tế về cho đội sản phẩm. FDE giỏi để lại ít code riêng hơn sau mỗi khách, không phải nhiều hơn.
+Đi kèm là một quy tắc: thứ gì bạn phải viết lần thứ hai cho khách thứ hai thì đưa về lõi, và báo cho đội sản phẩm. Cả OpenAI lẫn Anthropic đều ghi việc này vào mô tả công việc: gom các mẫu triển khai lặp lại thành công cụ dùng chung và đưa phản hồi từ thực tế về cho đội sản phẩm. FDE giỏi để lại ít code riêng hơn sau mỗi khách.
 
 ## Khi nào nghề này không hợp
 

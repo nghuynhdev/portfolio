@@ -14,27 +14,25 @@ cover: /images/blog/04-rag-tu-a-z-cho-dev-js-v2.webp
 
 **RAG (Retrieval-Augmented Generation) là kỹ thuật cho LLM trả lời dựa trên tài liệu của bạn: trước khi hỏi model, hệ thống tìm vài đoạn tài liệu liên quan nhất rồi đưa vào prompt làm ngữ cảnh.** Nhờ đó model trả lời theo dữ liệu riêng và mới cập nhật mà không cần huấn luyện lại.
 
-Câu hỏi muôn thuở khi làm chatbot cho công ty: "làm sao để nó trả lời dựa trên tài liệu nội bộ của mình?". Nhiều người phản xạ đầu tiên là nhồi hết tài liệu vào prompt. Làm thử là thấy ngay hai vấn đề: tài liệu dài hơn [context window](https://platform.claude.com/docs/en/build-with-claude/context-windows), và mỗi câu hỏi lại gửi lại cả núi chữ nên vừa chậm vừa đốt tiền.
+Làm chatbot cho công ty thì gần như lúc nào cũng gặp yêu cầu "cho nó trả lời dựa trên tài liệu nội bộ". Nhiều người phản xạ đầu tiên là nhồi hết tài liệu vào prompt. Làm thử là thấy ngay hai vấn đề: tài liệu dài hơn [context window](https://platform.claude.com/docs/en/build-with-claude/context-windows), và mỗi câu hỏi lại gửi lại cả núi chữ nên vừa chậm vừa đốt tiền.
 
-Lời giải đúng là RAG. Nghe đao to búa lớn, nhưng model không cần nhớ toàn bộ tài liệu, nó chỉ cần đọc đúng mẩu bạn đưa.
+Cách làm đúng là RAG. Tên nghe đao to búa lớn, nhưng ý tưởng đơn giản: model không cần nhớ toàn bộ tài liệu, chỉ cần đọc đúng mẩu bạn đưa.
 
 ## Nhắc lại một ý từ bài đầu: embedding
 
-RAG đứng trên [embedding](https://platform.claude.com/docs/en/build-with-claude/embeddings). Nhớ lại từ [bài LLM hoạt động thế nào](/ai-for-devs/llm-hoat-dong-the-nao-cho-dev): embedding biến một đoạn văn bản thành một vector (dãy số), và hai đoạn **gần nghĩa** thì hai vector **gần nhau**. Nhờ đó ta tìm theo *nghĩa* chứ không chỉ khớp từ khóa — người dùng hỏi "cách hoàn tiền" vẫn ra được đoạn viết "chính sách refund".
+RAG đứng trên [embedding](https://platform.claude.com/docs/en/build-with-claude/embeddings). Nhớ lại từ [bài LLM hoạt động thế nào](/ai-for-devs/llm-hoat-dong-the-nao-cho-dev): embedding biến một đoạn văn bản thành một vector (dãy số), và hai đoạn gần nghĩa thì hai vector gần nhau. Nhờ đó ta tìm theo nghĩa chứ không chỉ khớp từ khóa: người dùng hỏi "cách hoàn tiền" vẫn ra được đoạn viết "chính sách refund".
 
 ## Luồng RAG gồm hai pha
 
-**Pha 1 — Index (làm một lần, hoặc mỗi khi tài liệu đổi):**
+**Pha 1: index** (làm một lần, hoặc mỗi khi tài liệu đổi)
 1. Cắt tài liệu thành các đoạn nhỏ (chunk).
 2. Tính embedding cho từng chunk.
 3. Lưu chunk + vector vào một vector store.
 
-**Pha 2 — Truy vấn (mỗi lần người dùng hỏi):**
+**Pha 2: truy vấn** (mỗi lần người dùng hỏi)
 1. Tính embedding của câu hỏi.
 2. Tìm vài chunk có vector gần nhất.
 3. Dán các chunk đó vào prompt rồi hỏi model.
-
-Chỉ vậy. Giờ đi vào code.
 
 ## Pha index: cắt nhỏ và nhúng
 
@@ -97,7 +95,7 @@ async function ask(question: string) {
 }
 ```
 
-Để ý phần `instructions`: ép model bám ngữ cảnh và được phép nói "không biết". Đây là thứ giảm bịa mạnh nhất — thà nó nói không biết còn hơn tự chế ra một chính sách công ty không tồn tại.
+Phần `instructions` ép model bám ngữ cảnh và cho phép nó nói "không biết". Đây là cách giảm bịa hiệu quả nhất: thà nó nói không biết còn hơn tự chế ra một chính sách công ty không tồn tại.
 
 ## Những chỗ quyết định chất lượng (và hay bị làm ẩu)
 
@@ -111,8 +109,8 @@ RAG dựng cho chạy thì một buổi là xong. Nhưng chạy *tốt* hay khô
 
 ## Khi nào RAG, khi nào không
 
-RAG hợp khi kiến thức thay đổi thường xuyên (tài liệu, sản phẩm, giá) và bạn cần câu trả lời bám nguồn. Nếu chỉ cần model giỏi một kỹ năng chung chung (viết, dịch) thì không cần RAG. Và đừng nhầm RAG với "dạy" model kiến thức mới — model không học gì cả, bạn chỉ đang đưa tài liệu cho nó đọc ngay lúc hỏi.
+RAG hợp khi kiến thức thay đổi thường xuyên (tài liệu, sản phẩm, giá) và bạn cần câu trả lời bám nguồn. Nếu chỉ cần model giỏi một kỹ năng chung chung (viết, dịch) thì không cần RAG. RAG cũng không "dạy" model kiến thức mới. Model không học gì cả, bạn chỉ đưa tài liệu cho nó đọc ngay lúc hỏi.
 
-Hiểu đúng bản chất "đi tìm rồi dán vào prompt", bạn sẽ thấy RAG không phải phép màu, mà là một bài toán search cộng với một chút kỷ luật về dữ liệu — rất đúng tạng của dev. Khi bản cơ bản đã chạy, bước tiếp theo là [RAG production: ingestion, hybrid search và rerank](/ai-for-devs/rag-production-tu-ingestion-den-hybrid-search).
+Nhìn RAG như "đi tìm rồi dán vào prompt" thì nó chỉ còn là một bài toán search cộng với một chút kỷ luật về dữ liệu, loại việc dev vốn quen làm. Khi bản cơ bản đã chạy, bước tiếp theo là [RAG production: ingestion, hybrid search và rerank](/ai-for-devs/rag-production-tu-ingestion-den-hybrid-search).
 
 Có câu hỏi về RAG cho dự án của bạn? Cứ [nhắn cho mình](/#contact).

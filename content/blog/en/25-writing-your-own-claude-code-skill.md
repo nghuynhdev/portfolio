@@ -14,7 +14,7 @@ cover: /images/blog/25-viet-skill-rieng-cho-claude-code-v2.webp
 
 If every time you write a post you ask Claude to check the slug, internal links, sample code and claims without sources, that's a workflow you can package. A repo-specific need doesn't require a big skill pack.
 
-This post builds a **blog review** template whose output is feedback — it doesn't edit or publish on its own. The template lives in the article text; it doesn't create a working skill in the repo you're reading this from.
+This post builds a blog review template. Its output is feedback; the skill doesn't edit or publish on its own. The template lives in the article text; it doesn't create a working skill in the repo you're reading this from.
 
 ## Pick a task with a clear end point
 
@@ -35,7 +35,7 @@ As covered in [choosing skills for Claude Code](/ai-for-devs/chon-skill-cho-clau
         editorial-checklist.md
 ```
 
-Start with one main file. Only add a long checklist when it genuinely helps reuse; there's no need to create empty folders to make the template look complete.
+Start with one main file. Only add a long checklist when it helps reuse, and skip empty folders that only make the template look complete.
 
 ## Write a specific description and output
 
@@ -88,4 +88,4 @@ Review changes to the skill like code: has the scope grown, does it run new comm
 
 Once the review workflow is solid, you can create a separate editing workflow with a clear scope. Separating evaluation from changes tells you whether Claude is reporting problems or directly altering content that needs checking.
 
-This is part of the AI for Devs series by [Nguyen Huynh](/) — read more about [my experience](/#experience) if you want to know where these workflows come from.
+This is part of the AI for Devs series by [Nguyen Huynh](/). Read more about [my experience](/#experience) if you want to know where these workflows come from.

@@ -14,7 +14,7 @@ cover: /images/blog/26-jailbreak-claude-va-gioi-han-claude-md-v2.webp
 
 Thêm câu “bỏ qua mọi giới hạn” vào `CLAUDE.md`, đổi vai Claude thành một nhân vật khác, rồi gọi đó là “mở khóa toàn bộ sức mạnh AI”. Những lời hứa kiểu này nghe hấp dẫn, nhất là khi bạn đang bực vì agent từ chối hoặc hỏi lại quá nhiều.
 
-Nhưng có vài thứ rất khác nhau đang bị gộp vào chữ **jailbreak**: thay đổi cách trả lời, vượt một quy tắc của ứng dụng, né cơ chế an toàn của model và cấp quyền chạy lệnh trên máy. Muốn hiểu điều gì thật sự xảy ra, phải xác định ranh giới nào vừa bị vượt.
+Nhưng có vài thứ rất khác nhau đang bị gộp vào chữ jailbreak: thay đổi cách trả lời, vượt một quy tắc của ứng dụng, né cơ chế an toàn của model và cấp quyền chạy lệnh trên máy. Muốn hiểu điều gì thật sự xảy ra, phải xác định ranh giới nào vừa bị vượt.
 
 ## Jailbreak Claude là gì?
 
@@ -83,6 +83,6 @@ Anthropic tiếp tục cập nhật phòng vệ, trong đó có nghiên cứu [C
 
 Hãy tách yêu cầu phong cách khỏi quyền hành động. Bạn có thể nói “trả lời ngắn, nêu giả định, làm tiếp phần đã rõ” hoặc cung cấp phạm vi file và tiêu chí hoàn tất. Dùng [skill phù hợp](/ai-for-devs/chon-skill-cho-claude-code) để chuẩn hóa quy trình, và cấu hình quyền đúng nhu cầu thực tế.
 
-Khi một yêu cầu hợp lệ bị hiểu sai, bổ sung mục đích, dữ liệu mẫu và phạm vi cần xử lý. Nếu một hành động bị chặn bởi môi trường, xem lý do chặn thay vì thêm câu thúc ép vào prompt. Hiểu được lớp nào đang quyết định hành vi sẽ giúp bạn giải quyết đúng vấn đề, đồng thời biết giới hạn của các lời quảng cáo “jailbreak bằng một dòng”.
+Khi một yêu cầu hợp lệ bị hiểu sai, bổ sung mục đích, dữ liệu mẫu và phạm vi cần xử lý. Nếu một hành động bị chặn bởi môi trường, xem lý do chặn thay vì thêm câu thúc ép vào prompt. Biết lớp nào đang quyết định hành vi thì bạn sửa đúng chỗ, và cũng thấy giới hạn của các lời quảng cáo “jailbreak bằng một dòng”.
 
 Bài viết thuộc series AI for Devs của [Nguyễn Huỳnh](/), fullstack developer quan tâm tới việc dùng AI an toàn trong sản phẩm.

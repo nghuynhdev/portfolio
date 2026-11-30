@@ -14,7 +14,7 @@ cover: /images/blog/25-viet-skill-rieng-cho-claude-code-v2.webp
 
 Nếu mỗi lần viết bài bạn đều yêu cầu Claude kiểm tra slug, link nội bộ, code mẫu và các câu khẳng định thiếu nguồn, đó là một quy trình có thể đóng gói. Không nhất thiết cần một skill pack lớn cho nhu cầu riêng của repo.
 
-Bài này xây một mẫu **review blog**, có đầu ra là nhận xét chứ không tự sửa hoặc xuất bản. Mẫu nằm trong nội dung hướng dẫn; nó chưa tự tạo skill hoạt động trong repo đang đọc bài.
+Bài này xây một mẫu review blog. Đầu ra là nhận xét; skill không tự sửa hay xuất bản bài. Mẫu nằm trong nội dung hướng dẫn; nó chưa tự tạo skill hoạt động trong repo đang đọc bài.
 
 ## Chọn một việc có điểm kết thúc rõ
 
@@ -35,7 +35,7 @@ Như đã nói trong bài [chọn skill cho Claude Code](/ai-for-devs/chon-skill
         editorial-checklist.md
 ```
 
-Bắt đầu bằng một file chính. Chỉ thêm checklist dài khi nó thực sự giúp tái dùng; không cần tạo nhiều thư mục rỗng để mẫu trông đầy đủ.
+Bắt đầu bằng một file chính. Chỉ thêm checklist dài khi nó giúp tái dùng, và không cần tạo thư mục rỗng cho mẫu trông đầy đủ.
 
 ## Viết mô tả và đầu ra cụ thể
 
@@ -88,4 +88,4 @@ Review thay đổi của skill như review code: phạm vi có rộng hơn khôn
 
 Khi quy trình review đã tốt, có thể tạo một workflow sửa bài riêng với phạm vi rõ. Tách bước đánh giá khỏi bước thay đổi giúp bạn biết Claude đang báo vấn đề hay đang trực tiếp làm biến đổi nội dung cần kiểm tra.
 
-Đây là một phần trong series AI for Devs của [Nguyễn Huỳnh](/) — đọc thêm [kinh nghiệm của mình](/#experience) nếu bạn muốn biết các quy trình này đến từ đâu.
+Đây là một phần trong series AI for Devs của [Nguyễn Huỳnh](/). Đọc thêm [kinh nghiệm của mình](/#experience) nếu bạn muốn biết các quy trình này đến từ đâu.

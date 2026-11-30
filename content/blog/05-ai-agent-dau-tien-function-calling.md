@@ -12,15 +12,15 @@ cover: /images/blog/05-ai-agent-dau-tien-function-calling-v2.webp
 
 # Xây dựng AI Agent đầu tiên: hiểu function/tool calling cho đúng
 
-Cụm "AI agent" bị marketing làm cho nghe huyền bí quá mức. Bóc tách ra, một agent chỉ là một LLM được cho thêm **công cụ (tool)** để gọi, và một **vòng lặp** để nó gọi tool, đọc kết quả, rồi quyết bước tiếp theo. Hết. Không có ý thức, không có mưu đồ, chỉ là đoán token cộng với khả năng nói "tôi muốn chạy hàm này với tham số kia".
+Cụm "AI agent" bị marketing làm cho nghe huyền bí quá mức. Bóc tách ra, một agent chỉ là một LLM được cho thêm công cụ (tool) để gọi, và một vòng lặp để nó gọi tool, đọc kết quả, rồi quyết bước tiếp theo. Bên trong vẫn là đoán token, cộng thêm khả năng nói "tôi muốn chạy hàm này với tham số kia".
 
-Bài này mình đi từ cơ chế [tool calling](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview) đến cách dựng một agent nhỏ chạy được, và quan trọng hơn: những chỗ phải chặn để nó không làm bậy.
+Bài này đi từ cơ chế [tool calling](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview) đến cách dựng một agent nhỏ chạy được, rồi tới những chỗ phải chặn để nó không làm bậy.
 
 ## Tool calling thực chất là gì
 
-Bản thân LLM không chạy được code, không gọi được API, không biết giờ hiện tại. Tool calling lấp khoảng trống đó. Bạn mô tả cho model một danh sách hàm — tên, công dụng, tham số (dưới dạng schema). Khi gặp câu hỏi cần hàm nào đó, model **không tự bịa kết quả**, mà trả về một yêu cầu: "hãy gọi `getWeather` với `{ city: 'Đà Nẵng' }`". Code của bạn thực thi hàm thật, lấy kết quả, đưa ngược lại cho model. Model dùng kết quả đó viết câu trả lời.
+Bản thân LLM không chạy được code, không gọi được API, không biết giờ hiện tại. Tool calling lấp khoảng trống đó. Bạn mô tả cho model một danh sách hàm gồm tên, công dụng và tham số (dưới dạng schema). Khi gặp câu hỏi cần hàm nào đó, model không tự đưa ra kết quả mà trả về một yêu cầu: "hãy gọi `getWeather` với `{ city: 'Đà Nẵng' }`". Code của bạn thực thi hàm thật, lấy kết quả, đưa ngược lại cho model. Model dùng kết quả đó viết câu trả lời.
 
-Điểm mấu chốt cần nhớ: **model chỉ đề nghị gọi hàm, code của bạn mới là bên thực thi.** Nghĩa là mọi ranh giới an toàn nằm ở tay bạn.
+Model chỉ đề nghị gọi hàm, còn code của bạn mới là bên thực thi, nên mọi ranh giới an toàn nằm ở tay bạn.
 
 ## Vòng lặp agent
 
@@ -34,7 +34,7 @@ Người dùng hỏi
    (lặp cho tới khi có câu trả lời, hoặc chạm giới hạn bước)
 ```
 
-Cái "lặp cho tới khi" là linh hồn của agent: nó có thể gọi nhiều tool nối tiếp (tra dữ liệu, rồi tính toán, rồi gửi mail) để hoàn thành một việc nhiều bước.
+Nhờ phần "lặp cho tới khi", agent có thể gọi nhiều tool nối tiếp (tra dữ liệu, rồi tính toán, rồi gửi mail) để hoàn thành một việc nhiều bước.
 
 ## Định nghĩa tool bằng schema và chạy vòng lặp
 
@@ -61,14 +61,14 @@ const { text } = await generateText({
 });
 ```
 
-Phần `description` và schema cực quan trọng: model dựa vào đó để quyết khi nào gọi và truyền tham số gì. Mô tả mơ hồ thì model gọi sai hoặc không gọi. Coi nó như viết docstring cho đồng nghiệp — mà đồng nghiệp này chỉ đọc đúng dòng mô tả bạn viết.
+Model dựa vào `description` và schema để quyết khi nào gọi và truyền tham số gì. Mô tả mơ hồ thì model gọi sai hoặc không gọi. Coi nó như viết docstring cho một đồng nghiệp chỉ đọc đúng dòng mô tả bạn viết.
 
 ## Những ranh giới bắt buộc phải có
 
-Đây là phần nhiều người bỏ qua rồi lãnh hậu quả. Vì model là bên *đề nghị* còn code là bên *thực thi*, bạn phải tự dựng rào:
+Nhiều người bỏ qua phần này rồi lãnh hậu quả. Vì model là bên đề nghị còn code là bên thực thi, bạn phải tự dựng rào:
 
 - **Giới hạn số bước.** Luôn đặt `stopWhen`. Không là một vòng lặp hỏng có thể gọi tool mãi, đốt tiền và thời gian.
-- **Phân loại tool theo mức rủi ro.** Tool chỉ đọc (tra cứu, tính toán) thì cho chạy tự do. Tool có tác dụng phụ (gửi mail, xóa dữ liệu, thanh toán) thì **phải có người duyệt** trước khi thực thi, hoặc giới hạn nghiêm ngặt. Cách để agent chạy lại mà không gửi mail hai lần mình viết trong bài [độ tin cậy cho LLM](/ai-for-devs/do-tin-cay-llm-timeout-retry-idempotency).
+- **Phân loại tool theo mức rủi ro.** Tool chỉ đọc (tra cứu, tính toán) thì cho chạy tự do. Tool có tác dụng phụ (gửi mail, xóa dữ liệu, thanh toán) thì phải có người duyệt trước khi thực thi, hoặc giới hạn nghiêm ngặt. Cách để agent chạy lại mà không gửi mail hai lần mình viết trong bài [độ tin cậy cho LLM](/ai-for-devs/do-tin-cay-llm-timeout-retry-idempotency).
 - **Kiểm tra tham số bằng schema ở phía thực thi.** Đừng tin mù tham số model đưa. `city` có thể là chuỗi lạ; một tool "chạy SQL" mà tin thẳng input của model là mời gọi thảm họa.
 - **Đừng để tool làm được nhiều hơn mức cần.** Tool "đọc file" nên giới hạn trong một thư mục, không cho đọc cả máy. Nguyên tắc đặc quyền tối thiểu, y như khi thiết kế API.
 - **Ghi log mọi lần gọi tool.** Khi agent làm sai, log tool call là thứ duy nhất giúp bạn hiểu nó đã "nghĩ" gì và chạy gì.
@@ -79,6 +79,6 @@ Xu hướng hay thấy là dựng cả một dàn agent gọi lẫn nhau cho nó
 
 Khi số tool nhiều lên và cần dùng chung giữa nhiều app, hãy xem [MCP](/ai-for-devs/mcp-model-context-protocol-la-gi). Và vì tool là cửa ngõ để kẻ xấu lợi dụng, đọc thêm bài [prompt injection](/ai-for-devs/bao-mat-ai-prompt-injection).
 
-Khi đã nắm vòng lặp "model đề nghị — code thực thi — trả kết quả về", bạn sẽ thấy xây agent không khác gì viết một cái orchestrator gọi API, chỉ là người quyết gọi API nào lại là model. Và vì model hay nhầm, phần việc kỹ sư của bạn chính là dựng đủ rào để cái nhầm đó không thành sự cố.
+Khi đã nắm vòng lặp "model đề nghị, code thực thi, trả kết quả về", bạn sẽ thấy xây agent không khác gì viết một cái orchestrator gọi API, chỉ là người quyết gọi API nào lại là model. Và vì model hay nhầm, phần việc kỹ sư của bạn chính là dựng đủ rào để cái nhầm đó không thành sự cố.
 
-Mình viết series này từ góc nhìn của [một fullstack developer](/) — người phải chịu trách nhiệm khi agent làm sai trên production, chứ không chỉ lúc demo.
+Mình viết series này từ góc nhìn của [một fullstack developer](/), người phải chịu trách nhiệm khi agent làm sai trên production, chứ không chỉ lúc demo.

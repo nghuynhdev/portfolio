@@ -14,7 +14,7 @@ cover: /images/blog/posts/04-forward-proxy-va-reverse-proxy-v2.webp
 
 Lần đầu đưa một app Node.js lên server thật, kiểu gì bạn cũng gặp chữ "reverse proxy": hướng dẫn nào cũng bảo đặt Nginx phía trước. "Forward proxy" thì thường gặp ở chỗ khác hẳn, trong phần cài đặt mạng của máy công ty. Tên gần giống nhau, và vẽ ra giấy thì cả hai đều là một cái hộp nằm giữa client và server.
 
-Chúng khác nhau ở một điểm: **cái hộp đó do ai dựng lên, và nó làm việc cho ai.**
+Chúng khác nhau ở chỗ cái hộp đó do ai dựng lên và làm việc cho ai.
 
 ## Proxy chỉ là người đứng giữa
 
@@ -50,7 +50,7 @@ Host: example.com:443
 
 Proxy mở một kết nối TCP tới `example.com`, rồi chuyển dữ liệu qua lại giữa hai bên mà không đọc. Theo [mô tả của MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods/CONNECT), proxy chuyển tiếp "một cách mù" cho tới khi đường hầm đóng lại. Bước bắt tay TLS diễn ra trực tiếp giữa trình duyệt và trang web, bên trong đường hầm đó.
 
-Kết quả là proxy biết bạn vào **trang nào** nhưng không đọc được **nội dung**. Chặn theo tên miền thì làm được, đọc mật khẩu của bạn thì không.
+Kết quả là proxy biết bạn vào trang nào nhưng không đọc được nội dung. Chặn theo tên miền thì làm được, đọc mật khẩu của bạn thì không.
 
 Có một ngoại lệ: công ty cài chứng chỉ gốc của họ lên máy nhân viên. Khi đó proxy tự giải mã, xem nội dung, rồi mã hóa lại. Máy công ty cấp thường thuộc trường hợp này, nên đừng mặc định rằng HTTPS trên máy công ty là riêng tư.
 

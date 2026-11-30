@@ -14,10 +14,10 @@ cover: /images/blog/13-do-tin-cay-llm-timeout-retry-idempotency-v2.webp
 
 Hai sự cố rất đời thường khi đưa LLM lên production:
 
-- Một request chậm làm frontend thử lại. Backend có retry riêng. SDK cũng retry. Mỗi tầng cho ba lần, lồng vào nhau — một cú bấm của người dùng thành **27 lần gọi** model, đúng lúc provider đang quá tải.
-- Agent soạn thư, gọi dịch vụ gửi email, rồi worker chết trước khi ghi "đã gửi". Job chạy lại từ đầu — khách nhận **hai email giống nhau**.
+- Một request chậm làm frontend thử lại. Backend có retry riêng. SDK cũng retry. Mỗi tầng cho ba lần, lồng vào nhau, nên một cú bấm của người dùng thành 27 lần gọi model, đúng lúc provider đang quá tải.
+- Agent soạn thư, gọi dịch vụ gửi email, rồi worker chết trước khi ghi "đã gửi". Job chạy lại từ đầu, và khách nhận hai email giống nhau.
 
-Hai chuyện này là hai mặt của cùng một bài toán: hệ thống phải biết làm gì khi một lần gọi thất bại hoặc không rõ kết quả. Với thao tác chỉ đọc, câu trả lời là retry có kiểm soát. Với thao tác có tác dụng phụ, câu trả lời là idempotency và đối soát. Bài này đi qua cả hai.
+Cả hai đều xoay quanh một câu hỏi: hệ thống làm gì khi một lần gọi thất bại hoặc không rõ kết quả. Với thao tác chỉ đọc, câu trả lời là retry có kiểm soát. Với thao tác có tác dụng phụ, câu trả lời là idempotency và đối soát.
 
 ## Phần 1 — Thao tác chỉ đọc: timeout và retry có ngân sách
 
@@ -25,7 +25,7 @@ Hai chuyện này là hai mặt của cùng một bài toán: hệ thống phả
 
 Kiểm tra mặc định của SDK, gateway và queue trước khi viết thêm vòng lặp. Một nơi nên quyết định số lần thử và thời gian còn lại; các tầng khác phối hợp thay vì tự nhân retry lên.
 
-[AWS phân tích timeout, retry và backoff với jitter](https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter) và nhấn mạnh một điểm hay bị quên: **timeout không chứng minh tác dụng phụ chưa xảy ra**. Một lần gọi model bị ngắt vẫn có thể đã tính tiền; một tool gửi thông báo có thể đã gửi xong.
+[AWS phân tích timeout, retry và backoff với jitter](https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter) và nhắc một điểm hay bị quên: timeout không chứng minh tác dụng phụ chưa xảy ra. Một lần gọi model bị ngắt vẫn có thể đã tính tiền; một tool gửi thông báo có thể đã gửi xong.
 
 ### Deadline cho toàn request
 
@@ -64,7 +64,7 @@ async function requestWithBudget(url: string, payload: unknown, budgetMs = 12_00
 }
 ```
 
-Hàm này chỉ dành cho thao tác đọc hoặc sinh kết quả chưa hiển thị. Trong ứng dụng thật, đọc header [`Retry-After`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Retry-After) (cả dạng giây lẫn ngày HTTP) và dừng nếu thời điểm thử lại vượt deadline; phân biệt 429 do giới hạn tốc độ với hết quota. Lỗi xác thực, payload sai hay model không hỗ trợ tính năng cần sửa cấu hình — gọi lại y hệt chỉ tốn thêm tiền.
+Hàm này chỉ dành cho thao tác đọc hoặc sinh kết quả chưa hiển thị. Trong ứng dụng thật, đọc header [`Retry-After`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Retry-After) (cả dạng giây lẫn ngày HTTP) và dừng nếu thời điểm thử lại vượt deadline; phân biệt 429 do giới hạn tốc độ với hết quota. Lỗi xác thực, payload sai hay model không hỗ trợ tính năng cần sửa cấu hình, vì gọi lại y hệt chỉ tốn thêm tiền.
 
 ### Streaming không thể phát lại âm thầm
 
@@ -91,7 +91,7 @@ awaiting_approval -> approved -> sending -> sent
                                         -> needs_reconciliation
 ```
 
-Mỗi lần chuyển trạng thái cần điều kiện rõ. Worker chỉ nhận bước `approved -> sending` khi phiên bản còn khớp — dùng cập nhật có điều kiện hoặc khóa database để hai worker không cùng nhận một bước. Các framework như LangGraph có cơ chế checkpoint để khôi phục, nhưng checkpoint không tự biến một API bên ngoài thành "thực thi đúng một lần".
+Mỗi lần chuyển trạng thái cần điều kiện rõ. Worker chỉ nhận bước `approved -> sending` khi phiên bản còn khớp. Dùng cập nhật có điều kiện hoặc khóa database để hai worker không cùng nhận một bước. Các framework như LangGraph có cơ chế checkpoint để khôi phục, nhưng checkpoint không tự biến một API bên ngoài thành "thực thi đúng một lần".
 
 ### Khóa idempotency đại diện cho một hành động
 
@@ -114,11 +114,11 @@ function deliveryKey(action: ApprovedAction) {
 
 Action phải được lưu trước khi gọi API. Sửa nội dung thì tạo revision mới và duyệt lại; không tái dùng khóa cũ cho payload khác.
 
-Nếu dịch vụ không hỗ trợ idempotency hay tra cứu trạng thái, timeout để lại kết quả **không xác định**. Chuyển sang đối soát thay vì đánh dấu thất bại rồi gửi tiếp — "không thấy phản hồi" không chứng minh email chưa gửi.
+Nếu dịch vụ không hỗ trợ idempotency hay tra cứu trạng thái, timeout để lại kết quả không xác định. Lúc đó hãy chuyển sang đối soát thay vì đánh dấu thất bại rồi gửi tiếp, vì "không thấy phản hồi" không chứng minh email chưa gửi.
 
 ### Người duyệt phải duyệt đúng payload sắp chạy
 
-Màn hình duyệt hiển thị người nhận, tiêu đề, nội dung và tác động. Khi bấm duyệt, server kiểm tra danh tính, quyền và revision; nội dung đổi sau đó thì phê duyệt cũ hết hiệu lực. Một câu "user đã đồng ý" trong output của model không phải chứng từ phê duyệt — lưu quyết định trong dữ liệu ứng dụng, gắn với payload cụ thể.
+Màn hình duyệt hiển thị người nhận, tiêu đề, nội dung và tác động. Khi bấm duyệt, server kiểm tra danh tính, quyền và revision; nội dung đổi sau đó thì phê duyệt cũ hết hiệu lực. Một câu "user đã đồng ý" trong output của model không phải chứng từ phê duyệt. Hãy lưu quyết định trong dữ liệu ứng dụng, gắn với payload cụ thể.
 
 ### Outbox nối database với worker
 
@@ -126,11 +126,13 @@ Trong cùng giao dịch lưu action đã duyệt, ghi thêm một bản ghi outb
 
 ## Kiểm thử bằng cách cố ý làm hỏng
 
-Những ca đáng chạy nhất không phải happy path:
+Những ca đáng chạy nhất là các ca lỗi:
 
-- Provider trả 503 liên tục → request dừng đúng deadline, không vượt số lần thử.
-- Crash ngay sau khi API gửi email thành công → lần chạy lại không gửi lần hai.
-- Hai worker cùng nhận một job → chỉ một worker thực thi.
-- Người dùng sửa nội dung sau khi duyệt → action cũ bị từ chối. Phần lớn nội dung bài này là kỷ luật backend quen thuộc mà mình áp dụng trong [các dự án fullstack](/#experience), chỉ là giờ có thêm LLM ở giữa.
+- Provider trả 503 liên tục: request phải dừng đúng deadline, không vượt số lần thử.
+- Crash ngay sau khi API gửi email thành công: lần chạy lại không được gửi lần hai.
+- Hai worker cùng nhận một job: chỉ một worker được thực thi.
+- Người dùng sửa nội dung sau khi duyệt: action cũ phải bị từ chối.
+
+Phần lớn nội dung bài này là kỷ luật backend quen thuộc mà mình áp dụng trong [các dự án fullstack](/#experience), chỉ là giờ có thêm LLM ở giữa.
 
 Nếu hệ thống biết tiếp tục, từ chối hoặc yêu cầu đối soát trong từng trường hợp, bạn đã có nền vận hành đáng tin hơn hẳn một agent chỉ chạy trơn tru lúc demo. Bước tiếp theo là [tracing từng bước](/ai-for-devs/van-hanh-llm-tracing-version-rollout) để khi có sự cố còn biết nó dừng ở đâu.

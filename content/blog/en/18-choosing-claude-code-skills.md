@@ -26,7 +26,7 @@ MCP connects Claude to tools and data. If you need guidance for reviewing UI, lo
 
 ## Choose by the work in front of you
 
-This is how I group needs — it is not a quality ranking:
+I group these by need, and the order says nothing about quality:
 
 | Task | Guide to read |
 |---|---|
@@ -50,7 +50,7 @@ If you use the Skills CLI, you can start by listing what a repo contains:
 npx skills add vercel-labs/agent-skills --list
 ```
 
-This is a terminal command, unlike the `/plugin` commands you type inside Claude Code. When I checked, the Skills CLI README required Node.js 22.20 or later, so check your Node version first. Use `--help` to pick the right agent and scope. You don't need to install every skill in a repo to use one workflow.
+This command runs in a terminal, unlike the `/plugin` commands you type inside Claude Code. When I checked, the Skills CLI README required Node.js 22.20 or later, so check your Node version first. Use `--help` to pick the right agent and scope. You don't need to install every skill in a repo to use one workflow.
 
 ## Try it on work you can compare
 

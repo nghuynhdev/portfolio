@@ -12,7 +12,7 @@ cover: /images/blog/posts/02-playcanvas-lam-game-3d-tren-web-v2.webp
 
 # PlayCanvas: Build 3D Games in the Browser With Nothing to Install
 
-PlayCanvas is a 3D engine written for the web, and it comes with an editor you open from a link. The reason it deserves a look is fairly specific.
+PlayCanvas is a 3D engine written for the web, and it comes with an editor you open from a link.
 
 With Three.js, everything lives in code. To move a light to the left you change a number, save, wait for the reload, look, and change it again. That is bearable for a small scene. It is not for a game with dozens of scenes and an artist who doesn't write code. Unity solves this with an editor, but Unity's web builds are heavy, and web players don't wait.
 
@@ -47,7 +47,7 @@ For version 2.24.1 on npm, `playcanvas.min.js` is about 2.9 MB. Gzipped, which i
 
 For a sense of scale, I measured Three.js the same way: its two main build files add up to about 195 KB gzipped. Three.js is much lighter, but it only handles rendering. Physics, audio and asset management are libraries you add yourself.
 
-For a game, 750 KB is not heavy. One music track or a few textures are already that size, and it is still far smaller than a Unity WebGL build. Just keep the right number in mind: a few hundred KB up to a bit under 1 MB for the engine, not 200 KB.
+For a game, 750 KB is not heavy. One music track or a few textures are already that size, and it is still far smaller than a Unity WebGL build.
 
 ## WebGL2 and WebGPU
 
@@ -109,7 +109,7 @@ Everything in the scene is an `Entity`, and you attach components to make it do 
 
 ## PlayCanvas or Three.js
 
-These two are not really rivals. They suit different kinds of work.
+The two suit different kinds of work.
 
 Pick **PlayCanvas** when you are building a game or a 3D experience with many scenes, and some people on the team don't write code. The Editor lets them adjust scenes on their own, and you stop being the go-between for every small change.
 
@@ -119,6 +119,6 @@ Pick **Three.js** when you only need a little 3D inside an existing page: a rota
 
 The engine is MIT, free to use in commercial products too.
 
-The Editor is a service. The free plan gives you unlimited public projects, 1 GB of storage and hosting. "Public" is the word to notice: anyone can view your project. Private projects need a paid plan.
+The Editor is a service. The free plan gives you unlimited public projects, 1 GB of storage and hosting. "Public" means anyone can view your project. Private projects need a paid plan.
 
-A sensible way to try it: open the Editor on the free plan and build one small scene to see whether the workflow suits your team. If you only need the engine, install it from npm and use it like any other JavaScript library.
+To try it, open the Editor on the free plan and build one small scene to see whether the workflow suits your team. If you only need the engine, install it from npm and use it like any other JavaScript library.

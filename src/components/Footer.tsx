@@ -25,7 +25,7 @@ const socials = [
 const footerText = {
   vi: {
     taglineName: 'Nguyễn Huỳnh',
-    tagline: ' — Senior Full Stack Developer tại TP.HCM. React.js, Next.js, Node.js, NestJS.',
+    tagline: ', Senior Full Stack Developer tại TP.HCM. React.js, Next.js, Node.js, NestJS.',
     linksLabel: 'Liên kết nhanh',
     links: 'Liên kết',
     connect: 'Kết nối',
@@ -35,7 +35,7 @@ const footerText = {
   },
   en: {
     taglineName: 'Nguyen Huynh',
-    tagline: ' — Senior Full Stack Developer in Ho Chi Minh City. React.js, Next.js, Node.js, NestJS.',
+    tagline: ', Senior Full Stack Developer in Ho Chi Minh City. React.js, Next.js, Node.js, NestJS.',
     linksLabel: 'Quick links',
     links: 'Links',
     connect: 'Connect',

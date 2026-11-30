@@ -12,7 +12,7 @@ cover: /images/blog/08-chay-llm-local-voi-ollama-v2.webp
 
 # Chạy LLM local với Ollama: khi nào nên, khi nào đừng
 
-Có hai thứ khiến dev muốn chạy LLM ngay trên máy mình: không phải trả tiền theo token, và dữ liệu không rời khỏi máy. Cả hai đều chính đáng. Nhưng trước khi hào hứng gỡ hết OpenAI ra, cần nhìn thẳng vào cái giá của nó. Bài này cho bạn dựng một model local trong vài phút bằng [Ollama](https://ollama.com/), rồi bàn thật lòng khi nào nên và khi nào đừng.
+Có hai thứ khiến dev muốn chạy LLM ngay trên máy mình: không phải trả tiền theo token, và dữ liệu không rời khỏi máy. Cả hai lý do đều chính đáng, nhưng trước khi gỡ hết OpenAI ra, bạn nên biết chạy local tốn gì. Phần đầu dựng một model local trong vài phút bằng [Ollama](https://ollama.com/), phần sau bàn khi nào nên và khi nào đừng.
 
 ## Dựng trong vài phút
 
@@ -57,24 +57,24 @@ Nhờ vậy, code viết cho cloud có thể trỏ về local lúc dev mà gần
 
 ## Khi nào local thật sự đáng
 
-- **Dữ liệu nhạy cảm, không được phép rời máy** (y tế, pháp lý, nội bộ). Đây là lý do mạnh nhất, nhiều khi là bắt buộc.
-- **Khối lượng lớn, tác vụ đơn giản.** Gắn nhãn, phân loại, tóm tắt hàng loạt offline — chạy local có thể rẻ hơn nhiều so với trả token cloud.
+- **Dữ liệu nhạy cảm, không được phép rời máy** (y tế, pháp lý, nội bộ). Lý do này nặng ký nhất, nhiều khi là bắt buộc.
+- **Khối lượng lớn, tác vụ đơn giản.** Gắn nhãn, phân loại hay tóm tắt hàng loạt offline bằng model local có thể rẻ hơn nhiều so với trả token cloud.
 - **Dev và test.** Nghịch thoải mái, không lo hóa đơn, không cần mạng.
 - **Cần chạy offline** hoặc độ trễ mạng là vấn đề.
 
 ## Khi nào đừng tự huyễn hoặc
 
-Phải nói thẳng, vì chỗ này nhiều người vỡ mộng:
+Nhiều người vỡ mộng ở những điểm sau:
 
-- **Chất lượng không bằng model cloud hàng đầu.** Model chạy vừa trên laptop nhỏ hơn và yếu hơn đáng kể so với model to trên cloud. Việc cần suy luận sâu, viết code phức tạp — khoảng cách là thật.
+- **Chất lượng không bằng model cloud hàng đầu.** Model chạy vừa trên laptop nhỏ hơn và yếu hơn đáng kể so với model to trên cloud. Với việc cần suy luận sâu hay viết code phức tạp, khoảng cách này thấy rõ.
 - **"Miễn phí" chỉ đúng một nửa.** Bạn không trả token, nhưng trả bằng phần cứng (RAM/GPU), điện, và công vận hành. Phục vụ nhiều người dùng cùng lúc cần GPU không rẻ; lúc đó cloud thường lại kinh tế hơn.
-- **Vận hành không đơn giản ở quy mô.** Chạy một mình thì dễ; phục vụ production với nhiều request đồng thời, tự lo scaling, cập nhật, giám sát — đó là cả một mảng việc.
+- **Vận hành không đơn giản ở quy mô.** Chạy một mình thì dễ; phục vụ production với nhiều request đồng thời, tự lo scaling, cập nhật và giám sát là cả một mảng việc riêng.
 - **Tốc độ phụ thuộc máy.** Trên laptop không GPU, model to chạy chậm tới mức khó dùng cho real-time.
 
 ## Lời khuyên gọn
 
-Dùng local cho: dev/test, dữ liệu nhạy cảm, và tác vụ đơn giản chạy theo lô. Dùng cloud cho: chất lượng cao nhất và phục vụ nhiều người mà không muốn ôm hạ tầng. Một kiến trúc thực dụng là **lai**: local cho phần nhạy cảm hoặc rẻ tiền, cloud cho phần khó — và nhờ endpoint tương thích OpenAI, chuyển qua lại chỉ là đổi `baseURL`.
+Dùng local cho: dev/test, dữ liệu nhạy cảm, và tác vụ đơn giản chạy theo lô. Dùng cloud cho: chất lượng cao nhất và phục vụ nhiều người mà không muốn ôm hạ tầng. Một kiến trúc thực dụng là **lai**: local cho phần nhạy cảm hoặc rẻ tiền, cloud cho phần khó. Nhờ endpoint tương thích OpenAI, chuyển qua lại chỉ là đổi `baseURL`.
 
-Ollama hạ rào cản xuống gần như bằng không, nên cứ thử. Chỉ cần tỉnh táo: local giải quyết bài toán *riêng tư* và *chi phí ở khối lượng lớn* (các đòn giảm chi phí khác nằm trong [bài tối ưu chi phí LLM](/ai-for-devs/giam-chi-phi-do-tre-llm-production)), chứ không phải viên đạn bạc thay thế mọi thứ.
+Ollama hạ rào cản xuống gần như bằng không, nên cứ thử. Có điều local chỉ giải quyết bài toán *riêng tư* và *chi phí ở khối lượng lớn* (các cách giảm chi phí khác nằm trong [bài tối ưu chi phí LLM](/ai-for-devs/giam-chi-phi-do-tre-llm-production)), không thay được cloud cho mọi việc.
 
 Nếu bạn đang cân nhắc local hay cloud cho một dự án cụ thể và muốn trao đổi, [liên hệ mình tại đây](/#contact).

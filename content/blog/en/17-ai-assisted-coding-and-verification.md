@@ -12,7 +12,7 @@ cover: /images/blog/17-dung-ai-viet-code-va-kiem-chung-v2.webp
 
 # Coding With AI: Give Clear Tasks and Verify Through Behavior
 
-A 300-line change can be generated in a few minutes. Reading it to check that it preserves access control, keeps old error handling and doesn't change behavior beyond the request takes much longer. Typing speed isn't a good enough measure of how fast work gets done.
+A 300-line change can be generated in a few minutes. Reading it to check that it preserves access control, keeps old error handling and doesn't change behavior beyond the request takes much longer, so typing speed alone doesn't tell you how fast the work gets done.
 
 I like using AI as a collaborator that can read, propose and edit code, while the definition of done comes from the behavior we need. This workflow applies to many coding assistants and doesn't depend on a particular model.
 

@@ -26,7 +26,7 @@ MCP kết nối đến công cụ và dữ liệu. Cần hướng dẫn review U
 
 ## Chọn theo việc sắp làm
 
-Đây là cách mình chia nhu cầu, không phải bảng xếp hạng chất lượng:
+Mình chia theo nhu cầu, thứ tự trong bảng không nói gì về chất lượng:
 
 | Công việc | Bài hướng dẫn nên đọc |
 |---|---|
@@ -50,7 +50,7 @@ Nếu dùng Skills CLI, có thể bắt đầu bằng lệnh liệt kê:
 npx skills add vercel-labs/agent-skills --list
 ```
 
-Đây là lệnh terminal, khác các lệnh `/plugin` nhập trong Claude Code. README của Skills CLI tại thời điểm đối chiếu yêu cầu Node.js 22.20 trở lên; kiểm tra phiên bản Node trước khi dùng. Xem `--help` để chọn đúng agent và scope. Không cần cài tất cả skill của repo chỉ để dùng một quy trình.
+Lệnh này chạy trong terminal, khác các lệnh `/plugin` nhập trong Claude Code. README của Skills CLI tại thời điểm đối chiếu yêu cầu Node.js 22.20 trở lên; kiểm tra phiên bản Node trước khi dùng. Xem `--help` để chọn đúng agent và scope. Không cần cài tất cả skill của repo chỉ để dùng một quy trình.
 
 ## Thử trên một công việc có thể so sánh
 

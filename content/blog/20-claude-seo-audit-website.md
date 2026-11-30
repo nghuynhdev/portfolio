@@ -14,7 +14,7 @@ cover: /images/blog/20-claude-seo-audit-website-v2.webp
 
 Một báo cáo SEO dài có thể chứa rất nhiều việc nhưng chưa cho biết nên sửa gì trước. Với developer, phần hữu ích nhất là nối được phát hiện với URL, đoạn HTML hoặc file nguồn, rồi xác nhận thay đổi đã giải quyết đúng vấn đề.
 
-Bài này nói về **Claude SEO của AgriciDaniel**, bộ skill/plugin cộng đồng dành cho Claude Code, không phải mọi repo có chữ “SEO” trong tên. [Repo gốc](https://github.com/AgriciDaniel/claude-seo) có hướng dẫn cài, runtime và các khả năng tích hợp dữ liệu ngoài.
+Bài này nói về Claude SEO của AgriciDaniel, bộ skill/plugin cộng đồng dành cho Claude Code, không phải mọi repo có chữ “SEO” trong tên. [Repo gốc](https://github.com/AgriciDaniel/claude-seo) có hướng dẫn cài, runtime và các khả năng tích hợp dữ liệu ngoài.
 
 ## Cài rồi bắt đầu bằng phạm vi nhỏ
 
@@ -48,7 +48,7 @@ Tách lỗi đã xác nhận khỏi giả thuyết cần dữ liệu bổ sung.
 Không suy ra traffic, search volume hoặc thứ hạng khi chưa có nguồn.
 ```
 
-Đây là ràng buộc cho tác vụ, không phải đảm bảo tool tự có đủ dữ liệu. Nếu không tải được trang, kết luận đúng phải là chưa quan sát được. Nếu chỉ đọc source repo, báo cáo nên phân biệt cấu hình dự kiến với HTML website đang phục vụ.
+Các dòng trên chỉ ràng buộc cách làm, tool vẫn có thể thiếu dữ liệu. Nếu không tải được trang, kết luận đúng phải là chưa quan sát được. Nếu chỉ đọc source repo, báo cáo nên phân biệt cấu hình dự kiến với HTML website đang phục vụ.
 
 ## Với blog, kiểm tra một hành trình hoàn chỉnh
 

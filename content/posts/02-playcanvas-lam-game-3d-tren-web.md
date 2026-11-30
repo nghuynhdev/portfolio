@@ -12,7 +12,7 @@ cover: /images/blog/posts/02-playcanvas-lam-game-3d-tren-web-v2.webp
 
 # PlayCanvas: làm game 3D ngay trong trình duyệt mà không cần cài gì
 
-PlayCanvas là một engine 3D viết cho web, đi kèm một editor mở bằng đường link. Lý do nó đáng để ý khá cụ thể.
+PlayCanvas là một engine 3D viết cho web, đi kèm một editor mở bằng đường link.
 
 Làm 3D bằng Three.js thì mọi thứ nằm trong code. Muốn dời một cái đèn sang trái, bạn sửa một con số, lưu, chờ trang tải lại, nhìn, rồi sửa tiếp. Một cảnh nhỏ thì chịu được. Một game vài chục cảnh, lại có người làm đồ họa không viết code, thì không. Unity giải quyết chuyện đó bằng editor, nhưng bản build cho web của Unity nặng, mà người chơi web thì không chờ.
 
@@ -47,7 +47,7 @@ Với bản 2.24.1 trên npm, file `playcanvas.min.js` nặng khoảng 2,9 MB. S
 
 Để dễ hình dung, mình đo Three.js theo cùng cách: hai file build chính cộng lại khoảng 195 KB sau khi nén. Three.js nhẹ hơn hẳn, nhưng nó chỉ lo phần vẽ. Vật lý, âm thanh, quản lý tài nguyên bạn phải tự ghép thêm thư viện.
 
-Với một game, 750 KB không phải là nặng. Một file nhạc nền hay vài texture đã cỡ đó rồi, và nó vẫn nhỏ hơn nhiều so với bản build WebGL của Unity. Cứ nhớ con số đúng là được: vài trăm KB tới dưới 1 MB cho engine, chứ không phải 200 KB.
+Với một game, 750 KB không phải là nặng. Một file nhạc nền hay vài texture đã cỡ đó rồi, và nó vẫn nhỏ hơn nhiều so với bản build WebGL của Unity.
 
 ## WebGL2 và WebGPU
 
@@ -109,7 +109,7 @@ Mọi thứ trong cảnh là một `Entity`, muốn nó làm gì thì gắn comp
 
 ## Chọn PlayCanvas hay Three.js
 
-Hai thứ này không hẳn là đối thủ, chúng hợp với hai kiểu việc khác nhau.
+Hai thứ này hợp với hai kiểu việc khác nhau.
 
 Chọn **PlayCanvas** khi bạn làm game hoặc một trải nghiệm 3D có nhiều cảnh, và trong nhóm có người không viết code. Editor giúp họ tự chỉnh cảnh, còn bạn khỏi phải làm trung gian cho từng thay đổi nhỏ.
 
@@ -119,6 +119,6 @@ Chọn **Three.js** khi bạn chỉ cần một chút 3D trong một trang web c
 
 Engine là MIT, dùng tự do kể cả cho sản phẩm thương mại.
 
-Editor là dịch vụ. Gói miễn phí cho bạn dự án công khai không giới hạn, 1 GB lưu trữ và hosting. Chữ "công khai" là điểm cần để ý: ai cũng xem được dự án của bạn. Muốn dự án riêng tư thì phải lên gói trả phí.
+Editor là dịch vụ. Gói miễn phí cho bạn dự án công khai không giới hạn, 1 GB lưu trữ và hosting. "Công khai" nghĩa là ai cũng xem được dự án của bạn. Muốn dự án riêng tư thì phải lên gói trả phí.
 
-Nên cách thử hợp lý là thế này: mở Editor bằng gói miễn phí, dựng thử một cảnh nhỏ để xem cách làm việc có hợp với nhóm không. Nếu chỉ cần engine thì cài qua npm và dùng như mọi thư viện JavaScript khác.
+Để thử, bạn mở Editor bằng gói miễn phí, dựng thử một cảnh nhỏ để xem cách làm việc có hợp với nhóm không. Nếu chỉ cần engine thì cài qua npm và dùng như mọi thư viện JavaScript khác.

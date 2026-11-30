@@ -64,6 +64,6 @@ Ghi rõ lệnh hoặc hành trình đã chạy, kết quả và phần chưa ki�
 
 ## Dùng quy trình đúng mức
 
-Không phải thay một câu chữ cũng cần một dự án điều tra lớn. Mình dùng workflow này khi lỗi có nhiều nguyên nhân khả dĩ, tái hiện khó hoặc các lần thử sửa trước đã thất bại. Mục tiêu là giảm sửa đoán và giữ [bằng chứng hành vi](/ai-for-devs/dung-ai-viet-code-va-kiem-chung), không làm báo cáo dài hơn cho mọi công việc.
+Không phải thay một câu chữ cũng cần một dự án điều tra lớn. Mình dùng workflow này khi lỗi có nhiều nguyên nhân khả dĩ, tái hiện khó hoặc các lần thử sửa trước đã thất bại. Mục tiêu là giảm sửa đoán và giữ [bằng chứng hành vi](/ai-for-devs/dung-ai-viet-code-va-kiem-chung). Việc nhỏ thì báo cáo vẫn nên ngắn.
 
-Có lỗi khó muốn trao đổi? [Liên hệ mình](/#contact) — mình thích những ca debug kiểu này.
+Có lỗi khó muốn trao đổi? [Liên hệ mình](/#contact), mình thích những ca debug kiểu này.

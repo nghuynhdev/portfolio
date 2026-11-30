@@ -71,6 +71,6 @@ Không tự áp hướng dẫn cache theo ký ức của phiên bản Next.js kh
 
 Ghi lại route, dữ liệu mẫu, chế độ build và thiết bị/mạng dùng để đo. So sánh thời gian tải, tương tác hoặc bundle theo đúng triệu chứng ban đầu. Không so dev mode của bản cũ với production build của bản mới.
 
-Khi đã có thay đổi, kiểm tra cả lỗi và loading state. Một refactor tối ưu tốt cần giữ hành vi người dùng. Dùng [review UI](/ai-for-devs/lam-ui-voi-claude-code-skills) và [kiểm thử trình duyệt](/ai-for-devs/webapp-testing-playwright-claude-code) cho phần giao diện chịu tác động, thay vì coi điểm hiệu năng là đủ kết luận.
+Khi đã có thay đổi, kiểm tra cả lỗi và loading state, vì refactor để tối ưu vẫn phải giữ nguyên hành vi người dùng. Điểm hiệu năng chưa đủ để kết luận, nên dùng thêm [review UI](/ai-for-devs/lam-ui-voi-claude-code-skills) và [kiểm thử trình duyệt](/ai-for-devs/webapp-testing-playwright-claude-code) cho phần giao diện chịu tác động.
 
 Xem thêm [các công nghệ React/Next.js mình dùng](/#skills) trên trang giới thiệu.

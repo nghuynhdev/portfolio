@@ -12,7 +12,7 @@ date: 2026-11-14
 
 Browse the careers pages at OpenAI or Anthropic right now and you'll run into a title no computer science course mentions: Forward Deployed Engineer, or FDE. The pay is high, the bar is several years of experience, and the description reads half like a developer and half like someone who spends a lot of time in client meetings.
 
-An FDE is a software engineer who works **inside** the customer's organization and is responsible for getting their own company's product running for real in that customer's systems. They don't sell, and they don't write advisory reports. They write code, deploy it, and fix production bugs. The production just happens to live in someone else's house.
+An FDE is a software engineer who works inside the customer's organization and is responsible for getting their own company's product running for real in that customer's systems. They don't sell, and they don't write advisory reports. They write code, deploy it, and fix production bugs. The production just happens to live in someone else's house.
 
 ## The title comes from Palantir
 
@@ -32,7 +32,7 @@ In [OpenAI's FDE posting for London](https://openai.com/careers/forward-deployed
 
 If MCP servers are new to you, the post on [what MCP is](/ai-for-devs/mcp-model-context-protocol-la-gi) covers it. That's exactly the kind of work an FDE at an AI company does regularly: the layer between the model and the customer's internal systems.
 
-Put together, an FDE's week mixes a few modes. Some days you sit with the customer's end users and watch how they actually work. Some days you write code, review PRs, and debug a failure that only happens on the customer's infrastructure. And some meetings are with your own product team, telling them feature X is missing.
+Put together, an FDE's week mixes a few modes. Some days you sit with the customer's end users and watch how they work. Some days you write code, review PRs, and debug a failure that only happens on the customer's infrastructure. And some meetings are with your own product team, telling them feature X is missing.
 
 ## How it differs from software engineer, consultant, and solutions engineer
 
@@ -49,11 +49,11 @@ Palantir's own Deltas spell out the difference from consulting: consultants usua
 
 With solutions engineers the difference is timing. A solutions engineer helps win the contract. An FDE makes sure it isn't cancelled a year later.
 
-The lines between companies are blurry. Some call solutions engineers FDEs because it's easier to hire for, others call FDEs "implementation engineers". Read the job description, not the title.
+The lines between companies are blurry. Some call solutions engineers FDEs because it's easier to hire for, others call FDEs "implementation engineers". The job description tells you more than the title.
 
 ## The skills
 
-The technical side isn't mysterious, just wide. You need to read an unfamiliar codebase quickly, connect to someone else's APIs and databases, and deploy onto infrastructure you didn't choose. OpenAI's posting asks for production-grade code across frontend and backend in Python, JavaScript or similar, plus experience building LLM-powered systems.
+The technical side is broad. You need to read an unfamiliar codebase quickly, connect to someone else's APIs and databases, and deploy onto infrastructure you didn't choose. OpenAI's posting asks for production-grade code across frontend and backend in Python, JavaScript or similar, plus experience building LLM-powered systems.
 
 For a full stack developer working with React, Next.js, Node.js and NestJS, most of that toolkit is already there: spinning up an internal UI fast, writing services that call third-party APIs, handling auth and permissions. What's often missing is judging the quality of model output (the post on [LLM evals](/ai-for-devs/evals-do-chat-luong-llm) covers that) and keeping a system standing when the customer's API is slow or failing.
 
@@ -110,7 +110,7 @@ export class AcmeTicketSource implements TicketSource {
 
 The rest of the system, say an LLM pipeline that classifies tickets, only ever receives a `TicketSource`. When the second customer uses Zendesk instead of their own database, you write a `ZendeskTicketSource` and the core doesn't change by a line.
 
-One rule goes with it: anything you write a second time for a second customer moves into the core, and the product team hears about it. Both OpenAI and Anthropic put this in the job description: turn repeatable deployment patterns into shared tooling and feed field insights back to product. A good FDE leaves less custom code behind after each customer, not more.
+One rule goes with it: anything you write a second time for a second customer moves into the core, and the product team hears about it. Both OpenAI and Anthropic put this in the job description: turn repeatable deployment patterns into shared tooling and feed field insights back to product. A good FDE leaves less custom code behind after each customer.
 
 ## When this job isn't a fit
 

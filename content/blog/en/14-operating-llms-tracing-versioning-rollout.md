@@ -12,9 +12,9 @@ cover: /images/blog/14-van-hanh-llm-tracing-version-rollout-v2.webp
 
 # Operating LLMs in Production: Tracing, Versioning and Safe Rollouts
 
-The API returns 200, no exceptions, latency within limits — the dashboard is all green. Yet the chatbot just answered a customer using an expired document. Or a prompt edit kept the types intact, the build passed, and the bot started refusing far too many valid questions.
+The API returns 200, no exceptions, latency within limits, and the dashboard is all green. Yet the chatbot just answered a customer using an expired document. Or a prompt edit kept the types intact, the build passed, and the bot started refusing far too many valid questions.
 
-For AI applications, "the system runs" and "the results are usable" are two different questions. This post brings together two things that help answer the second one: **observing** every run, and **shipping changes** so there's always a way back. Both revolve around one idea: the prompt, the model and the retrieved data are all parts of one **behavior version**.
+For AI applications, "the system runs" and "the results are usable" are two different questions. To answer the second one, you need to observe every run and ship changes so there's always a way back. Both depend on treating the prompt, the model and the retrieved data as parts of one behavior version.
 
 ## Part 1 — Trace the path of a single question
 
@@ -54,15 +54,15 @@ The parent span needs to be created at the start of the request; with queues, yo
 - **RAG:** number of sources, index revision, candidates left after permission filtering.
 - **Cost:** take tokens from the provider's usage data; clearly flag when usage is missing because of a disconnect, and don't record estimated tokens as confirmed cost.
 
-Metrics should use labels with a bounded set of values (task type, error category). Don't put request IDs, user IDs or raw questions into metric labels — the number of series explodes quickly; those fields belong in traces.
+Metrics should use labels with a bounded set of values (task type, error category). Don't put request IDs, user IDs or raw questions into metric labels, because the number of series explodes quickly. Those fields belong in traces.
 
 ### Don't log full prompts by default
 
-Prompts, tool results and answers can contain customer data. Log only metadata by default. If you need content samples for debugging, decide upfront the sampling rate, how data is masked, who can see it and how long it's kept. Even exception messages can contain URLs or payloads — which is why the helper above records only an error category.
+Prompts, tool results and answers can contain customer data. Log only metadata by default. If you need content samples for debugging, decide upfront the sampling rate, how data is masked, who can see it and how long it's kept. Even exception messages can contain URLs or payloads, which is why the helper above records only an error category.
 
 ## Part 2 — Package changes into versions
 
-A trace is only useful if it tells you **which version** was running. Don't store just a `MODEL_NAME` variable; have a manifest:
+A trace is only useful if it tells you which version was running. Don't store just a `MODEL_NAME` variable; have a manifest:
 
 ```json
 {
@@ -88,7 +88,7 @@ Run your [eval suite](/ai-for-devs/evals-do-chat-luong-llm) on a representative 
 
 ### Shadow traffic: run in parallel, side effects off
 
-Shadow mode runs the new version on a sample of inputs while users keep receiving results from the old one — good for comparing format, retrieval and answers. The shadow branch must never send emails, modify orders or take payments: use read-only tools, or record "proposed actions" in a simulated environment.
+Shadow mode runs the new version on a sample of inputs while users keep receiving results from the old one. That makes it good for comparing format, retrieval and answers. The shadow branch must never send emails, modify orders or take payments: use read-only tools, or record "proposed actions" in a simulated environment.
 
 ### Canaries with stable groups
 
@@ -109,16 +109,16 @@ function inCanary(tenantId: string, conversationId: string, percent: number) {
 
 Hashing gives a stable assignment, but doesn't guarantee small samples hit the exact percentage. Store the release assigned at the start of a conversation so it doesn't change midway when you increase the percentage.
 
-Compare the canary against a control group **over the same time window**: schema errors, failed tools, user feedback, latency, task completion rate. A higher refusal rate can be good or bad depending on the questions — read samples against a rubric rather than treating it as an absolute signal. With little traffic, observe for longer; a few successful attempts don't prove the new version is better.
+Compare the canary against a control group over the same time window: schema errors, failed tools, user feedback, latency, task completion rate. A higher refusal rate can be good or bad depending on the questions, so read samples against a rubric rather than treating it as an absolute signal. With little traffic, observe for longer; a few successful attempts don't prove the new version is better.
 
 ### Roll back everything that travels with the model
 
-Keep the old configuration ready, but consider schemas, indexes and in-flight workflows too: new embeddings may not be compatible with old vectors; a workflow waiting for approval may need to continue with the tool version it was created with. And rolling back a prompt doesn't recall an email that was already sent — that's the job of [idempotency and reconciliation](/ai-for-devs/do-tin-cay-llm-timeout-retry-idempotency).
+Keep the old configuration ready, but consider schemas, indexes and in-flight workflows too: new embeddings may not be compatible with old vectors; a workflow waiting for approval may need to continue with the tool version it was created with. And rolling back a prompt doesn't recall an email that was already sent. That's the job of [idempotency and reconciliation](/ai-for-devs/do-tin-cay-llm-timeout-retry-idempotency).
 
 ## Connect traces to quality
 
 Tie the user's feedback button to the request ID. When an answer is reported as wrong, open the trace to see which documents were retrieved, which step was slow and which release was running; then add an anonymized case to your eval set.
 
-Traces explain **each individual run**. Evals tell you whether a change fixes **a whole class of problems**. Canary rollouts limit the **damage** when both miss something. With all three, you can change prompts or upgrade models without guessing.
+Traces explain each individual run, evals tell you whether a change fixes a whole class of problems, and canary rollouts limit the damage when both miss something. With all three, you can change prompts or upgrade models without guessing.
 
-Want to know more about [my product experience](/#experience)? Visit my homepage.
+[My product experience](/#experience) is on my homepage.

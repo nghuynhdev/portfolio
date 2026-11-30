@@ -123,7 +123,7 @@ Kubernetes asks two questions and reacts to each very differently:
 - **Liveness:** is the app stuck? If this probe fails more times than allowed, Kubernetes restarts the container.
 - **Readiness:** is the app ready to take requests? If it fails, the pod is removed from the list that receives traffic. The container is not restarted.
 
-Now think it through: if liveness also checks Redis, then when Redis goes down every one of your pods gets restarted, over and over. Restarting the app does not fix Redis. You now have a second incident on top of the first.
+If liveness also checks Redis, then when Redis goes down every one of your pods gets restarted, over and over. Restarting the app does not fix Redis. You now have a second incident on top of the first.
 
 The Spring Boot docs say outright that the liveness probe should not depend on health checks for external systems. The [Kubernetes docs](https://kubernetes.io/docs/concepts/workloads/pods/probes/) also warn that a badly implemented liveness probe can lead to cascading failures, and that it should only fail for unrecoverable problems such as a deadlock.
 
@@ -160,7 +160,7 @@ readinessProbe:
     port: 3000
 ```
 
-The funny part is that `/health/live` is nearly the original `/ping`. So `/ping` does have a use, as long as it is asked the right question.
+`/health/live` is nearly the original `/ping`, so `/ping` still has a use, as long as it answers the right question.
 
 ## Not everything belongs in readiness
 

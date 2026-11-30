@@ -64,6 +64,6 @@ State the commands or journeys run, their results and what wasn't checked. If th
 
 ## Use the workflow at the right scale
 
-Not every one-word change needs a big investigation. I use this workflow when a bug has several plausible causes, is hard to reproduce, or earlier fix attempts have failed. The goal is fewer guess-driven fixes and keeping [behavioral evidence](/ai-for-devs/dung-ai-viet-code-va-kiem-chung) — not longer reports for every task.
+Not every one-word change needs a big investigation. I use this workflow when a bug has several plausible causes, is hard to reproduce, or earlier fix attempts have failed. The goal is fewer guess-driven fixes and keeping [behavioral evidence](/ai-for-devs/dung-ai-viet-code-va-kiem-chung). Small tasks should still get short reports.
 
-Have a tricky bug you want to talk through? [Get in touch](/#contact) — I enjoy debugging cases like this.
+Have a tricky bug you want to talk through? [Get in touch](/#contact). I enjoy debugging cases like this.

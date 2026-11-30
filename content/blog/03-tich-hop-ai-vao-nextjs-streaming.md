@@ -12,9 +12,9 @@ cover: /images/blog/03-tich-hop-ai-vao-nextjs-streaming-v2.webp
 
 # Tích hợp AI vào app Next.js: làm luồng chat streaming cho tử tế
 
-Cái chatbox AI đầu tiên mình làm có một lỗi UX chết người: bấm gửi xong là một con spinner quay tròn 12–15 giây, rồi cả đoạn trả lời hiện ra một cục. Người dùng tưởng treo, bấm gửi lại lần nữa. Trong khi đó ChatGPT chữ chạy ra mượt mà, và bí mật không nằm ở model nhanh hơn, mà ở chỗ nó **stream** từng token về ngay khi model sinh ra.
+Cái chatbox AI đầu tiên mình làm có một lỗi UX chết người: bấm gửi xong là một con spinner quay tròn 12–15 giây, rồi cả đoạn trả lời hiện ra một cục. Người dùng tưởng treo, bấm gửi lại lần nữa. Trong khi đó chữ trên ChatGPT chạy ra mượt mà. Model của nó không cần nhanh hơn: nó stream từng token về ngay khi model sinh ra.
 
-Bài này đi thẳng vào cách làm luồng chat streaming trong Next.js App Router sao cho chạy được và không dính mấy cái bẫy thường gặp.
+Dưới đây là cách làm luồng chat streaming trong Next.js App Router sao cho chạy được và không dính mấy cái bẫy thường gặp.
 
 ## Vì sao phải stream
 
@@ -23,7 +23,7 @@ Hai lý do rất thực tế:
 - **Cảm giác nhanh.** Model sinh token dần dần; stream cho phép hiện chữ ngay từ token đầu thay vì đợi câu cuối. Thời gian tới chữ đầu tiên chỉ vài trăm ms, dù cả câu mất chục giây.
 - **Tránh timeout.** Một câu trả lời dài có thể vượt giới hạn thời gian của một request thường. Stream giữ kết nối mở và đẩy dữ liệu liên tục nên ít bị cắt ngang.
 
-Một hiểu lầm hay gặp: "muốn stream phải chạy Edge runtime". Không cần. Trên Next.js, [route handler](https://nextjs.org/docs/app/api-reference/file-conventions/route) chạy Node.js bình thường vẫn stream được (`ReadableStream`, [SSE](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events)), lại giữ đầy đủ Node API. Đừng thêm `export const runtime = 'edge'` chỉ để stream.
+Nhiều người nghĩ muốn stream phải chạy Edge runtime, nhưng trên Next.js, [route handler](https://nextjs.org/docs/app/api-reference/file-conventions/route) chạy Node.js bình thường vẫn stream được (`ReadableStream`, [SSE](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events)), lại giữ đầy đủ Node API. Đừng thêm `export const runtime = 'edge'` chỉ để stream.
 
 ## Phần server: một route handler đẩy token
 
@@ -49,7 +49,7 @@ export async function POST(req: Request) {
 }
 ```
 
-API key để trong biến môi trường phía server (ví dụ `OPENAI_API_KEY`), SDK tự đọc. Tuyệt đối không gọi provider trực tiếp từ client — lộ key là mất tiền.
+API key để trong biến môi trường phía server (ví dụ `OPENAI_API_KEY`), SDK tự đọc. Tuyệt đối không gọi provider trực tiếp từ client, vì lộ key là mất tiền.
 
 ## Phần client: `useChat` lo hết phần lằng nhằng
 
@@ -97,7 +97,7 @@ export default function Chat() {
 }
 ```
 
-Chữ sẽ chạy ra dần trong `messages`. Cái nút **Dừng** gọi `stop()` để hủy giữa chừng — nghe nhỏ nhưng là thứ người dùng rất cần khi model đang lan man.
+Chữ sẽ chạy ra dần trong `messages`. Nút Dừng gọi `stop()` để hủy giữa chừng. Nghe nhỏ, nhưng người dùng rất cần nó khi model đang lan man.
 
 ## Mấy cái bẫy mình từng dính
 
@@ -108,6 +108,6 @@ Chữ sẽ chạy ra dần trong `messages`. Cái nút **Dừng** gọi `stop()`
 
 ## Gắn thêm cho ra sản phẩm thật
 
-Khi đã chạy, những thứ nên thêm tiếp: lưu lịch sử hội thoại vào DB (nhớ phần context window ở [bài đầu series](/ai-for-devs/llm-hoat-dong-the-nao-cho-dev) — càng dài càng tốn), chèn dữ liệu của bạn vào câu trả lời bằng [RAG](/ai-for-devs/rag-tu-a-z-cho-dev-js), và cho model gọi công cụ bằng [tool calling](/ai-for-devs/ai-agent-dau-tien-function-calling). Khi lên production, đọc thêm [timeout, retry và fallback](/ai-for-devs/do-tin-cay-llm-timeout-retry-idempotency) để một lỗi mạng không biến thành ba hóa đơn. Nhưng khung xương thì chỉ có bấy nhiêu: một route handler stream, một hook ở client, và kỷ luật về chi phí cùng việc hủy request. Next.js là stack mình dùng hằng ngày (xem [các kỹ năng mình hay dùng](/#skills)), nên bài này đi thẳng vào App Router.
+Khi đã chạy, nên thêm tiếp mấy thứ: lưu lịch sử hội thoại vào DB (nhớ phần context window ở [bài đầu series](/ai-for-devs/llm-hoat-dong-the-nao-cho-dev), càng dài càng tốn), chèn dữ liệu của bạn vào câu trả lời bằng [RAG](/ai-for-devs/rag-tu-a-z-cho-dev-js), và cho model gọi công cụ bằng [tool calling](/ai-for-devs/ai-agent-dau-tien-function-calling). Khi lên production, đọc thêm [timeout, retry và fallback](/ai-for-devs/do-tin-cay-llm-timeout-retry-idempotency) để một lỗi mạng không biến thành ba hóa đơn. Còn khung xương thì chỉ có một route handler stream, một hook ở client, và kỷ luật về chi phí cùng việc hủy request. Next.js là stack mình dùng hằng ngày (xem [các kỹ năng mình hay dùng](/#skills)), nên bài này đi thẳng vào App Router.
 
-Làm được cái chatbox chạy chữ mượt rồi, bạn sẽ thấy phần "AI" hóa ra là phần dễ; phần khó và đáng tiền là UX, giới hạn, và xử lý lỗi — đúng chất việc của một fullstack dev.
+Làm được cái chatbox chạy chữ mượt rồi, bạn sẽ thấy phần gọi AI hóa ra là phần dễ. Thời gian chủ yếu đổ vào UX, giới hạn và xử lý lỗi, tức là việc quen thuộc của một fullstack dev.

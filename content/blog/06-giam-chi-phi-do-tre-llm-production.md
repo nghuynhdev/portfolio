@@ -14,11 +14,11 @@ cover: /images/blog/06-giam-chi-phi-do-tre-llm-production-v2.webp
 
 Lúc làm demo, gọi model nào cũng được, chậm vài giây cũng kệ. Đến khi lên production với vài nghìn người dùng, hai con số đập vào mặt: hóa đơn cuối tháng và độ trễ. Mình từng thấy một tính năng "tóm tắt" vô hại ngốn nhiều tiền hơn cả phần hạ tầng còn lại, chỉ vì gọi model to cho một việc mà model nhỏ thừa sức làm.
 
-Bài này gom những đòn thực sự hạ được chi phí và độ trễ, xếp theo mức "đáng làm trước".
+Các cách dưới đây xếp theo thứ tự nên làm trước.
 
 ## 1. Chọn đúng model cho đúng việc
 
-Đòn lớn nhất, làm trước tiên. Model mạnh nhất không phải lúc nào cũng cần. Phân loại cảm xúc, trích xuất field, định tuyến câu hỏi — mấy việc này một model nhỏ, rẻ hơn hàng chục lần, làm vẫn tốt. Để dành model to cho phần thật sự cần suy luận.
+Việc này tiết kiệm nhiều nhất nên làm đầu tiên. Phân loại cảm xúc, trích xuất field hay định tuyến câu hỏi đều là việc một model nhỏ, rẻ hơn hàng chục lần, làm vẫn tốt. Model to để dành cho phần thật sự cần suy luận.
 
 Một kiến trúc hay dùng là **routing**: một model nhỏ phân loại câu hỏi dễ hay khó, dễ thì nó trả lời luôn, khó mới chuyển lên model to.
 
@@ -30,7 +30,7 @@ const { text } = await generateText({ model, prompt: question });
 
 Chỉ cần phần lớn truy vấn rơi vào nhánh rẻ là hóa đơn đã khác hẳn.
 
-## 2. Cache — thứ miễn phí mà hay bị quên
+## 2. Cache: thứ miễn phí mà hay bị quên
 
 Rất nhiều câu hỏi lặp lại. Nếu hai người hỏi y hệt, không cần gọi model hai lần.
 
@@ -46,7 +46,7 @@ await redis.set(key, text, { EX: 3600 }); // sống 1 giờ
 return text;
 ```
 
-- **[Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) của nhà cung cấp.** Nếu nhiều request dùng chung một đoạn đầu prompt dài (system prompt, tài liệu nền), các provider cho cache phần tiền tố đó và tính giá rẻ hơn hẳn cho lần sau. Mẹo: đặt phần cố định lên *đầu* prompt, phần thay đổi xuống cuối, để tiền tố trùng nhau càng nhiều càng tốt.
+- **[Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) của nhà cung cấp.** Nếu nhiều request dùng chung một đoạn đầu prompt dài (system prompt, tài liệu nền), các provider cho cache phần tiền tố đó và tính giá rẻ hơn hẳn cho lần sau. Nên đặt phần cố định lên *đầu* prompt, phần thay đổi xuống cuối, để tiền tố trùng nhau càng nhiều càng tốt.
 
 ## 3. Cắt token thừa
 
@@ -58,7 +58,7 @@ Bạn trả tiền cả token vào lẫn token ra.
 
 ## 4. Streaming để "nhanh" mà không cần nhanh hơn
 
-Streaming không giảm tổng thời gian, nhưng giảm **thời gian tới chữ đầu tiên** xuống còn vài trăm ms. Người dùng cảm nhận là nhanh, và đó mới là cái họ quan tâm. Gần như mọi giao diện chat nên bật streaming — cách làm trong Next.js mình viết ở [bài streaming](/ai-for-devs/tich-hop-ai-vao-nextjs-streaming).
+Streaming không giảm tổng thời gian, nhưng giảm **thời gian tới chữ đầu tiên** xuống còn vài trăm ms. Người dùng thấy vậy là nhanh, và họ chỉ quan tâm cảm giác đó. Gần như mọi giao diện chat nên bật streaming. Cách làm trong Next.js mình viết ở [bài streaming](/ai-for-devs/tich-hop-ai-vao-nextjs-streaming).
 
 ## 5. Song song và gộp việc
 
@@ -70,7 +70,7 @@ const summaries = await Promise.all(
 );
 ```
 
-Tổng thời gian còn bằng lời gọi lâu nhất thay vì cộng dồn. Với việc theo lô không cần real-time (gắn nhãn hàng loạt), cân nhắc [batch API](https://platform.claude.com/docs/en/build-with-claude/batch-processing) nếu provider có — thường rẻ hơn đáng kể.
+Tổng thời gian còn bằng lời gọi lâu nhất thay vì cộng dồn. Với việc theo lô không cần real-time (gắn nhãn hàng loạt), cân nhắc [batch API](https://platform.claude.com/docs/en/build-with-claude/batch-processing) nếu provider có, vì giá thường rẻ hơn đáng kể.
 
 ## 6. Đo trước khi tối ưu
 
@@ -83,6 +83,6 @@ log.info({
 });
 ```
 
-Đây là phần mình quan tâm nhất với tư cách [fullstack developer](/#overview): tính năng AI hay đến đâu cũng phải sống được với hóa đơn và độ trễ.
+Với tư cách [fullstack developer](/#overview), mình quan tâm phần này nhất: tính năng AI hay đến đâu cũng phải sống được với hóa đơn và độ trễ.
 
-Thứ tự mình khuyên: đo trước, rồi chọn lại model cho đúng việc, rồi cache, rồi cắt token. Ba đòn đầu thường đã cắt phần lớn hóa đơn. Phần còn lại là kỷ luật: coi mỗi lời gọi LLM như một truy vấn tốn tiền, vì nó đúng là vậy.
+Thứ tự mình khuyên: đo trước, rồi chọn lại model cho đúng việc, rồi cache, rồi cắt token. Ba bước đầu thường đã cắt phần lớn hóa đơn. Sau đó, cứ coi mỗi lời gọi LLM là một truy vấn tốn tiền.

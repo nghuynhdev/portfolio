@@ -93,6 +93,6 @@ When a test fails, save the reproduction steps and the URL/data state too. An im
 
 Use test accounts and test data for anything that writes data. Don't trial-run sending emails or deleting real records just because the script says to click the final button. For external services, pick a test environment or a deliberate mock and record that limitation.
 
-After fixing a bug, rerun exactly the journey that made it appear. A good report states what has been proven and what hasn't; that's the foundation for combining it with [UI review](/ai-for-devs/lam-ui-voi-claude-code-skills) and an [evidence-driven debugging](/ai-for-devs/superpowers-debugging-claude-code) workflow.
+After fixing a bug, rerun exactly the journey that made it appear. A good report states what has been proven and what hasn't, and you can then pair it with [UI review](/ai-for-devs/lam-ui-voi-claude-code-skills) and an [evidence-driven debugging](/ai-for-devs/superpowers-debugging-claude-code) workflow.
 
 The blog and [my homepage](/) run in the same Next.js application, so this test suite protects both.

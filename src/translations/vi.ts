@@ -14,7 +14,7 @@ export const vi = {
   hero: {
     name: "Nguyễn Huỳnh",
     title: "Lập trình viên Full-stack Senior",
-    description: "5 năm kinh nghiệm chuyên về React.js, Next.js, Node.js và NestJS.\nXây dựng ứng dụng web có khả năng mở rộng với công nghệ hiện đại và thực hành tốt nhất.",
+    description: "5 năm kinh nghiệm với React.js, Next.js, Node.js và NestJS.\nMình làm ứng dụng web từ đầu đến cuối, từ giao diện tới API, hàng đợi và hạ tầng phía sau.",
     email: "nghuynh.dev@gmail.com",
     phone: "+84 327 514 700",
     location: "Thành phố Hồ Chí Minh, Việt Nam"
@@ -35,7 +35,7 @@ export const vi = {
       ]
     },
     okvip: {
-      company: "Asia Digital",
+      company: "Growza",
       position: "Lập trình viên Full-stack",
       duration: "04/2024 - 05/2025",
       description: [
@@ -66,15 +66,15 @@ export const vi = {
     coreStrengths: "Điểm mạnh cốt lõi",
     performance: {
       title: "Tối ưu hóa hiệu suất",
-      description: "Chuyên gia trong việc tối ưu hóa ứng dụng web để có hiệu suất và khả năng mở rộng tốt hơn"
+      description: "Làm ứng dụng web chạy nhanh hơn và chịu được nhiều người dùng hơn"
     },
     cleanCode: {
       title: "Code sạch",
-      description: "Đam mê viết code sạch, dễ bảo trì theo các thực hành tốt nhất"
+      description: "Viết code để người sau đọc hiểu và sửa được mà không sợ vỡ"
     },
     teamwork: {
       title: "Hợp tác nhóm",
-      description: "Kỹ năng làm việc nhóm và hợp tác mạnh mẽ với khả năng thích ứng nhanh"
+      description: "Làm việc nhóm tốt và bắt nhịp nhanh với dự án mới"
     }
   },
   education: {
@@ -84,28 +84,28 @@ export const vi = {
     accomplishmentsTitle: "Thành tựu chính",
     degree: "Cử nhân Công nghệ Phần mềm",
     university: "Đại học Công nghệ Bưu chính Viễn thông",
-    degreeDescription: "Chuyên ngành Công nghệ Phần mềm tập trung vào phát triển web hiện đại, hệ thống cơ sở dữ liệu và nguyên lý kỹ thuật phần mềm.",
+    degreeDescription: "Chuyên ngành Công nghệ Phần mềm, học về phát triển web, cơ sở dữ liệu và kỹ thuật phần mềm.",
     hackathon: {
       title: "HACKATHON - In Devs We Trust",
       company: "Nashtech Vietnam",
-      description: "Cuộc thi lập trình thuật toán với định dạng thi đấu theo nhóm. Thi đấu với nhiều đội khác với xếp hạng dựa trên tổng điểm đạt được."
+      description: "Cuộc thi thuật toán theo đội. Các đội được xếp hạng theo tổng điểm."
     },
     accomplishments: {
       quickLearner: {
         title: "Học nhanh",
-        description: "Khả năng thích ứng cao với khả năng nhanh chóng thành thạo các công nghệ và framework mới"
+        description: "Nắm công nghệ và framework mới nhanh"
       },
       timeManagement: {
         title: "Quản lý thời gian",
-        description: "Thành thạo trong việc ước lượng thời gian và lập kế hoạch dự án với việc giao hàng nhất quán"
+        description: "Ước lượng công việc sát thực tế và giao đúng hạn"
       },
       international: {
         title: "Kinh nghiệm quốc tế",
-        description: "Làm việc trên các dự án outsourcing cho khách hàng quốc tế qua nhiều múi giờ khác nhau"
+        description: "Làm dự án outsourcing cho khách hàng quốc tế ở nhiều múi giờ"
       },
       performance: {
         title: "Tập trung hiệu suất",
-        description: "Đam mê về code sạch, thực hành tốt nhất và tối ưu hóa hiệu suất"
+        description: "Quan tâm tới code dễ đọc và phần mềm chạy nhanh"
       }
     }
   },
@@ -114,7 +114,7 @@ export const vi = {
     locationLabel: "Địa điểm",
     title: "Liên hệ",
     subtitle: "Hãy kết nối",
-    description: "Tôi luôn quan tâm đến những cơ hội và sự hợp tác mới. Dù bạn có dự án trong đầu hay chỉ muốn chào hỏi, hãy thoải mái liên hệ!",
+    description: "Mình đang mở cho công việc và hợp tác mới. Bạn có dự án muốn làm, hoặc chỉ muốn chào hỏi, cứ nhắn cho mình.",
     form: {
       title: "Gửi tin nhắn",
       name: "Tên của bạn",
@@ -122,15 +122,15 @@ export const vi = {
       email: "Email của bạn",
       emailPlaceholder: "Nhập email của bạn",
       message: "Tin nhắn của bạn",
-      messagePlaceholder: "Hãy kể cho tôi về dự án của bạn hoặc chỉ chào hỏi!",
+      messagePlaceholder: "Kể cho mình về dự án của bạn, hoặc chỉ chào một câu cũng được",
       submit: "Gửi tin nhắn",
       sending: "Đang gửi...",
-      successMessage: "Cảm ơn bạn đã gửi tin nhắn! Tôi sẽ phản hồi sớm nhất có thể.",
+      successMessage: "Cảm ơn bạn đã nhắn! Mình sẽ trả lời sớm.",
       errorMessage: "Gửi tin nhắn thất bại. Vui lòng thử lại."
     },
     availability: {
       title: "Hiện đang sẵn sàng",
-      description: "Mở cho các cơ hội toàn thời gian, dự án freelance và công việc tư vấn. Chuyên về phát triển React.js, Next.js, Node.js và NestJS."
+      description: "Nhận việc toàn thời gian, dự án freelance và tư vấn, chủ yếu về React.js, Next.js, Node.js và NestJS."
     },
     footer: "<b>© 2026</b> Website được thiết kế và phát triển bởi <b>Huynh.</b>"
   },
@@ -140,24 +140,24 @@ export const vi = {
     projectsCompleted: "Dự án đã hoàn thành",
     technologies: "Công nghệ",
     title: "Tổng quan", 
-    subtitle: "Khám phá hành trình, kỹ năng và đam mê tạo ra những giải pháp sáng tạo của tôi",
+    subtitle: "Giới thiệu ngắn về mình và cách mình làm việc",
     aboutTitle: "Về tôi",
-    aboutDescription: "Tôi là Nguyễn Huỳnh (Huynh Nguyen), lập trình viên full stack senior với chuyên môn về các công nghệ web hiện đại. Tôi yêu thích tạo ra những giải pháp sáng tạo tạo ra sự khác biệt trong cuộc sống của mọi người.",
+    aboutDescription: "Mình là Nguyễn Huỳnh (Huynh Nguyen), lập trình viên full stack senior làm việc với các công nghệ web hiện đại. Mình thích làm những sản phẩm giải quyết được một vấn đề thật cho người dùng.",
     missionTitle: "Sứ mệnh của tôi",
-    missionDescription: "Tận dụng công nghệ để giải quyết các vấn đề thực tế và tạo ra những trải nghiệm có ý nghĩa thông qua code sạch, hiệu quả và có khả năng mở rộng.",
+    missionDescription: "Dùng phần mềm để giải quyết vấn đề thật, với code vẫn gọn và nhanh khi sản phẩm lớn dần.",
     approachTitle: "Phương pháp của tôi", 
-    approachDescription: "Tôi tin vào việc học hỏi liên tục, chú ý đến chi tiết và giải quyết vấn đề hợp tác để cung cấp các giải pháp chất lượng cao."
+    approachDescription: "Mình học liên tục và để ý chi tiết. Gặp vấn đề khó thì mình thích cùng team gỡ hơn là ôm một mình."
   },
   latestPosts: {
     eyebrow: "Blog",
     title: "Bài viết mới",
-    subtitle: "Ghi chép thực chiến về công nghệ web và làm sản phẩm với AI — React, Next.js, LLM, RAG, Claude Code.",
+    subtitle: "Ghi chép thực chiến về công nghệ web và làm sản phẩm với AI: React, Next.js, LLM, RAG, Claude Code.",
     viewAll: "Xem tất cả bài viết",
     readMore: "Đọc bài"
   },
   portfolio: {
     title: "Portfolio & Dự án",
-    subtitle: "Showcase các dự án gần đây và dự án cá nhân của tôi",
+    subtitle: "Các dự án gần đây và dự án cá nhân",
     addProject: "Thêm dự án mới",
     featured: "Dự án nổi bật",
     otherProjects: "Dự án khác",

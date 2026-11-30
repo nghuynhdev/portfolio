@@ -18,22 +18,22 @@ Ba vấn đề đó tương ứng ba bước của một quy trình làm UI, và
 
 | Bước | Câu hỏi | Skill |
 |---|---|---|
-| 1. Định hướng | Màu, chữ, khoảng cách, component dùng thế nào cho nhất quán? | **UI UX Pro Max** |
-| 2. Triển khai | Trang này cần điểm nhấn gì để có bản sắc? | **frontend-design** (Anthropic) |
-| 3. Review | Giao diện có lỗi tương tác, accessibility hay trạng thái nào bị bỏ sót? | **Web Design Guidelines** (Vercel) |
+| 1. Định hướng | Màu, chữ, khoảng cách, component dùng thế nào cho nhất quán? | UI UX Pro Max |
+| 2. Triển khai | Trang này cần điểm nhấn gì để có bản sắc? | frontend-design (Anthropic) |
+| 3. Review | Giao diện có lỗi tương tác, accessibility hay trạng thái nào bị bỏ sót? | Web Design Guidelines (Vercel) |
 
 Dùng cả ba theo thứ tự, mỗi bước có đầu ra riêng: quyết định thiết kế, giao diện, và danh sách vấn đề có bằng chứng. Nếu chưa rõ skill khác plugin và MCP thế nào, đọc trước bài [chọn skill cho Claude Code](/ai-for-devs/chon-skill-cho-claude-code).
 
 ## Bước 1 — UI UX Pro Max: chốt design system trước khi vẽ
 
-**UI UX Pro Max** của `nextlevelbuilder` cung cấp hướng dẫn thiết kế kèm dữ liệu tra cứu về phong cách, bảng màu, typography và UX. Đây là skill cộng đồng; [repo gốc](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) là nơi kiểm tra hướng dẫn cài và bản cập nhật. Theo README, nhập trong phiên Claude Code (không phải terminal):
+UI UX Pro Max là skill cộng đồng của `nextlevelbuilder`, cung cấp hướng dẫn thiết kế kèm dữ liệu tra cứu về phong cách, bảng màu, typography và UX. [Repo gốc](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) là nơi kiểm tra hướng dẫn cài và bản cập nhật. Theo README, nhập trong phiên Claude Code (không phải terminal):
 
 ```text
 /plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill
 /plugin install ui-ux-pro-max@ui-ux-pro-max-skill
 ```
 
-Một số thao tác tra cứu của skill dùng Python — cài plugin không có nghĩa máy đã có đủ runtime. Thiếu công cụ thì xử lý theo thông báo, đừng để Claude bỏ qua bước rồi vẫn báo đã áp dụng đầy đủ.
+Một số thao tác tra cứu của skill dùng Python, và cài plugin không có nghĩa máy đã có đủ runtime. Thiếu công cụ thì xử lý theo thông báo, đừng để Claude bỏ qua bước rồi vẫn báo đã áp dụng đầy đủ.
 
 Brief tốt có chủ thể, người dùng và việc chính:
 
@@ -47,11 +47,11 @@ Trước khi sửa, nêu hướng typography, spacing, màu và phân cấp thô
 Kiểm tra cả mobile, empty state, loading và lỗi tải dữ liệu.
 ```
 
-Đừng chỉ nhận một ảnh chụp đẹp. Yêu cầu ghi thành **quy tắc dùng lại được**: cỡ chữ, khoảng cách, màu semantic, nút chính/phụ, trạng thái focus. Repo đã có design token thì ánh xạ vào đó trước khi tạo token mới. Gợi ý trong `SKILL.md` của dự án là đầu vào tham khảo; quyết định cuối vẫn phải hợp brand và nội dung.
+Đừng chỉ nhận một ảnh chụp đẹp. Yêu cầu Claude ghi thành quy tắc dùng lại được: cỡ chữ, khoảng cách, màu semantic, nút chính/phụ, trạng thái focus. Repo đã có design token thì ánh xạ vào đó trước khi tạo token mới. Gợi ý trong `SKILL.md` của dự án là đầu vào tham khảo; quyết định cuối vẫn phải hợp brand và nội dung.
 
 ## Bước 2 — frontend-design: tạo điểm nhấn có chủ đích
 
-Skill **frontend-design** trong repo `anthropics/skills` tập trung vào hướng thị giác, typography và quyết định thiết kế có chủ đích — hợp khi xây UI mới hoặc làm lại diện mạo. Cài bằng Skills CLI trong terminal:
+Skill frontend-design trong repo `anthropics/skills` tập trung vào hướng thị giác, typography và quyết định thiết kế có chủ đích, hợp khi xây UI mới hoặc làm lại diện mạo. Cài bằng Skills CLI trong terminal:
 
 ```bash
 npx skills add anthropics/skills --skill frontend-design -a claude-code
@@ -67,13 +67,13 @@ Nội dung có sẵn: mô tả ngắn, ví dụ sử dụng, ba giới hạn và
 Giữ logo, màu thương hiệu và các token đã chốt ở bước trước; dùng tiếng Việt.
 ```
 
-Chọn **một** điểm nhấn phục vụ nội dung: thư viện xử lý ảnh mở bằng tương tác trước/sau, công cụ CLI mở bằng lệnh mẫu và output, blog kỹ thuật cho thấy bài nổi bật cùng lộ trình đọc. Không phải trang nào cũng cần khác lạ — trang đăng nhập cần rõ và quen. Yêu cầu Claude giải thích điểm nhấn giúp người đọc hiểu hay quyết định điều gì; nếu không trả lời được, bỏ nó.
+Chọn **một** điểm nhấn phục vụ nội dung: thư viện xử lý ảnh mở bằng tương tác trước/sau, công cụ CLI mở bằng lệnh mẫu và output, blog kỹ thuật cho thấy bài nổi bật cùng lộ trình đọc. Không phải trang nào cũng cần khác lạ. Trang đăng nhập cần rõ và quen. Yêu cầu Claude giải thích điểm nhấn giúp người đọc hiểu hay quyết định điều gì; nếu không trả lời được, bỏ nó.
 
 Hai lưu ý khi dùng chung với bước 1: giữ các token đã chốt làm ràng buộc, đừng để mỗi skill tự quyết một bảng màu; và không để AI tự chế testimonial, số liệu hay ảnh sản phẩm cho đủ bố cục.
 
 ## Bước 3 — Web Design Guidelines: review có bằng chứng
 
-Skill **web-design-guidelines** của Vercel review UI code theo [Web Interface Guidelines](https://vercel.com/design/guidelines). Nguồn ở `vercel-labs/agent-skills`:
+Skill web-design-guidelines của Vercel review UI code theo [Web Interface Guidelines](https://vercel.com/design/guidelines). Nguồn ở `vercel-labs/agent-skills`:
 
 ```bash
 npx skills add vercel-labs/agent-skills --skill web-design-guidelines -a claude-code

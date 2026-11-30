@@ -14,18 +14,18 @@ cover: /images/blog/07-evals-do-chat-luong-llm-v2.webp
 
 Có một kiểu "test" mình thấy hầu như ai làm AI lúc đầu cũng dùng: gõ vài câu, thấy model trả lời xuôi tai, gật gù "ổn rồi", đẩy lên production. Vấn đề là "vài câu thấy ổn" không nói lên gì về mấy nghìn câu thật người dùng sẽ hỏi. Và tệ hơn: hôm sau bạn sửa một chữ trong prompt, 20% ca đang đúng bỗng sai, mà không ai hay cho tới khi khách phàn nàn.
 
-Lời giải là **evals** — bộ đánh giá tự động cho tính năng AI. Nghĩ đơn giản: nó là unit test, nhưng cho thứ có đầu ra không cố định.
+Cách xử lý là dùng **evals**, tức bộ đánh giá tự động cho tính năng AI. Có thể hiểu nó như unit test cho thứ có đầu ra không cố định.
 
 ## Vì sao không test như code thường
 
-Code thường: cùng input ra cùng output, `expect(x).toBe(y)`. LLM thì có yếu tố xác suất, cùng prompt có thể ra chữ khác nhau mà vẫn đúng ý. Nên eval không hỏi "có đúng từng chữ không", mà hỏi "có đạt tiêu chí không" trên **một tập đủ lớn và đa dạng**. Mục tiêu không phải 100% hoàn hảo, mà là một con số bạn theo dõi được: lần đổi này làm nó tốt lên hay tệ đi.
+Code thường: cùng input ra cùng output, `expect(x).toBe(y)`. LLM thì có yếu tố xác suất, cùng prompt có thể ra chữ khác nhau mà vẫn đúng ý. Nên eval không hỏi "có đúng từng chữ không", mà hỏi "có đạt tiêu chí không" trên **một tập đủ lớn và đa dạng**. Không cần đạt 100%. Bạn cần một con số theo dõi được để biết lần đổi này làm nó tốt lên hay tệ đi.
 
 ## Bước 1: dựng tập test
 
-Đây là phần tốn công nhất và cũng giá trị nhất. Gom 30–100 ca gồm:
+Phần này tốn công nhất và cũng có giá trị nhất. Gom 30–100 ca gồm:
 - Ca thường gặp (happy path).
 - Ca biên, ca khó, ca mơ hồ.
-- **Ca từng sai** — mỗi lần phát hiện model trả lời dở ngoài thực tế, thêm vào tập. Tập eval lớn dần theo bug, giống regression test.
+- Ca từng sai: mỗi lần phát hiện model trả lời dở ngoài thực tế, thêm vào tập. Tập eval lớn dần theo bug, giống regression test.
 
 Mỗi ca gồm input, và "đáp án đúng" hoặc tiêu chí đạt.
 
@@ -39,7 +39,7 @@ const cases = [
 
 ## Bước 2: chọn cách chấm
 
-Tùy loại output mà dùng cách khác nhau — thường phối hợp:
+Tùy loại output mà chọn cách chấm, và thường phải phối hợp vài cách:
 
 - **Khớp chính xác / enum.** Với việc phân loại hay trích xuất field, output có đáp án rõ ràng. Chấm `===` là xong, rẻ và chắc.
 - **Assertion / quy tắc.** Kiểm các điều kiện: có chứa mã đơn không, có phải JSON hợp lệ không, độ dài trong khoảng không, có tránh được từ cấm không. Code thuần, nhanh, không tốn tiền.
@@ -52,7 +52,7 @@ function grade(output, e) {
 }
 ```
 
-- **[LLM-as-judge](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests).** Với output tự do (câu trả lời, bản tóm tắt), dùng một model khác chấm theo rubric: "câu trả lời có bám ngữ cảnh không, có đúng trọng tâm không, cho điểm 1–5". Mạnh nhưng phải cẩn thận: cho judge tiêu chí thật rõ, và thỉnh thoảng đối chiếu điểm của judge với đánh giá của người để chắc nó không chấm tùy hứng.
+- **[LLM-as-judge](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests).** Với output tự do (câu trả lời, bản tóm tắt), dùng một model khác chấm theo rubric: "câu trả lời có bám ngữ cảnh không, có đúng trọng tâm không, cho điểm 1–5". Cách này hiệu quả nhưng cần cẩn thận: cho judge tiêu chí thật rõ, và thỉnh thoảng đối chiếu điểm của judge với đánh giá của người để chắc nó không chấm tùy hứng.
 
 ```ts
 const judgePrompt = `Chấm câu trả lời theo thang 1-5.
@@ -65,7 +65,7 @@ Trả lời: ${answer}`;
 
 ## Bước 3: chạy và đọc kết quả
 
-Chạy toàn tập, in ra tỉ lệ đạt và — quan trọng — **danh sách ca trượt**. Con số tổng (ví dụ 86%) để theo dõi xu hướng; các ca trượt để biết cần sửa gì. Khi đổi prompt hay đổi model, chạy lại và so: tốt lên ở đâu, hỏng ra ở đâu. Nhiều lần bạn sẽ thấy một chỉnh sửa "rõ ràng là tốt hơn" lại kéo tụt vài ca khác — đó chính là thứ eval sinh ra để bắt.
+Chạy toàn tập, in ra tỉ lệ đạt và nhất là **danh sách ca trượt**. Con số tổng (ví dụ 86%) để theo dõi xu hướng; các ca trượt để biết cần sửa gì. Khi đổi prompt hay đổi model, chạy lại và so: tốt lên ở đâu, hỏng ra ở đâu. Nhiều lần bạn sẽ thấy một chỉnh sửa "rõ ràng là tốt hơn" lại kéo tụt vài ca khác, và eval sinh ra để bắt đúng những lần như vậy.
 
 ## Bước 4: đưa vào CI
 
@@ -77,6 +77,6 @@ Khi bộ eval đã đáng tin, cho nó chạy trong CI mỗi lần sửa prompt,
 - **Đừng để judge tự sướng.** LLM-as-judge tiện nhưng có thiên lệch; ưu tiên assertion ở đâu có thể, chỉ dùng judge cho phần thật sự chủ quan.
 - **Eval cũng tốn tiền và thời gian.** Giữ tập gọn, chạy đủ đại diện, không cần chạy nghìn ca mỗi commit.
 
-Có evals rồi, câu hỏi "model mới ra có nên đổi không", "đổi prompt này an toàn chứ" không còn trả lời bằng cảm giác, mà bằng một con số. Đó là ranh giới giữa nghịch AI cho vui và đưa AI vào sản phẩm một cách chuyên nghiệp.
+Có evals rồi, câu hỏi "model mới ra có nên đổi không", "đổi prompt này an toàn chứ" sẽ được trả lời bằng một con số thay cho cảm giác.
 
 Bạn có thể xem thêm [nền tảng và kinh nghiệm của mình](/#overview) để biết các ví dụ trong bài đến từ đâu.

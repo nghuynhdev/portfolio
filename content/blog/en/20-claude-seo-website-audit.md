@@ -14,7 +14,7 @@ cover: /images/blog/20-claude-seo-audit-website-v2.webp
 
 A long SEO report can contain lots of tasks without telling you what to fix first. For a developer, the most useful part is connecting each finding to a URL, an HTML snippet or a source file, then confirming the change actually solved the problem.
 
-This post is about **AgriciDaniel's Claude SEO**, a community skill/plugin set for Claude Code — not every repo with "SEO" in its name. The [original repo](https://github.com/AgriciDaniel/claude-seo) has the install instructions, runtime requirements and the external data integrations it supports.
+This post is about AgriciDaniel's Claude SEO, a community skill/plugin set for Claude Code, not any repo that happens to have "SEO" in its name. The [original repo](https://github.com/AgriciDaniel/claude-seo) has the install instructions, runtime requirements and the external data integrations it supports.
 
 ## Install, then start with a small scope
 
@@ -48,7 +48,7 @@ Separate confirmed issues from hypotheses that need more data.
 Don't infer traffic, search volume or rankings without a source.
 ```
 
-These are constraints on the task, not a guarantee the tool has enough data. If a page can't be fetched, the correct conclusion is "not observed". If it only read the repo source, the report should distinguish intended configuration from the HTML the site actually serves.
+These lines constrain how the task is done; the tool can still lack data. If a page can't be fetched, the correct conclusion is "not observed". If it only read the repo source, the report should distinguish intended configuration from the HTML the site actually serves.
 
 ## For a blog, check one complete journey
 

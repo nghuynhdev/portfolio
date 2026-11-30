@@ -21,9 +21,9 @@ export const blogStrings = {
       'AI cho developer, học AI, LLM, prompt engineering, RAG, AI agent, MCP, lập trình AI, AI thực chiến',
     heroTitle: 'AI thực chiến cho Developer',
     heroIntroBefore: 'Mình là ',
-    heroIntroLink: 'Nguyễn Huỳnh, một Full Stack Developer',
+    heroIntroLink: 'Nguyễn Huỳnh, một Senior Full Stack Developer',
     heroIntroAfter:
-      ' (React.js, Next.js, Node.js, NestJS). Đây là nơi mình ghi lại những thứ học được khi làm sản phẩm với AI — viết từ trải nghiệm thật, có code chạy được.',
+      ' (React.js, Next.js, Node.js, NestJS). Đây là nơi mình ghi lại những thứ học được khi làm sản phẩm với AI. Bài nào cũng viết từ việc làm thật và có code chạy được.',
     page: (n: number) => `Trang ${n}`,
     pageTitle: (n: number) => `AI for Devs — Trang ${n}`,
     pageDescription: (n: number, total: number) =>
@@ -78,7 +78,7 @@ export const blogStrings = {
         'blog lập trình, React, Next.js, Node.js, NestJS, TypeScript, AI cho developer, kinh nghiệm lập trình web',
       heroTitle: 'Blog',
       heroIntroBefore: 'Mình là ',
-      heroIntroLink: 'Nguyễn Huỳnh, một Full Stack Developer',
+      heroIntroLink: 'Nguyễn Huỳnh, một Senior Full Stack Developer',
       heroIntroAfter:
         '. Ở đây có series AI for Devs và những ghi chép về công nghệ web mình dùng hằng ngày: React, Next.js, Node.js, TypeScript.',
       pageTitle: (n: number) => `Blog — Trang ${n}`,
@@ -89,7 +89,7 @@ export const blogStrings = {
       label: 'Tác giả',
       homeAria: 'Về trang chủ Nguyễn Huỳnh',
       role: 'Full Stack Developer · TP.HCM',
-      bio: '5 năm kinh nghiệm React.js, Next.js, Node.js, NestJS. Mình viết về AI từ những gì làm thật trong dự án — không lý thuyết suông.',
+      bio: '5 năm kinh nghiệm React.js, Next.js, Node.js, NestJS. Mình viết về AI từ những gì đã làm thật trong dự án.',
       portfolio: 'Xem portfolio',
       contact: 'Liên hệ',
     },
@@ -105,9 +105,9 @@ export const blogStrings = {
       'AI for developers, learn AI, LLM, prompt engineering, RAG, AI agents, MCP, AI engineering, practical AI',
     heroTitle: 'Practical AI for Developers',
     heroIntroBefore: "I'm ",
-    heroIntroLink: 'Nguyen Huynh, a Full Stack Developer',
+    heroIntroLink: 'Nguyen Huynh, a Senior Full Stack Developer',
     heroIntroAfter:
-      ' (React.js, Next.js, Node.js, NestJS). This is where I write down what I learn building products with AI — from real projects, with code that runs.',
+      ' (React.js, Next.js, Node.js, NestJS). This is where I write down what I learn building products with AI. Every post comes from real project work and has code that runs.',
     page: (n: number) => `Page ${n}`,
     pageTitle: (n: number) => `AI for Devs — Page ${n}`,
     pageDescription: (n: number, total: number) =>
@@ -159,7 +159,7 @@ export const blogStrings = {
         'programming blog, React, Next.js, Node.js, NestJS, TypeScript, AI for developers, web development',
       heroTitle: 'Blog',
       heroIntroBefore: "I'm ",
-      heroIntroLink: 'Nguyen Huynh, a Full Stack Developer',
+      heroIntroLink: 'Nguyen Huynh, a Senior Full Stack Developer',
       heroIntroAfter:
         '. Here you will find the AI for Devs series and notes on the web tech I use every day: React, Next.js, Node.js, TypeScript.',
       pageTitle: (n: number) => `Blog — Page ${n}`,
@@ -170,7 +170,7 @@ export const blogStrings = {
       label: 'Author',
       homeAria: "Nguyen Huynh's homepage",
       role: 'Full Stack Developer · Ho Chi Minh City',
-      bio: '5 years with React.js, Next.js, Node.js and NestJS. I write about AI from what I actually ship in projects — no hand-waving.',
+      bio: '5 years with React.js, Next.js, Node.js and NestJS. I write about AI based on what I have shipped in real projects.',
       portfolio: 'View portfolio',
       contact: 'Contact',
     },

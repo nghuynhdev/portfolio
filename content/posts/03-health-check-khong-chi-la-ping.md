@@ -116,14 +116,14 @@ Hàm `withTimeout` là phần quan trọng nhất của đoạn code này. Một
 
 ## Liveness và readiness: hai câu hỏi khác nhau
 
-Tới đây nhiều người dừng lại: một endpoint `/health` kiểm tra đủ thứ, đưa cho Kubernetes dùng cho mọi loại probe. Đây là chỗ dễ tự gây sự cố.
+Tới đây nhiều người dừng lại: một endpoint `/health` kiểm tra đủ thứ, đưa cho Kubernetes dùng cho mọi loại probe. Làm vậy rất dễ tự gây sự cố.
 
 Kubernetes hỏi hai câu, và phản ứng với mỗi câu rất khác nhau:
 
 - **Liveness:** app có bị kẹt cứng không? Nếu probe này hỏng quá số lần cho phép, Kubernetes khởi động lại container.
 - **Readiness:** app có sẵn sàng nhận request không? Nếu hỏng, pod bị rút khỏi danh sách nhận traffic. Container không bị khởi động lại.
 
-Giờ thử nghĩ: nếu liveness cũng kiểm tra Redis, thì khi Redis sập, toàn bộ pod của bạn bị khởi động lại, hết lượt này tới lượt khác. Khởi động lại app không sửa được Redis. Bạn chỉ có thêm một sự cố thứ hai chồng lên sự cố đầu.
+Nếu liveness cũng kiểm tra Redis, thì khi Redis sập, toàn bộ pod của bạn bị khởi động lại, hết lượt này tới lượt khác. Khởi động lại app không sửa được Redis. Bạn chỉ có thêm một sự cố thứ hai chồng lên sự cố đầu.
 
 Tài liệu Spring Boot nói thẳng rằng liveness probe không nên phụ thuộc vào health check của hệ thống bên ngoài. [Tài liệu Kubernetes](https://kubernetes.io/docs/concepts/workloads/pods/probes/) cũng cảnh báo liveness cấu hình sai có thể gây lỗi dây chuyền, và nó chỉ nên báo hỏng với những lỗi không tự phục hồi được như deadlock.
 
@@ -160,7 +160,7 @@ readinessProbe:
     port: 3000
 ```
 
-Buồn cười ở chỗ `/health/live` gần như chính là `/ping` ban đầu. Vậy là `/ping` vẫn có chỗ dùng, miễn là dùng đúng câu hỏi.
+`/health/live` gần như chính là `/ping` ban đầu, nên `/ping` vẫn có chỗ dùng, miễn là dùng cho đúng câu hỏi.
 
 ## Không phải thứ gì cũng đáng đưa vào readiness
 

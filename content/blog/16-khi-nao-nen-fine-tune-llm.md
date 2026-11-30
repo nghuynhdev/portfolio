@@ -28,7 +28,7 @@ Mình sẽ phân loại ca lỗi trước khi chọn giải pháp:
 | Thường viết sai giọng đã được định nghĩa rõ | Few-shot, bộ đánh giá giọng, rồi thử fine-tuning |
 | Gọi nhầm tool hoặc sai quyền | Mô tả tool, routing và tầng thực thi |
 
-Đây là thứ tự điều tra mình đề xuất, không phải ranh giới tuyệt đối. RAG và fine-tuning cũng có thể dùng cùng nhau: một phần cung cấp bằng chứng mới, một phần giúp cách xử lý tác vụ phù hợp hơn.
+Đó là thứ tự mình đề xuất khi điều tra, và các dòng có thể chồng lên nhau. RAG và fine-tuning cũng dùng cùng nhau được: RAG cung cấp bằng chứng mới, fine-tuning giúp cách xử lý tác vụ phù hợp hơn.
 
 ## LoRA giảm phần phải huấn luyện
 
@@ -70,4 +70,4 @@ Giữ một baseline gồm model gốc, prompt rõ và ví dụ tốt. Dùng val
 
 Ghi thêm chi phí huấn luyện, chi phí phục vụ và độ trễ. Nếu adapter chỉ nhỉnh hơn baseline ở ca dễ nhưng làm hỏng nhóm quan trọng, chưa có lý do triển khai. Một thử nghiệm fine-tuning hữu ích phải trả lời được: nó sửa loại lỗi nào, với đánh đổi gì, và có lặp lại kết quả đó trên dữ liệu chưa dùng để chọn cấu hình không?
 
-Mình là [Huỳnh](/), fullstack developer ở TP.HCM — series AI for Devs là nơi mình ghi lại những quyết định kiểu này.
+Mình là [Huỳnh](/), fullstack developer ở TP.HCM. Series AI for Devs là nơi mình ghi lại những quyết định kiểu này.

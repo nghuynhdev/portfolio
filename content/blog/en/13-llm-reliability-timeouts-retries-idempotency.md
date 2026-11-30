@@ -14,10 +14,10 @@ cover: /images/blog/13-do-tin-cay-llm-timeout-retry-idempotency-v2.webp
 
 Two very ordinary incidents when you put an LLM into production:
 
-- A slow request makes the frontend retry. The backend has its own retry. So does the SDK. Each layer allows three attempts, nested inside each other — one user click becomes **27 calls** to the model, right when the provider is overloaded.
-- An agent drafts an email, calls the email service, and the worker dies before recording "sent". The job restarts from the beginning — the customer receives **two identical emails**.
+- A slow request makes the frontend retry. The backend has its own retry. So does the SDK. Each layer allows three attempts, nested inside each other, so one user click becomes 27 calls to the model, right when the provider is overloaded.
+- An agent drafts an email, calls the email service, and the worker dies before recording "sent". The job restarts from the beginning, and the customer receives two identical emails.
 
-These are two sides of the same problem: the system has to know what to do when a call fails or its outcome is unknown. For read-only operations, the answer is controlled retries. For operations with side effects, the answer is idempotency and reconciliation. This post covers both.
+Both come down to one question: what the system does when a call fails or its outcome is unknown. For read-only operations, the answer is controlled retries. For operations with side effects, the answer is idempotency and reconciliation.
 
 ## Part 1 — Read-only operations: timeouts and budgeted retries
 
@@ -25,7 +25,7 @@ These are two sides of the same problem: the system has to know what to do when 
 
 Check the defaults of your SDK, gateway and queue before writing another loop. One place should decide the number of attempts and the time remaining; the other layers cooperate instead of multiplying retries.
 
-[AWS analyzes timeouts, retries and backoff with jitter](https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter) and stresses a point that's easy to forget: **a timeout doesn't prove the side effect didn't happen**. A model call that was cut off may still have been billed; a notification tool may have already sent its message.
+[AWS analyzes timeouts, retries and backoff with jitter](https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter) and makes a point that's easy to forget: a timeout doesn't prove the side effect didn't happen. A model call that was cut off may still have been billed; a notification tool may have already sent its message.
 
 ### A deadline for the whole request
 
@@ -64,7 +64,7 @@ async function requestWithBudget(url: string, payload: unknown, budgetMs = 12_00
 }
 ```
 
-This function is only for reads or for generating results that haven't been shown yet. In a real application, read the [`Retry-After`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Retry-After) header (both the seconds and HTTP-date forms) and stop if the retry time exceeds the deadline; distinguish a 429 from rate limiting from an exhausted quota. Authentication errors, malformed payloads or a model that doesn't support a feature need configuration fixes — repeating the identical call just costs more money.
+This function is only for reads or for generating results that haven't been shown yet. In a real application, read the [`Retry-After`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Retry-After) header (both the seconds and HTTP-date forms) and stop if the retry time exceeds the deadline; distinguish a 429 from rate limiting from an exhausted quota. Authentication errors, malformed payloads or a model that doesn't support a feature need configuration fixes, since repeating the identical call just costs more money.
 
 ### Streaming can't be silently replayed
 
@@ -91,7 +91,7 @@ awaiting_approval -> approved -> sending -> sent
                                         -> needs_reconciliation
 ```
 
-Every state transition needs a clear condition. A worker only takes the `approved -> sending` step when the version still matches — use a conditional update or a database lock so two workers can't take the same step. Frameworks such as LangGraph have checkpointing for recovery, but a checkpoint doesn't magically make an external API "exactly once".
+Every state transition needs a clear condition. A worker only takes the `approved -> sending` step when the version still matches. Use a conditional update or a database lock so two workers can't take the same step. Frameworks such as LangGraph have checkpointing for recovery, but a checkpoint doesn't magically make an external API "exactly once".
 
 ### An idempotency key represents one action
 
@@ -114,11 +114,11 @@ function deliveryKey(action: ApprovedAction) {
 
 The action must be stored before the API is called. Editing the content creates a new revision that needs approval again; never reuse an old key for a different payload.
 
-If the service supports neither idempotency nor status lookup, a timeout leaves the outcome **unknown**. Move to reconciliation instead of marking it failed and sending again — "no response" doesn't prove the email wasn't sent.
+If the service supports neither idempotency nor status lookup, a timeout leaves the outcome unknown. Move to reconciliation instead of marking it failed and sending again, because "no response" doesn't prove the email wasn't sent.
 
 ### Approvers must approve the exact payload that will run
 
-The approval screen shows the recipient, subject, content and impact. When someone approves, the server checks identity, permissions and revision; if the content changes afterwards, the old approval is void. A sentence like "the user agreed" in model output is not proof of approval — store the decision in your application data, tied to a specific payload.
+The approval screen shows the recipient, subject, content and impact. When someone approves, the server checks identity, permissions and revision; if the content changes afterwards, the old approval is void. A sentence like "the user agreed" in model output is not proof of approval. Store the decision in your application data, tied to a specific payload.
 
 ### An outbox connects the database to the worker
 
@@ -126,11 +126,13 @@ In the same transaction that stores the approved action, write an outbox record.
 
 ## Test by breaking things on purpose
 
-The cases most worth running are not the happy path:
+The cases most worth running are the failure cases:
 
-- The provider returns 503 repeatedly → the request stops at the deadline without exceeding the attempt count.
-- A crash right after the email API succeeds → the re-run doesn't send a second time.
-- Two workers pick up the same job → only one executes it.
-- The user edits the content after approval → the old action is rejected. Most of this post is familiar backend discipline that I apply in [my full-stack projects](/#experience) — there's just an LLM in the middle now.
+- The provider returns 503 repeatedly: the request must stop at the deadline without exceeding the attempt count.
+- A crash right after the email API succeeds: the re-run must not send a second time.
+- Two workers pick up the same job: only one may execute it.
+- The user edits the content after approval: the old action must be rejected.
+
+Most of this post is familiar backend discipline that I apply in [my full-stack projects](/#experience), with an LLM in the middle now.
 
 If your system knows whether to continue, refuse or ask for reconciliation in each case, you have a far more trustworthy foundation than an agent that only runs smoothly in a demo. The next step is [tracing every step](/ai-for-devs/van-hanh-llm-tracing-version-rollout) so that when an incident happens, you know where it stopped.

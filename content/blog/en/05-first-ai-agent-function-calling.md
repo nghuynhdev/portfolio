@@ -12,15 +12,15 @@ cover: /images/blog/05-ai-agent-dau-tien-function-calling-v2.webp
 
 # Building Your First AI Agent: Understanding Function/Tool Calling Properly
 
-Marketing has made "AI agent" sound far more mysterious than it is. Strip it down and an agent is just an LLM given some **tools** it can call, plus a **loop** that lets it call a tool, read the result and decide the next step. That's all. No consciousness, no scheming — just token prediction plus the ability to say "I want to run this function with these arguments".
+Marketing has made "AI agent" sound far more mysterious than it is. Strip it down and an agent is just an LLM given some tools it can call, plus a loop that lets it call a tool, read the result and decide the next step. Underneath it is still token prediction, plus the ability to say "I want to run this function with these arguments".
 
-This post goes from the mechanics of [tool calling](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview) to building a small working agent, and more importantly: what you must block so it doesn't do damage.
+This post goes from the mechanics of [tool calling](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview) to building a small working agent, and then to what you must block so it doesn't do damage.
 
 ## What tool calling really is
 
-An LLM on its own can't run code, can't call APIs and doesn't know the current time. Tool calling fills that gap. You describe a list of functions to the model — name, purpose, parameters (as a schema). When a question needs one of them, the model **doesn't make up the result**; it returns a request: "call `getWeather` with `{ city: 'Da Nang' }`". Your code runs the real function, gets the result and passes it back to the model. The model uses that result to write the answer.
+An LLM on its own can't run code, can't call APIs and doesn't know the current time. Tool calling fills that gap. You describe a list of functions to the model with their names, purposes and parameters (as a schema). When a question needs one of them, the model returns a request instead of producing the result itself: "call `getWeather` with `{ city: 'Da Nang' }`". Your code runs the real function, gets the result and passes it back to the model. The model uses that result to write the answer.
 
-The key point to remember: **the model only proposes the call; your code is what executes it.** That means every safety boundary is in your hands.
+The model only proposes the call and your code executes it, so every safety boundary is in your hands.
 
 ## The agent loop
 
@@ -34,7 +34,7 @@ User asks
    (repeat until there is an answer, or a step limit is hit)
 ```
 
-That "repeat until" is the soul of an agent: it can chain several tools (look up data, then calculate, then send an email) to finish a multi-step task.
+Because of that "repeat until", an agent can chain several tools (look up data, then calculate, then send an email) to finish a multi-step task.
 
 ## Define tools with schemas and run the loop
 
@@ -61,14 +61,14 @@ const { text } = await generateText({
 });
 ```
 
-The `description` and schema matter a lot: the model relies on them to decide when to call a tool and what to pass. A vague description means wrong calls or no calls. Treat it like writing a docstring for a colleague — one who reads only the exact description you wrote.
+The model relies on the `description` and schema to decide when to call a tool and what to pass. A vague description means wrong calls or no calls. Treat it like writing a docstring for a colleague who reads only the exact description you wrote.
 
 ## Boundaries you must have
 
-This is the part many people skip and then pay for. Because the model *proposes* and your code *executes*, you have to build the fences yourself:
+Many people skip this part and then pay for it. Because the model proposes and your code executes, you have to build the fences yourself:
 
 - **Limit the number of steps.** Always set `stopWhen`. Otherwise a broken loop can call tools forever, burning money and time.
-- **Classify tools by risk.** Read-only tools (lookups, calculations) can run freely. Tools with side effects (sending email, deleting data, payments) **need human approval** before execution, or strict limits. How to let an agent re-run without sending the same email twice is covered in [LLM reliability](/ai-for-devs/do-tin-cay-llm-timeout-retry-idempotency).
+- **Classify tools by risk.** Read-only tools (lookups, calculations) can run freely. Tools with side effects (sending email, deleting data, payments) need human approval before execution, or strict limits. How to let an agent re-run without sending the same email twice is covered in [LLM reliability](/ai-for-devs/do-tin-cay-llm-timeout-retry-idempotency).
 - **Validate arguments with the schema on the execution side.** Don't blindly trust what the model passes. `city` could be a strange string; a "run SQL" tool that trusts model input directly is an invitation to disaster.
 - **Don't let a tool do more than it needs to.** A "read file" tool should be limited to one directory, not the whole machine. The principle of least privilege, just like designing an API.
 - **Log every tool call.** When an agent goes wrong, the tool-call log is the only thing that tells you what it "thought" and what it ran.
@@ -79,6 +79,6 @@ A common trend is to build a whole cast of agents calling each other to look imp
 
 When the number of tools grows and they need to be shared across apps, look at [MCP](/ai-for-devs/mcp-model-context-protocol-la-gi). And since tools are the doorway attackers exploit, also read the post on [prompt injection](/ai-for-devs/bao-mat-ai-prompt-injection).
 
-Once you've got the loop — "model proposes, code executes, result goes back" — building an agent is no different from writing an orchestrator that calls APIs, except the one deciding which API to call is the model. And because models make mistakes, your engineering job is to build enough fences that those mistakes don't become incidents.
+Once you've got the loop of "model proposes, code executes, result goes back", building an agent is no different from writing an orchestrator that calls APIs, except the one deciding which API to call is the model. And because models make mistakes, your engineering job is to build enough fences that those mistakes don't become incidents.
 
-I write this series from the perspective of [a full-stack developer](/) — the person who has to answer for it when an agent goes wrong in production, not just in a demo.
+I write this series from the perspective of [a full-stack developer](/), the person who has to answer for it when an agent goes wrong in production, not just in a demo.

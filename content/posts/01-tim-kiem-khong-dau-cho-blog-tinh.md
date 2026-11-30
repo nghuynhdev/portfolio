@@ -70,7 +70,7 @@ function scoreItem(item: IndexedItem, tokens: string[]): number {
 }
 ```
 
-Các con số 12, 8, 7, 4, 2 không có gì thần bí. Điều quan trọng là thứ tự: tiêu đề hơn tag, tag hơn từ khóa, từ khóa hơn mô tả. Quy tắc "đầu từ" giúp gõ `rag` ưu tiên bài có chữ "RAG" đứng riêng thay vì bài có chữ "storage".
+Các con số 12, 8, 7, 4, 2 đổi được, miễn giữ thứ tự: tiêu đề hơn tag, tag hơn từ khóa, từ khóa hơn mô tả. Quy tắc "đầu từ" giúp gõ `rag` ưu tiên bài có chữ "RAG" đứng riêng thay vì bài có chữ "storage".
 
 Khi hai bài bằng điểm, bài mới hơn đứng trước. Mình không cần viết thêm gì cho việc này: danh sách đầu vào đã xếp mới nhất trước và `Array.prototype.sort` giữ nguyên thứ tự của các phần tử bằng nhau.
 
@@ -114,8 +114,6 @@ Một ô gợi ý tử tế phải dùng được mà không cần chuột. Ph�
 Có một lỗi nhỏ dễ gặp: bấm chuột vào một gợi ý làm ô nhập mất tiêu điểm, khung đóng lại trước khi cú bấm kịp có tác dụng. Gọi `preventDefault()` ở sự kiện `mousedown` của khung gợi ý sẽ giữ tiêu điểm ở ô nhập, và cú bấm chạy bình thường.
 
 ## Khi nào cách này hết phù hợp
-
-Cách làm này có giới hạn rõ ràng:
 
 - **Số bài lên vài trăm:** gửi toàn bộ tiêu đề và mô tả xuống mọi lượt xem bắt đầu tốn. Lúc đó nên tách chỉ mục thành file JSON riêng, chỉ tải khi người đọc bấm vào ô tìm.
 - **Cần tìm trong toàn bộ nội dung bài:** nên dùng công cụ dựng chỉ mục lúc build như [Pagefind](https://pagefind.app/) hoặc thư viện như FlexSearch, [MiniSearch](https://github.com/lucaong/minisearch).

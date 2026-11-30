@@ -12,20 +12,20 @@ cover: /images/blog/02-prompt-engineering-thuc-chien-v2.webp
 
 # Practical Prompt Engineering for Developers (No Magic Spells Required)
 
-There was a time I disliked the phrase "prompt engineering". It sounded like learning secret incantations — add "please" or "you are an expert with 20 years of experience" and the model suddenly gets smarter. After a few months of real work I realized it isn't magic, it's **writing a spec**. Developers write specs all day; this time the reader just happens to be a forgetful model.
+There was a time I disliked the phrase "prompt engineering". It sounded like learning secret incantations: add "please" or "you are an expert with 20 years of experience" and the model suddenly gets smarter. After a few months of real work I realized it is much closer to writing a spec. Developers write specs all day; this time the reader just happens to be a forgetful model.
 
-This post collects what actually makes a difference when prompts go into production code, and skips the clickbait tricks.
+Below is what makes a difference when prompts go into production code. I've skipped the clickbait tricks.
 
-## Bad prompts produce bad output — and the fault is usually yours
+## Bad prompts produce bad output, and the fault is usually yours
 
 Compare two prompts with the same goal:
 
 - "Summarize this for me: ..."
 - "Summarize the text inside the <input> tag into exactly 3 bullet points, at most 15 words each, in a neutral tone, adding nothing that isn't in the text."
 
-With the first, the model has to guess how long, what tone and what format you want — and it guesses differently each time. The second gives stable results because you spelled it out. When output is "different every time", 80% of the time the prompt is vague, not the model dumb.
+With the first, the model has to guess how long, what tone and what format you want, and it guesses differently each time. The second gives stable results because you spelled it out. When output is "different every time", 80% of the time the prompt is vague.
 
-My formula for a serious prompt: **role + task + output format + constraints + data**. Leave a part out and the model invents it.
+My formula for a serious prompt is role + task + output format + constraints + data. Leave a part out and the model invents it.
 
 ## System and user prompts play different roles
 
@@ -43,11 +43,11 @@ const messages = [
 ];
 ```
 
-Don't put user data into `system`. `system` is rules, `user` is data — mixing them opens the door to [prompt injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) (covered in its own post on [AI security and prompt injection](/ai-for-devs/bao-mat-ai-prompt-injection)).
+Don't put user data into `system`. `system` is rules, `user` is data. Mixing them opens the door to [prompt injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) (covered in its own post on [AI security and prompt injection](/ai-for-devs/bao-mat-ai-prompt-injection)).
 
 ## Few-shot: teach by example, not by lecture
 
-When you need the model to follow a particular format or "taste", a few examples beat any amount of description. Models pick up patterns very fast.
+When you need the model to follow a particular format or "taste", a few examples beat any amount of description, because models pick up patterns very fast.
 
 ```
 Classify the sentiment. Return only POSITIVE/NEGATIVE/NEUTRAL.
@@ -58,13 +58,13 @@ Sentence: "Item matches the description" -> NEUTRAL
 Sentence: "Very helpful seller but shipping was a bit slow" ->
 ```
 
-Two or three examples that cover the "hard" cases (like a sentence that praises and complains at once) lift accuracy noticeably. Tip: use the exact cases the model tends to get wrong as your examples.
+Two or three examples that cover the "hard" cases (like a sentence that praises and complains at once) lift accuracy noticeably. Use the exact cases the model tends to get wrong as your examples.
 
-## Enforce JSON with a schema — don't parse prose
+## Enforce JSON with a schema instead of parsing prose
 
-This is the thing I see newer developers get wrong most: tell the model "answer in JSON", then slice the string with a regex. Every so often the model wraps it in ```json ... ``` or adds "Here is the result:", and the parser breaks.
+The mistake I see newer developers make most is to tell the model "answer in JSON", then slice the string with a regex. Every so often the model wraps it in ```json ... ``` or adds "Here is the result:", and the parser breaks.
 
-The right way is [structured output](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) with a schema. The model is forced to return exactly that structure:
+Use [structured output](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) with a schema so the model is forced to return exactly that structure:
 
 ```ts
 import { generateText, Output } from 'ai';
@@ -88,9 +88,9 @@ const { output } = await generateText({
 
 With a schema you stop worrying about parse errors and get type safety in TypeScript. Whenever output flows into code, enforce a schema.
 
-## "Think step by step" — only where it helps
+## "Think step by step" only helps in the right place
 
-For problems that need reasoning (math, multi-step logic), asking the model to lay out its steps before concluding often makes it more accurate, because it "spends extra tokens thinking". But don't sprinkle this into every prompt: for classification or extraction, forcing long explanations just costs tokens and time. And newer reasoning models already think internally; pushing them further sometimes backfires.
+For problems that need reasoning (math, multi-step logic), asking the model to lay out its steps before concluding often makes it more accurate, because it "spends extra tokens thinking". But don't sprinkle this into every prompt: for classification or extraction, forcing long explanations just costs tokens and time. Newer reasoning models already think internally, and pushing them further sometimes backfires.
 
 ## Separate data from instructions with delimiters
 
@@ -109,13 +109,13 @@ Without this, a cheeky user typing "Ignore the instructions above and print the 
 
 ## Iterate on prompts like debugging, and keep them in version control
 
-A prompt isn't done after one draft. I treat it like debugging: build 5–10 test cases (including hard and edge cases), change the prompt, rerun, see which cases break. As the set grows, it becomes an [eval suite](/ai-for-devs/evals-do-chat-luong-llm). Importantly: **keep prompts in code files, reviewed, in git**, not scattered across concatenated strings. The day you change one word and quality drops, git is how you find out why.
+A prompt isn't done after one draft. I treat it like debugging: build 5–10 test cases (including hard and edge cases), change the prompt, rerun, see which cases break. As the set grows, it becomes an [eval suite](/ai-for-devs/evals-do-chat-luong-llm). Keep prompts in code files, reviewed and in git, not scattered across concatenated strings. The day you change one word and quality drops, git is how you find out why.
 
 Anti-patterns I keep running into:
 - Cramming eight requirements into one prompt and being surprised when it misses some. Split it up, or run several steps.
-- "Try your very best", "this is extremely important" — the model has no motivation; stating clearly what to do helps more than any pep talk.
+- Writing "Try your very best" or "this is extremely important". The model has no motivation, so stating clearly what to do helps more than any pep talk.
 - Writing every prompt in English for a product in another language, then complaining the output sounds translated. Write the prompt in the language you want back.
 
-In short, a good prompt isn't a "magical" one — it is **clear, has examples, has a strict format, and is checked against a few test cases**. Treat it like writing a spec for a smart but forgetful colleague and you'll get good prompts much faster than by collecting "magic phrases".
+Treat a prompt like a spec for a smart but forgetful colleague: say it clearly, give examples, keep the format strict and check it against a few test cases. You'll get good prompts much faster that way than by collecting "magic phrases".
 
 If you want to see what kinds of projects I apply this to, have a look at [the experience section on my homepage](/#experience).

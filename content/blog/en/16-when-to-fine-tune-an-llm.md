@@ -28,7 +28,7 @@ I classify failure cases before choosing a solution:
 | Often misses a clearly defined voice | Few-shot, a voice rubric, then try fine-tuning |
 | Calls the wrong tool or acts without permission | Tool descriptions, routing and the execution layer |
 
-This is the investigation order I recommend, not a hard boundary. RAG and fine-tuning can also work together: one provides fresh evidence, the other makes task handling fit better.
+That's the order I recommend investigating in, and the rows can overlap. RAG and fine-tuning can also work together: RAG provides fresh evidence, fine-tuning makes task handling fit better.
 
 ## LoRA shrinks what you have to train
 
@@ -70,4 +70,4 @@ Measure each group: rare labels, long inputs, text without diacritics, cases wit
 
 Also record training cost, serving cost and latency. If the adapter beats the baseline only on easy cases but breaks an important group, there's no reason to deploy it. A useful fine-tuning experiment has to answer: which kind of error does it fix, at what trade-off, and does the result hold on data that wasn't used to choose the configuration?
 
-I'm [Huynh](/), a full-stack developer in Ho Chi Minh City — the AI for Devs series is where I write down decisions like this.
+I'm [Huynh](/), a full-stack developer in Ho Chi Minh City. The AI for Devs series is where I write down decisions like this.

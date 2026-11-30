@@ -14,18 +14,18 @@ cover: /images/blog/07-evals-do-chat-luong-llm-v2.webp
 
 There is one kind of "testing" almost everyone uses when they start with AI: type a few questions, see that the model answers sensibly, nod "looks good", ship it. The problem is that "a few questions that looked fine" tells you nothing about the thousands of real questions users will ask. Worse: the next day you change one word in the prompt, 20% of the cases that used to pass now fail, and nobody notices until customers complain.
 
-The answer is **evals** — automated evaluation for AI features. Put simply: unit tests, but for something whose output isn't fixed.
+The fix is **evals**, automated evaluation for AI features. Think of them as unit tests for something whose output isn't fixed.
 
 ## Why you can't test it like normal code
 
-Normal code: same input, same output, `expect(x).toBe(y)`. LLMs involve probability; the same prompt can produce different wording that is still correct. So an eval doesn't ask "is every word right?" but "does it meet the criteria?" across **a large and varied enough set**. The goal isn't 100% perfection, it's a number you can track: did this change make things better or worse?
+Normal code: same input, same output, `expect(x).toBe(y)`. LLMs involve probability; the same prompt can produce different wording that is still correct. So an eval doesn't ask "is every word right?" but "does it meet the criteria?" across **a large and varied enough set**. You don't need 100%. You need a number you can track, so you know whether a change made things better or worse.
 
 ## Step 1: build a test set
 
-This is the most laborious part and the most valuable. Collect 30–100 cases including:
+This part takes the most work and is worth the most. Collect 30–100 cases including:
 - Common cases (the happy path).
 - Edge cases, hard cases, ambiguous cases.
-- **Cases that failed before** — every time you see the model answer badly in the real world, add it to the set. The eval set grows with your bugs, just like regression tests.
+- Cases that failed before: every time you see the model answer badly in the real world, add it to the set. The eval set grows with your bugs, just like regression tests.
 
 Each case has an input and either a "correct answer" or pass criteria.
 
@@ -39,9 +39,9 @@ const cases = [
 
 ## Step 2: choose how to grade
 
-Different outputs call for different methods — usually combined:
+Different outputs call for different methods, and you usually combine a few:
 
-- **Exact match / enum.** For classification or field extraction, the output has a clear answer. Grade with `===` and you're done — cheap and reliable.
+- **Exact match / enum.** For classification or field extraction, the output has a clear answer. Grade with `===` and you're done. It's cheap and reliable.
 - **Assertions / rules.** Check conditions: does it contain the order ID, is it valid JSON, is the length within range, did it avoid banned words? Plain code, fast and free.
 
 ```ts
@@ -52,7 +52,7 @@ function grade(output, e) {
 }
 ```
 
-- **[LLM-as-judge](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests).** For free-form output (answers, summaries), have another model grade against a rubric: "does the answer stick to the context, does it address the question, score 1–5". Powerful, but be careful: give the judge very clear criteria, and periodically compare its scores against human judgment to make sure it isn't grading on a whim.
+- **[LLM-as-judge](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests).** For free-form output (answers, summaries), have another model grade against a rubric: "does the answer stick to the context, does it address the question, score 1–5". This works, but be careful: give the judge very clear criteria, and periodically compare its scores against human judgment to make sure it isn't grading on a whim.
 
 ```ts
 const judgePrompt = `Grade the answer on a scale of 1-5.
@@ -65,7 +65,7 @@ Answer: ${answer}`;
 
 ## Step 3: run it and read the results
 
-Run the whole set and print the pass rate and — importantly — **the list of failed cases**. The overall number (say 86%) is for tracking trends; the failures tell you what to fix. When you change the prompt or the model, rerun and compare: where did it improve, where did it break? You'll often find that a change that was "obviously better" drags down a few other cases — exactly what evals exist to catch.
+Run the whole set and print the pass rate and, above all, **the list of failed cases**. The overall number (say 86%) is for tracking trends; the failures tell you what to fix. When you change the prompt or the model, rerun and compare: where did it improve, where did it break? You'll often find that a change that was "obviously better" drags down a few other cases, and evals exist to catch exactly that.
 
 ## Step 4: put it in CI
 
@@ -77,6 +77,6 @@ Once the eval set is trustworthy, run it in CI every time you edit a prompt, swi
 - **Don't let the judge flatter itself.** LLM-as-judge is convenient but biased; prefer assertions wherever possible and use a judge only for genuinely subjective parts.
 - **Evals cost money and time too.** Keep the set lean and representative; you don't need to run a thousand cases on every commit.
 
-With evals in place, questions like "should we switch to the new model?" or "is this prompt change safe?" are no longer answered by gut feeling, but by a number. That's the line between playing with AI and putting AI into a product professionally.
+With evals in place, questions like "should we switch to the new model?" or "is this prompt change safe?" get answered with a number instead of gut feeling.
 
 You can read more about [my background and experience](/#overview) to see where the examples in this post come from.
