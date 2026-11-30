@@ -1,59 +1,15 @@
 "use client"
 
-import { motion } from 'framer-motion'
-import { useInView } from 'framer-motion'
-import { useRef } from 'react'
 import { useLanguage } from '@/contexts/LanguageContext'
 
 export default function Skills() {
   const { t } = useLanguage()
-  const ref = useRef(null)
-  const isInView = useInView(ref, { once: true, margin: "-100px" })
+  // Grouped tags instead of self-rated percentage bars, which recruiters read as noise.
   const skillCategories = [
-    {
-      title: t.skills.frontend,
-      skills: [
-        { name: "React.js", level: 90 },
-        { name: "Next.js", level: 85 },
-        { name: "TypeScript", level: 85 },
-        { name: "JavaScript", level: 90 },
-        { name: "HTML/CSS", level: 85 },
-        { name: "Tailwind CSS", level: 80 }
-      ]
-    },
-    {
-      title: t.skills.backend,
-      skills: [
-        { name: "Node.js", level: 85 },
-        { name: "NestJS", level: 80 },
-        { name: "Laravel", level: 75 },
-        { name: "PHP", level: 75 },
-        { name: "RESTful APIs", level: 85 },
-        { name: "GraphQL", level: 70 }
-      ]
-    },
-    {
-      title: t.skills.database,
-      skills: [
-        { name: "PostgreSQL", level: 80 },
-        { name: "MySQL", level: 80 },
-        { name: "MongoDB", level: 75 },
-        { name: "Redis", level: 75 },
-        { name: "Docker", level: 70 },
-        { name: "AWS", level: 65 }
-      ]
-    },
-    {
-      title: t.skills.mobile,
-      skills: [
-        { name: "React Native", level: 75 },
-        { name: "Chatbots", level: 80 },
-        { name: "Browser Extensions", level: 75 },
-        { name: "Performance Optimization", level: 80 },
-        { name: "Testing", level: 70 },
-        { name: "Agile/Scrum", level: 75 }
-      ]
-    }
+    { title: t.skills.frontend, skills: ["React.js", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS", "HTML/CSS"] },
+    { title: t.skills.backend, skills: ["Node.js", "NestJS", "GraphQL", "RESTful APIs", "Socket.IO", "Laravel", "PHP"] },
+    { title: t.skills.database, skills: ["PostgreSQL", "MySQL", "MongoDB", "Redis", "Prisma", "Docker", "Kubernetes (KEDA)", "AWS S3"] },
+    { title: t.skills.mobile, skills: ["React Native", "Puppeteer", "Chatbots", "Browser Extensions", "Testing", "Agile/Scrum"] },
   ]
 
   return (
@@ -64,45 +20,29 @@ export default function Skills() {
         </h2>
         
         <div className="max-w-6xl mx-auto">
-          <div className="grid md:grid-cols-2 gap-8">
-            {skillCategories.map((category, categoryIndex) => (
-              <motion.div 
-                key={categoryIndex} 
-                className="bg-white dark:bg-[#161b27] rounded-xl p-6 shadow-sm dark:shadow-black/30 border border-black/[0.07] dark:border-white/[0.07] relative z-10 overflow-hidden"
-                whileHover={{ 
-                  scale: 1.02,
-                  boxShadow: "0 10px 25px rgba(0,0,0,0.15)"
-                }}
-                transition={{ type: "spring", stiffness: 300 }}
+          <div className="grid md:grid-cols-2 gap-5 md:gap-8">
+            {skillCategories.map((category) => (
+              <div
+                key={category.title}
+                className="bg-white dark:bg-[#161b27] rounded-xl p-5 md:p-6 shadow-sm dark:shadow-black/30 border border-black/[0.07] dark:border-white/[0.07] relative z-10"
               >
-                <h3 className="text-xl font-bold text-gray-800 dark:text-white mb-6 text-center">
+                <h3 className="text-lg md:text-xl font-bold text-gray-800 dark:text-white mb-4">
                   {category.title}
                 </h3>
-                
-                <div className="space-y-4">
-                  {category.skills.map((skill, skillIndex) => (
-                    <div key={skillIndex}>
-                      <div className="flex justify-between items-center mb-2">
-                        <span className="text-gray-700 dark:text-gray-300 font-medium">
-                          {skill.name}
-                        </span>
-                        <span className="text-sm text-gray-500 dark:text-gray-400">
-                          {skill.level}%
-                        </span>
-                      </div>
-                      <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
-                        <div 
-                          className="bg-accent h-2 rounded-full transition-all duration-1000 ease-out"
-                          style={{ width: `${skill.level}%` }}
-                        ></div>
-                      </div>
-                    </div>
+                <ul className="flex flex-wrap gap-2">
+                  {category.skills.map((skill) => (
+                    <li
+                      key={skill}
+                      className="px-3 py-1.5 rounded-full text-sm bg-accent/10 text-accent border border-accent/25"
+                    >
+                      {skill}
+                    </li>
                   ))}
-                </div>
-              </motion.div>
+                </ul>
+              </div>
             ))}
           </div>
-          
+
           {/* Additional strengths */}
           <div className="mt-8 md:mt-12 text-center">
             <h3 className="text-xl md:text-2xl font-bold text-gray-800 dark:text-white mb-6">
@@ -123,11 +63,9 @@ export default function Skills() {
                   icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />,
                 },
               ].map((item) => (
-                <motion.div
+                <div
                   key={item.label.title}
                   className="bg-white dark:bg-[#161b27] rounded-xl p-6 shadow-sm dark:shadow-black/30 border border-black/[0.07] dark:border-white/[0.07] relative z-10"
-                  whileHover={{ scale: 1.05, boxShadow: "0 15px 30px rgba(0,0,0,0.12)" }}
-                  transition={{ type: "spring", stiffness: 400 }}
                 >
                   <div className="flex items-center gap-3 mb-3">
                     <div className="w-10 h-10 bg-accent/10 rounded-lg flex items-center justify-center flex-shrink-0">
@@ -140,7 +78,7 @@ export default function Skills() {
                   <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed text-left">
                     {item.label.description}
                   </p>
-                </motion.div>
+                </div>
               ))}
             </div>
           </div>

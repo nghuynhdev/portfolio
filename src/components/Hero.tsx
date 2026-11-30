@@ -52,7 +52,7 @@ export default function Hero() {
         <div className="max-w-4xl mx-auto">
           {/* Avatar */}
           <div className="mb-8">
-            <div className="w-32 h-32 md:w-56 md:h-56 rounded-full mx-auto overflow-hidden border-4 border-accent shadow-[0_0_20px_rgb(var(--accent)/0.3)]">
+            <div className="w-32 h-32 md:w-56 md:h-56 rounded-full mx-auto overflow-hidden bg-[#161b27] border-4 border-accent shadow-[0_0_20px_rgb(var(--accent)/0.3)]">
               <Image
                 src="/assets/images/avt-v2.webp"
                 alt="Nguyễn Huỳnh (Nguyen Huynh), Senior Full Stack Developer"
@@ -72,15 +72,18 @@ export default function Hero() {
             {t.hero.title}
           </h2>
 
-          <p className="text-base md:text-xl text-gray-600 dark:text-gray-300 mb-6 md:mb-8 leading-relaxed whitespace-pre-line max-w-3xl mx-auto">
-            {t.hero.description}
+          <p className="text-base md:text-xl text-gray-600 dark:text-gray-300 mb-6 md:mb-8 leading-relaxed max-w-3xl mx-auto">
+            {/* One block per line so text-wrap: balance can even out each line (it skips forced breaks) */}
+            {t.hero.description.split('\n').map((line) => (
+              <span key={line} className="block text-balance">{line}</span>
+            ))}
           </p>
           
           <motion.div 
             className="flex flex-col sm:flex-row gap-1 sm:gap-4 justify-center items-center mb-8"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.8 }}
+            transition={{ duration: 0.5, delay: 0.3 }}
           >
             {contactInfo.map((item, index) => {
               const content = (
@@ -94,7 +97,7 @@ export default function Hero() {
                   key={index}
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.5, delay: 0.8 + (index * 0.1) }}
+                  transition={{ duration: 0.4, delay: 0.3 + (index * 0.05) }}
                 >
                   {item.href ? (
                     <a
@@ -117,7 +120,7 @@ export default function Hero() {
             className="flex flex-wrap gap-1.5 md:gap-3 justify-center"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 1.2 }}
+            transition={{ duration: 0.5, delay: 0.5 }}
           >
             {technologies.map((tech, index) => (
               <motion.span
@@ -125,13 +128,31 @@ export default function Hero() {
                 className="px-2.5 md:px-4 py-2 bg-accent/10 text-accent border border-accent/25 rounded-full text-xs md:text-sm"
                 initial={{ opacity: 0, scale: 0.8 }}
                 animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.5, delay: 1.2 + (index * 0.1) }}
-                whileHover={{ scale: 1.1, y: -5 }}
-                whileTap={{ scale: 0.95 }}
+                transition={{ duration: 0.4, delay: 0.5 + (index * 0.05) }}
               >
                 {tech.name}
               </motion.span>
             ))}
+          </motion.div>
+
+          <motion.div
+            className="mt-8 md:mt-10 flex flex-col sm:flex-row gap-3 justify-center items-stretch sm:items-center"
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, delay: 0.6 }}
+          >
+            <a
+              href="#contact"
+              className="inline-flex items-center justify-center min-h-[48px] px-6 rounded-full bg-accent text-gray-900 font-semibold hover:brightness-110 active:scale-[0.98] transition touch-manipulation"
+            >
+              {t.hero.ctaContact}
+            </a>
+            <a
+              href="#experience"
+              className="inline-flex items-center justify-center min-h-[48px] px-6 rounded-full border border-black/15 dark:border-white/20 text-gray-800 dark:text-white font-semibold hover:border-accent hover:text-accent active:scale-[0.98] transition touch-manipulation"
+            >
+              {t.hero.ctaExperience}
+            </a>
           </motion.div>
 
         </div>

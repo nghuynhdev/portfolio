@@ -14,10 +14,12 @@ export const en = {
   hero: {
     name: "Nguyen Huynh",
     title: "Senior Full-stack Developer",
-    description: "5 years of experience with React.js, Next.js, Node.js and NestJS.\nI build web apps end to end, from the interface to the APIs, queues and infrastructure behind it.",
+    description: "5 years of experience with React.js, Next.js, Node.js and NestJS.\nI build web apps from the interface down to the APIs, queues and infrastructure.",
     email: "nghuynh.dev@gmail.com",
     phone: "+84 327 514 700",
-    location: "Ho Chi Minh, Vietnam"
+    location: "Ho Chi Minh, Vietnam",
+    ctaContact: "Get in touch",
+    ctaExperience: "See my experience"
   },
   experience: {
     title: "Work Experience",
@@ -37,7 +39,7 @@ export const en = {
     okvip: {
       company: "Growza",
       position: "Full-stack Developer",
-      duration: "04/2024 - 05/2025",
+      duration: "04/2024 – 05/2025",
       description: [
         "Developed a live data platform in Next.js with real-time results, statistics, rankings, and AI-powered predictions",
         "Developed a Node.js backend that syncs data from third-party APIs through dozens of scheduled jobs, with Redis caching, MySQL storage, and Firebase push notifications",
@@ -88,7 +90,8 @@ export const en = {
     hackathon: {
       title: "HACKATHON - In Devs We Trust",
       company: "Nashtech Vietnam",
-      description: "A team algorithm contest. Teams were ranked by total points scored."
+      description: "A team algorithm contest. Teams were ranked by total points scored.",
+      tags: ["Algorithm contest", "Teamwork", "Problem solving"]
     },
     accomplishments: {
       quickLearner: {

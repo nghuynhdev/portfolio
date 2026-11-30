@@ -4,7 +4,7 @@ import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
 import { useLanguage } from '@/contexts/LanguageContext'
 
-// Name variants and job title rendered as <strong> so they stand out to readers and crawlers.
+// Name variants and job title rendered as <strong> so they stand out to readers and crawlers. so they stand out to readers and crawlers.
 const EMPHASIS = /(Nguyễn Huỳnh|Nguyen Huynh|Huynh Nguyen|lập trình viên full stack senior|senior full stack developer)/i
 
 function emphasize(text: string) {
@@ -80,67 +80,55 @@ export default function Overview() {
         </motion.div>
 
         <div className="max-w-6xl mx-auto">
+          {/* 2x2 on desktop, filled column by column (About, Mission | Approach, Stats); equal row heights */}
           <motion.div
-            className="grid lg:grid-cols-2 gap-5 lg:gap-12 items-stretch"
+            className="grid gap-y-5 md:gap-y-8 lg:gap-x-12 lg:grid-cols-2 lg:grid-rows-2 lg:grid-flow-col"
             initial={{ opacity: 0, y: 12 }}
             animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
             transition={{ duration: 0.5, delay: 0.02 }}
           >
-            {/* Left Column - About & Mission */}
-            <div className="flex flex-col space-y-5 md:space-y-8">
-              {cards.slice(0, 2).map((card) => (
-                <motion.div
-                  key={card.title}
-                  className="bg-white dark:bg-[#161b27] rounded-2xl p-5 md:p-8 shadow-sm dark:shadow-black/30 border border-black/[0.07] dark:border-white/[0.07] flex-1 relative z-10"
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
-                  transition={{ duration: 0.45, delay: card.delay }}
-                >
-                  <div className="flex items-center mb-4">
-                    <div className={`w-12 h-12 ${card.iconBg} rounded-full flex items-center justify-center mr-4`}>
-                      {card.icon}
-                    </div>
-                    <h3 className="text-2xl font-bold text-gray-800 dark:text-white">{card.title}</h3>
-                  </div>
-                  <p className="text-gray-600 dark:text-gray-300 leading-relaxed">{emphasize(card.description)}</p>
-                </motion.div>
-              ))}
-            </div>
-
-            {/* Right Column - Approach & Stats */}
-            <div className="flex flex-col space-y-5 md:space-y-8">
+            {cards.map((card) => (
               <motion.div
-                className="bg-white dark:bg-[#161b27] rounded-2xl p-8 shadow-sm dark:shadow-black/30 border border-black/[0.07] dark:border-white/[0.07] flex-1 relative z-10"
+                key={card.title}
+                className="bg-white dark:bg-[#161b27] rounded-2xl p-5 md:p-8 shadow-sm dark:shadow-black/30 border border-black/[0.07] dark:border-white/[0.07] relative z-10"
                 initial={{ opacity: 0, y: 8 }}
                 animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
-                transition={{ duration: 0.45, delay: cards[2].delay }}
+                transition={{ duration: 0.45, delay: card.delay }}
               >
                 <div className="flex items-center mb-4">
-                  <div className={`w-12 h-12 ${cards[2].iconBg} rounded-full flex items-center justify-center mr-4`}>
-                    {cards[2].icon}
+                  <div className={`w-12 h-12 ${card.iconBg} rounded-full flex items-center justify-center mr-4`}>
+                    {card.icon}
                   </div>
-                  <h3 className="text-2xl font-bold text-gray-800 dark:text-white">{cards[2].title}</h3>
+                  <h3 className="text-2xl font-bold text-gray-800 dark:text-white">{card.title}</h3>
                 </div>
-                <p className="text-gray-600 dark:text-gray-300 leading-relaxed">{cards[2].description}</p>
+                <p className="text-gray-600 dark:text-gray-300 leading-relaxed">{emphasize(card.description)}</p>
               </motion.div>
+            ))}
 
-              <motion.div
-                className="bg-white dark:bg-[#161b27] rounded-2xl p-8 shadow-sm dark:shadow-black/30 border border-black/[0.07] dark:border-white/[0.07] flex-1 relative z-10"
-                initial={{ opacity: 0, y: 8 }}
-                animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
-                transition={{ duration: 0.45, delay: 0.35 }}
-              >
-                <h4 className="text-xl font-bold text-gray-800 dark:text-white mb-6 text-center">{t.overview.keyNumbers}</h4>
-                <div className="grid grid-cols-3 gap-2 md:gap-6">
-                  {stats.map((stat) => (
-                    <div key={stat.label} className="text-center">
-                      <div className={`text-2xl md:text-3xl font-bold ${stat.color} mb-1 md:mb-2`}>{stat.value}</div>
-                      <div className="text-xs md:text-sm text-gray-600 dark:text-gray-400 leading-tight">{stat.label}</div>
-                    </div>
-                  ))}
+            <motion.div
+              className="bg-white dark:bg-[#161b27] rounded-2xl p-5 md:p-8 shadow-sm dark:shadow-black/30 border border-black/[0.07] dark:border-white/[0.07] relative z-10"
+              initial={{ opacity: 0, y: 8 }}
+              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
+              transition={{ duration: 0.45, delay: 0.35 }}
+            >
+              {/* Same header row as the other cards: icon + left-aligned title at the top */}
+              <div className="flex items-center mb-6">
+                <div className="w-12 h-12 bg-amber-100 dark:bg-amber-900 rounded-full flex items-center justify-center mr-4">
+                  <svg className="w-6 h-6 text-amber-600 dark:text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                  </svg>
                 </div>
-              </motion.div>
-            </div>
+                <h3 className="text-2xl font-bold text-gray-800 dark:text-white">{t.overview.keyNumbers}</h3>
+              </div>
+              <div className="grid grid-cols-3 gap-2 md:gap-6">
+                {stats.map((stat) => (
+                  <div key={stat.label} className="text-center">
+                    <div className={`text-2xl md:text-3xl font-bold ${stat.color} mb-1 md:mb-2`}>{stat.value}</div>
+                    <div className="text-xs md:text-sm text-gray-600 dark:text-gray-400 leading-tight">{stat.label}</div>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
           </motion.div>
         </div>
       </div>

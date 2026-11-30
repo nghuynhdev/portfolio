@@ -14,10 +14,12 @@ export const vi = {
   hero: {
     name: "Nguyễn Huỳnh",
     title: "Lập trình viên Full-stack Senior",
-    description: "5 năm kinh nghiệm với React.js, Next.js, Node.js và NestJS.\nMình làm ứng dụng web từ đầu đến cuối, từ giao diện tới API, hàng đợi và hạ tầng phía sau.",
+    description: "5 năm kinh nghiệm với React.js, Next.js, Node.js và NestJS.\nMình làm ứng dụng web từ giao diện tới API, hàng đợi và hạ tầng phía sau.",
     email: "nghuynh.dev@gmail.com",
     phone: "+84 327 514 700",
-    location: "Thành phố Hồ Chí Minh, Việt Nam"
+    location: "Thành phố Hồ Chí Minh, Việt Nam",
+    ctaContact: "Liên hệ với mình",
+    ctaExperience: "Xem kinh nghiệm"
   },
   experience: {
     title: "Kinh nghiệm làm việc",
@@ -37,7 +39,7 @@ export const vi = {
     okvip: {
       company: "Growza",
       position: "Lập trình viên Full-stack",
-      duration: "04/2024 - 05/2025",
+      duration: "04/2024 – 05/2025",
       description: [
         "Phát triển nền tảng dữ liệu trực tiếp bằng Next.js: cập nhật kết quả realtime, thống kê, bảng xếp hạng và tính năng dự đoán bằng AI",
         "Phát triển backend Node.js đồng bộ dữ liệu từ API bên thứ ba qua hàng chục job định kỳ, cache bằng Redis, lưu MySQL, đẩy thông báo qua Firebase",
@@ -88,7 +90,8 @@ export const vi = {
     hackathon: {
       title: "HACKATHON - In Devs We Trust",
       company: "Nashtech Vietnam",
-      description: "Cuộc thi thuật toán theo đội. Các đội được xếp hạng theo tổng điểm."
+      description: "Cuộc thi thuật toán theo đội. Các đội được xếp hạng theo tổng điểm.",
+      tags: ["Thi thuật toán", "Làm việc nhóm", "Giải quyết vấn đề"]
     },
     accomplishments: {
       quickLearner: {
@@ -141,11 +144,11 @@ export const vi = {
     technologies: "Công nghệ",
     title: "Tổng quan", 
     subtitle: "Giới thiệu ngắn về mình và cách mình làm việc",
-    aboutTitle: "Về tôi",
+    aboutTitle: "Về mình",
     aboutDescription: "Mình là Nguyễn Huỳnh (Huynh Nguyen), lập trình viên full stack senior làm việc với các công nghệ web hiện đại. Mình thích làm những sản phẩm giải quyết được một vấn đề thật cho người dùng.",
-    missionTitle: "Sứ mệnh của tôi",
+    missionTitle: "Sứ mệnh của mình",
     missionDescription: "Dùng phần mềm để giải quyết vấn đề thật, với code vẫn gọn và nhanh khi sản phẩm lớn dần.",
-    approachTitle: "Phương pháp của tôi", 
+    approachTitle: "Cách mình làm việc", 
     approachDescription: "Mình học liên tục và để ý chi tiết. Gặp vấn đề khó thì mình thích cùng team gỡ hơn là ôm một mình."
   },
   latestPosts: {

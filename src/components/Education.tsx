@@ -78,15 +78,11 @@ export default function Education() {
                     {t.education.hackathon.description}
                   </p>
                   <div className="flex flex-wrap gap-2">
-                    <span className="px-3 py-1 bg-accent/10 text-accent border border-accent/25 rounded-full text-sm">
-                      Algorithm Competition
-                    </span>
-                    <span className="px-3 py-1 bg-accent/10 text-accent border border-accent/25 rounded-full text-sm">
-                      Team Collaboration
-                    </span>
-                    <span className="px-3 py-1 bg-accent/10 text-accent border border-accent/25 rounded-full text-sm">
-                      Problem Solving
-                    </span>
+                    {t.education.hackathon.tags.map((tag) => (
+                      <span key={tag} className="px-3 py-1 bg-accent/10 text-accent border border-accent/25 rounded-full text-sm">
+                        {tag}
+                      </span>
+                    ))}
                   </div>
                 </div>
               </div>

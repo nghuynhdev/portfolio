@@ -75,7 +75,7 @@ export default function ParticleBackground() {
   }, [])
 
   return (
-    <div className="fixed inset-0 z-0 pointer-events-none" aria-hidden="true">
+    <div className="fixed inset-0 -z-10 pointer-events-none" aria-hidden="true">
       <Canvas
         camera={{ position: [0, 0, 8], fov: 60 }}
         dpr={[1, isMobile ? 1 : 1.5]}
