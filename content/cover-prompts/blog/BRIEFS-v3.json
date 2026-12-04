@@ -1,0 +1,361 @@
+{
+  "status": "Superseded on 2026-12-04: these v1 covers and their SVG sources were deleted. Active covers for 28-30 are described in BRIEFS-28-30-v2-candidates.json.",
+  "generation": "v3",
+  "method": "Hand-authored vector illustrations in SVG, rasterized to 1600x900 WebP with sharp. No image model or real product screenshot used.",
+  "sharedImage": "One Vietnamese-basename image is resolved for both language variants by article number.",
+  "images": [
+    {
+      "n": 28,
+      "articles": {
+        "vi": {
+          "path": "content/blog/28-humanizer-xoa-giong-van-ai.md",
+          "readToEOF": true,
+          "sections": [
+            [
+              "Danh sách mẫu lấy từ Wikipedia",
+              "Humanizer groups 26 patterns into six categories; strong patterns trigger immediately and weaker ones need corroboration."
+            ],
+            [
+              "Áp vào tiếng Việt",
+              "English-centric word lists need Vietnamese examples; the release-note rewrite is explicitly hypothetical and missing details should prompt questions."
+            ],
+            [
+              "Cài đặt",
+              "Installation differs by Claude Code version and agent; confirm current README instructions."
+            ],
+            [
+              "Cách dùng",
+              "File mode preserves code, paths, YAML and link targets; voice samples can guide rewrites."
+            ],
+            [
+              "Phiên bản 4.0.0 được phép thêm chi tiết",
+              "Version 4 may add plausible details; technical claims require diff review or an explicit no-new-facts instruction."
+            ],
+            [
+              "Không dùng để qua mặt máy dò AI",
+              "The reported 16-pair comparison is a user experiment, detector scores barely changed, and pattern lists cannot identify authorship."
+            ],
+            [
+              "Ghép vào quy trình viết sẵn có",
+              "Humanizer can be a final review step alongside a project's own writing rules."
+            ],
+            [
+              "Bắt đầu từ đâu",
+              "Try it on published writing, provide voice samples and a language-specific list, then inspect changes."
+            ],
+            [
+              "EOF",
+              "Read the complete Vietnamese file through its final recommendation. No additional conclusion follows."
+            ]
+          ]
+        },
+        "en": {
+          "path": "content/blog/en/28-humanizer-remove-ai-writing-tells.md",
+          "readToEOF": true,
+          "sections": [
+            [
+              "A pattern list taken from Wikipedia",
+              "Twenty-six patterns in six groups; weaker signals require corroboration."
+            ],
+            [
+              "Using it on other languages",
+              "English-centric lexical examples need localized guidance; the release-note rewrite is fictional and missing facts must be requested."
+            ],
+            [
+              "Installation",
+              "Version-dependent Claude Code, Skills CLI and Claude.ai setup; check the project README."
+            ],
+            [
+              "Usage",
+              "File mode preserves code and metadata; voice samples tune the rewrite."
+            ],
+            [
+              "Version 4.0.0 is allowed to add details",
+              "Plausible additions can still be technically false; constrain and review edits."
+            ],
+            [
+              "Not a tool for beating AI detectors",
+              "A small user test is not a controlled study; detectors still flagged most text and patterns do not prove AI authorship."
+            ],
+            [
+              "Fitting it into an existing writing workflow",
+              "Use it as a bounded review step alongside project-specific voice rules."
+            ],
+            [
+              "Where to start",
+              "Trial, provide voice samples, add local-language guidance, inspect technical diffs."
+            ],
+            [
+              "EOF",
+              "Read the complete English file through its final recommendation."
+            ]
+          ]
+        }
+      },
+      "mainMessage": "Humanizer can replace generic AI-sounding prose with specific writing while the underlying facts remain explicit and reviewable.",
+      "readerShouldSee": "A marked-up generic draft becomes a clearer example rewrite; the facts stay visible while stock phrasing is removed.",
+      "criticalCaveats": [
+        "The PDF release note and its details are a fictional example in the article, not a claim about this portfolio or a real product.",
+        "Humanizer v4 can add plausible details; do not imply it guarantees factual accuracy or detector evasion."
+      ],
+      "mustNotImply": [
+        "The sample PDF export is a real feature.",
+        "A detector score or writing-pattern list proves AI authorship.",
+        "The tool never changes meaning or adds details."
+      ],
+      "concepts": [
+        "Redline comparison of generic and specific copy.",
+        "Editor keeps a fact card fixed while changing sentence rhythm."
+      ],
+      "chosenDirection": "Side-by-side marked-up draft and rewrite: the document transformation reads quickly, and an explicit EXAMPLE label prevents the invented release note from looking real.",
+      "visibleText": [
+        "DRAFT",
+        "EXAMPLE",
+        "FICTIONAL EXAMPLE · FACTS KEPT INTACT"
+      ],
+      "bilingualCheck": "Image uses only short English UI labels and relies on the visible before/after transformation.",
+      "neighborCheck": "Paper/editorial comparison differs from the prior article's exploded plugin kit and from the following flow diagram.",
+      "thumbnailReview": "320x180 contact sheet and full-size image inspected. Before/after cards and direction remain apparent; body copy is intentionally decorative at thumbnail size.",
+      "finalReview": "The hypothetical feature is visibly marked EXAMPLE and FICTIONAL EXAMPLE. No browser rendering review performed.",
+      "file": "public/images/blog/28-humanizer-xoa-giong-van-ai.webp",
+      "source": "content/cover-prompts/blog/28-humanizer-xoa-giong-van-ai.svg"
+    },
+    {
+      "n": 29,
+      "articles": {
+        "vi": {
+          "path": "content/blog/29-harness-engineering-ai-agent-doanh-nghiep.md",
+          "readToEOF": true,
+          "sections": [
+            [
+              "Agent = model + harness",
+              "Model output is shaped by surrounding context, tools, checks and logs; layers are added as failures surface."
+            ],
+            [
+              "Ngữ cảnh: system prompt rồi đến tài liệu",
+              "Prompts establish role, RAG supplies policy; stale or missing sources require safe fallback; live availability belongs to tools."
+            ],
+            [
+              "Tool: lúc chatbot thành agent",
+              "Model-directed tool use creates an agent; workflows are often enough and MCP adds operational cost when unnecessary."
+            ],
+            [
+              "Phân quyền nằm trong code, không nằm trong prompt",
+              "Identity comes from the session, results are field-limited, and write/money tools are separated."
+            ],
+            [
+              "Prompt injection và duyệt tay cho việc dính tới tiền",
+              "Prompt injection cannot be fully filtered; money actions queue for human approval. TypeScript sample derives customer identity from session and returns pending approval."
+            ],
+            [
+              "Chi phí: prompt caching và chia việc cho model rẻ",
+              "Cache only benefits repeated stable prefixes; routing/orchestration adds failure and monitoring points and should follow measured cost."
+            ],
+            [
+              "Đo và theo dõi agent",
+              "Anonymized evals, traces, timeouts and idempotent writes detect and contain regressions."
+            ],
+            [
+              "Thứ tự xây cho agent đầu tiên",
+              "Start with evals and RAG, add least-privilege read tools, gate money tools, then trace and optimize."
+            ],
+            [
+              "EOF",
+              "Read the complete Vietnamese file through its final build-order step."
+            ]
+          ]
+        },
+        "en": {
+          "path": "content/blog/en/29-harness-engineering-for-business-ai-agents.md",
+          "readToEOF": true,
+          "sections": [
+            [
+              "Agent = model + harness",
+              "Surrounding code, not the model alone, defines agent behavior; add layers after identifying failures."
+            ],
+            [
+              "Context: system prompt first, then documents",
+              "RAG supplies policy while tools supply live data; stale or absent retrieval needs a safe fallback."
+            ],
+            [
+              "Tools: where a chatbot becomes an agent",
+              "Model-directed function use creates an agent; workflows and direct function calls can be simpler than MCP."
+            ],
+            [
+              "Permissions live in code, not in the prompt",
+              "Use session identity, return only needed columns and separate read from write tools."
+            ],
+            [
+              "Prompt injection and human approval for anything involving money",
+              "Filters cannot fully stop injection; refund requests wait for a person. Example code uses session identity and pending approval."
+            ],
+            [
+              "Cost: prompt caching and routing work to cheaper models",
+              "Cache stable shared prefixes; use routing only when measured savings warrant added complexity."
+            ],
+            [
+              "Measuring and monitoring the agent",
+              "Evals, traces, timeouts and idempotent writes provide feedback and resilience."
+            ],
+            [
+              "Build order for your first agent",
+              "Start with evals, then RAG/read tools, approval-gated money actions, tracing and measured optimization."
+            ],
+            [
+              "EOF",
+              "Read the complete English file through its final build-order step."
+            ]
+          ]
+        }
+      },
+      "mainMessage": "A business agent becomes safer through a code harness that bounds identity, tools and authority; a refund request pauses for a human.",
+      "readerShouldSee": "A homestay refund request travels from guest to an agent console, then stops at a human approval desk; no direct refund path is shown.",
+      "criticalCaveats": [
+        "Input filtering does not block all prompt injection.",
+        "Money actions must not execute directly from the model.",
+        "Only this tool scenario is shown; context, cache, evals and tracing are harness components, not a fixed mandatory order."
+      ],
+      "mustNotImply": [
+        "A model prompt is a security boundary.",
+        "The agent can issue a refund without staff approval.",
+        "Every business task requires an autonomous agent or MCP."
+      ],
+      "concepts": [
+        "Homestay request routed through model and approval queue.",
+        "A layered cutaway around the model showing guides and sensors."
+      ],
+      "chosenDirection": "Warm, dimensional hotel-service desk diorama with a large agent console and one coral pending-approval route to a human reviewer. The read-only booking lookup is shown as an input card; the refund flow is isolated so it cannot look auto-approved.",
+      "visibleText": [
+        "GUEST REQUEST",
+        "REFUND DEPOSIT",
+        "SUPPORT AGENT",
+        "HOUSE POLICY",
+        "BOOKING TOOL",
+        "CONTEXT + POLICY",
+        "EVAL + TRACE",
+        "WAITING FOR APPROVAL",
+        "HUMAN REVIEW",
+        "BOOKING LOOKUP IS READ-ONLY. REFUNDS WAIT FOR A PERSON."
+      ],
+      "bilingualCheck": "Short technical labels are common in both translations; the story is carried by request, model and approval arrows.",
+      "neighborCheck": "A process diagram with a visible authorization boundary differs from the editorial comparison in 28 and component artboard in 30.",
+      "thumbnailReview": "Revised after the first thumbnail review: removed the competing read-only output card and separated the human reviewer from the approval queue. At 320x180 the guest request, central console and coral pending-approval path remain distinct; small helper labels are secondary.",
+      "finalReview": "Full-size and 320x180 revised cover inspected. The refund arrow terminates at a waiting-approval card; a staff reviewer is visibly separate. No browser rendering review performed.",
+      "file": "public/images/blog/29-harness-engineering-ai-agent-doanh-nghiep.webp",
+      "source": "content/cover-prompts/blog/29-harness-engineering-ai-agent-doanh-nghiep.svg"
+    },
+    {
+      "n": 30,
+      "articles": {
+        "vi": {
+          "path": "content/blog/30-astryx-design-system-cho-ai-agent.md",
+          "readToEOF": true,
+          "sections": [
+            [
+              "Cài vào một dự án Next.js",
+              "Astryx installation needs React 19 and StyleX; the scoped CLI name matters and CSS import order is significant."
+            ],
+            [
+              "Dùng chung với Tailwind",
+              "Tailwind v4 layer order matters; this portfolio's React 18 and Tailwind 3 need separate upgrades first."
+            ],
+            [
+              "Theme, dark mode và swizzle",
+              "Seven themes use tokens; core/theme versions must match and swizzled source becomes locally owned."
+            ],
+            [
+              "Agent dùng Astryx thế nào",
+              "CLI can look up patterns/components and run doctor; hosted MCP docs may differ from the installed version."
+            ],
+            [
+              "Bài chấm điểm chạy mỗi đêm",
+              "Vibe-test scores vary by date/configuration and shadcn wins more nights overall; generated code still needs checks."
+            ],
+            [
+              "Giới hạn của bản hiện tại",
+              "Astryx is beta 0.x, requires React 19; chart packages are canary and shadcn registry docs remain draft."
+            ],
+            [
+              "Có nên thử ngay không",
+              "Best fit is a new React 19 app; upgrading a stable React 18/Tailwind 3 app may cost more than it helps."
+            ],
+            [
+              "EOF",
+              "Read the complete Vietnamese file through its recommendation."
+            ]
+          ]
+        },
+        "en": {
+          "path": "content/blog/en/30-astryx-design-system-for-ai-agents.md",
+          "readToEOF": true,
+          "sections": [
+            [
+              "Setting it up in Next.js",
+              "React 19 and StyleX are needed; use the scoped CLI and correct CSS order."
+            ],
+            [
+              "Using it with Tailwind",
+              "Tailwind v4 layer order is important; this site's React 18/Tailwind 3 require upgrades."
+            ],
+            [
+              "Themes, dark mode and swizzle",
+              "Themes are token packages tied to core; swizzled components stop receiving upstream fixes."
+            ],
+            [
+              "How agents use Astryx",
+              "CLI provides component docs and checks; hosted MCP can differ from the installed version."
+            ],
+            [
+              "The nightly scorecard",
+              "Scores vary and shadcn wins more often historically; generated code still needs verification."
+            ],
+            [
+              "Current limits",
+              "Beta 0.x, React 19 requirement, canary chart packages and draft registry docs."
+            ],
+            [
+              "Should you try it now?",
+              "New React 19 projects may fit; upgrading a stable React 18/Tailwind 3 application may not."
+            ],
+            [
+              "EOF",
+              "Read the complete English file through its recommendation."
+            ]
+          ]
+        }
+      },
+      "mainMessage": "Astryx gives agents documented components and CLI lookups so they can consult real APIs before assembling a UI.",
+      "readerShouldSee": "Component cards feed a CLI lookup, which guides an agent assembling an abstract admin page from known parts.",
+      "criticalCaveats": [
+        "Illustration is conceptual, not a real Astryx UI screenshot.",
+        "Astryx is beta and requires React 19; this repo currently uses React 18.",
+        "The CLI reduces guessing but does not remove the need to build and review generated code."
+      ],
+      "mustNotImply": [
+        "The pictured page is a screenshot or a verified Astryx output.",
+        "Astryx works with this repo's current React version without upgrades.",
+        "Documentation guarantees correct agent code."
+      ],
+      "concepts": [
+        "An agent consults component documentation before constructing a page.",
+        "An incompatible old app crosses an upgrade bridge to the design system."
+      ],
+      "chosenDirection": "Show reference cards → CLI lookup → conceptual assembled page, with React 19 and beta visibly called out; this foregrounds the article's differentiator and constraint.",
+      "visibleText": [
+        "ASTRYX",
+        "DOCUMENTED COMPONENTS",
+        "CLI LOOKUP",
+        "AGENT CHECKS FIRST",
+        "ADMIN PAGE · CONCEPT",
+        "REACT 19 · BETA",
+        "REFERENCE · NOT A SCREENSHOT"
+      ],
+      "bilingualCheck": "Short English product terms work in both versions; the arrows and component/page silhouettes convey the relationship without prose.",
+      "neighborCheck": "A warm component-library illustration differs from 28's copy-editing scene and 29's security workflow.",
+      "thumbnailReview": "320x180 contact sheet and full-size image inspected. Three-stage relation and UI silhouette remain clear; small component labels are decorative.",
+      "finalReview": "The screen is explicitly marked conceptual/not a screenshot; React 19 and beta are prominent. No browser rendering review performed.",
+      "file": "public/images/blog/30-astryx-design-system-cho-ai-agent.webp",
+      "source": "content/cover-prompts/blog/30-astryx-design-system-cho-ai-agent.svg"
+    }
+  ]
+}

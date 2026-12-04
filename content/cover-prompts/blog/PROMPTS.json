@@ -166,6 +166,27 @@
       "message": "Skill is procedure, MCP protocol, connector a concrete service connection, plugin a bundle.",
       "source": "/Users/ebram/.codex/generated_images/01a1d325-5039-7793-bbff-11aec5d89b03/exec-00360ce9-8a4a-42ae-930b-85867f9ec848.png",
       "file": "public/images/blog/27-skill-mcp-connector-plugin-v2.webp"
+    },
+    {
+      "n": 28,
+      "message": "Humanizer edits generic release-note prose into an explicitly fictional example while preserving the facts.",
+      "source": "hand-authored SVG (source removed); brief in content/cover-prompts/blog/BRIEFS-28-30-v2-candidates.json",
+      "file": "public/images/blog/28-humanizer-xoa-giong-van-ai-v2.webp",
+      "method": "custom SVG illustration rasterized with sharp"
+    },
+    {
+      "n": 29,
+      "message": "A business-agent harness surrounds the model with context, tools, evals and tracing; refund requests wait for human approval.",
+      "source": "hand-authored SVG (source removed); brief in content/cover-prompts/blog/BRIEFS-28-30-v2-candidates.json",
+      "file": "public/images/blog/29-harness-engineering-ai-agent-doanh-nghiep-v2.webp",
+      "method": "custom SVG illustration rasterized with sharp"
+    },
+    {
+      "n": 30,
+      "message": "An AI agent consults documented Astryx components through the CLI before assembling a React admin page; the system remains beta and requires React 19.",
+      "source": "hand-authored SVG (source removed); brief in content/cover-prompts/blog/BRIEFS-28-30-v2-candidates.json",
+      "file": "public/images/blog/30-astryx-design-system-cho-ai-agent-v2.webp",
+      "method": "custom SVG illustration rasterized with sharp"
     }
   ]
 }

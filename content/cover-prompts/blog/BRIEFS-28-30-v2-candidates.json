@@ -1,0 +1,74 @@
+{
+  "generation": "v2 candidates for articles 28-30 (for comparison with the current unversioned covers)",
+  "method": "Hand-authored SVG rasterized to 1600x900 WebP with sharp. The built-in image_gen tool was not available in this session. Not product screenshots.",
+  "status": "Selected. All six article files (vi + en) use these -v2.webp covers. v1 covers and all SVG sources were deleted on request.",
+  "images": [
+    {
+      "n": 28,
+      "articles": {
+        "vi": "content/blog/28-humanizer-xoa-giong-van-ai.md",
+        "en": "content/blog/en/28-humanizer-remove-ai-writing-tells.md"
+      },
+      "message": "Humanizer names the AI tell, strikes it, and keeps the fact in plainer words.",
+      "direction": "Close-up proofreading page instead of the current two-card before/after flow.",
+      "visibleText": [
+        "/humanizer",
+        "It's not just a feature, it's a leap forward.",
+        "Not X but Y",
+        "Stay tuned.",
+        "One-line closer",
+        "Revenue reports now export to PDF.",
+        "26 PATTERNS · SAME FACTS, PLAINER WORDS"
+      ],
+      "mustNotImply": "Beating AI detectors; the rewritten sentence is the article's illustrative example, not a real product claim.",
+      "source": "deleted on request (SVG not kept)",
+      "file": "public/images/blog/28-humanizer-xoa-giong-van-ai-v2.webp",
+      "review": "Full size and 320x180 checked. Struck lines and the green replacement read at thumbnail size; pattern chips are small but legible."
+    },
+    {
+      "n": 29,
+      "articles": {
+        "vi": "content/blog/29-harness-engineering-ai-agent-doanh-nghiep.md",
+        "en": "content/blog/en/29-harness-engineering-for-business-ai-agents.md"
+      },
+      "message": "The model is the small core; the harness is the layers around it, and a money action stops at the permission layer and waits for a person.",
+      "direction": "Nested layers on a dark ground instead of a left-to-right flow.",
+      "visibleText": [
+        "EVALS + TRACING",
+        "GUARDRAILS",
+        "PERMISSIONS",
+        "TOOLS",
+        "CONTEXT",
+        "MODEL",
+        "CUSTOMER MESSAGE",
+        "\"Refund it all now\"",
+        "PENDING APPROVAL",
+        "a staff member decides"
+      ],
+      "mustNotImply": "That guardrails alone stop prompt injection; layer order is illustrative, the article says layers are added as failures appear.",
+      "source": "deleted on request (SVG not kept)",
+      "file": "public/images/blog/29-harness-engineering-ai-agent-doanh-nghiep-v2.webp",
+      "review": "First render overflowed the approval label (librsvg ignored textLength); fixed by widening the card and reducing the font. Inner layer labels are small at 320x180; the nested shape, MODEL and PENDING APPROVAL remain readable."
+    },
+    {
+      "n": 30,
+      "articles": {
+        "vi": "content/blog/30-astryx-design-system-cho-ai-agent.md",
+        "en": "content/blog/en/30-astryx-design-system-for-ai-agents.md"
+      },
+      "message": "The agent asks the Astryx CLI about a component before using it; the documented Table and seven themes sit next to the terminal.",
+      "direction": "Terminal plus rendered component, instead of three cards in a row.",
+      "visibleText": [
+        "AGENT · TERMINAL",
+        "npx @astryxdesign/cli component Table --json",
+        "JSON with component, props, import",
+        "Orders / Order / Status / Total",
+        "7 THEMES · REACT 19 · BETA"
+      ],
+      "mustNotImply": "A real Astryx screenshot or exact CLI output; JSON fields are illustrative. Swatch colors approximate theme names (neutral, butter, chocolate, matcha, stone, gothic, y2k), not official palette values.",
+      "source": "deleted on request (SVG not kept)",
+      "file": "public/images/blog/30-astryx-design-system-cho-ai-agent-v2.webp",
+      "review": "First render collapsed terminal indentation; fixed with xml:space=preserve. Terminal text is small at 320x180 but the command line and table remain recognizable."
+    }
+  ]
+}
