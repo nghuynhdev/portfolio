@@ -4,7 +4,7 @@ seoTitle: "Làm UI với Claude Code: UI UX Pro Max và frontend-design"
 slug: lam-ui-voi-claude-code-skills
 description: "Làm UI với Claude Code bằng 3 skill: UI UX Pro Max chốt design system, frontend-design tạo hướng thị giác, guidelines để review."
 keywords: "UI UX Pro Max, frontend-design skill, web-design-guidelines, Claude Code UI, Anthropic skills, Vercel skills, AI thiết kế giao diện, UI review"
-tags: "Claude Code, Skills, UI UX, AI"
+tags: "Claude Code, Frontend, Skills, UI UX, AI"
 date: 2026-07-23
 updated: 2026-11-13
 cover: /images/blog/19-lam-ui-voi-claude-code-skills-v2.webp

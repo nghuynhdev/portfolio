@@ -4,7 +4,7 @@ seoTitle: "Astryx của Meta: design system React cho AI agent"
 slug: astryx-design-system-cho-ai-agent
 description: "Astryx là design system React mã nguồn mở của Meta, có CLI và MCP server cho AI agent. Cách cài vào Next.js, dùng với Tailwind, theme, swizzle và giới hạn bản beta."
 keywords: "Astryx, Meta design system, design system cho AI agent, React 19, StyleX, Claude Code UI"
-tags: "Design System, Claude Code, React, AI"
+tags: "Design System, Frontend, Claude Code, React, AI"
 date: 2026-12-04
 cover: /images/blog/30-astryx-design-system-cho-ai-agent-v2.webp
 ---

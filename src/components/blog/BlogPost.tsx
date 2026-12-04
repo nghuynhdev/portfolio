@@ -5,6 +5,7 @@ import Footer from '@/components/Footer'
 import BlogAuthor from '@/components/blog/BlogAuthor'
 import ReadingProgress from '@/components/blog/ReadingProgress'
 import PostCover from '@/components/blog/PostCover'
+import TagChip from '@/components/blog/TagChip'
 import {
   getAllPosts,
   getPostBySlug,
@@ -239,6 +240,15 @@ export default function BlogPost({
                     </>
                   )}
                 </div>
+                {post.tags.length > 0 && (
+                  <ul className="mt-4 flex flex-wrap gap-2" aria-label={s.tags}>
+                    {post.tags.map((tag) => (
+                      <li key={tag}>
+                        <TagChip tag={tag} lang={lang} />
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </header>
 
               <PostCover
@@ -297,15 +307,6 @@ export default function BlogPost({
                   </li>
                 )}
               </ul>
-              {post.tags.length > 0 && (
-                <div className="mt-4 pt-4 border-t border-white/[0.06] flex flex-wrap gap-2">
-                  {post.tags.map((tag) => (
-                    <span key={tag} className="text-xs px-2 py-1 rounded-md bg-white/[0.06] text-gray-300">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              )}
             </section>
 
             {post.headings.length > 1 && (

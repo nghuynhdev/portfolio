@@ -4,7 +4,7 @@ seoTitle: "Building UI With Claude Code: UI UX Pro Max and More"
 slug: building-ui-with-claude-code-skills
 description: "Build UI with Claude Code skills: UI UX Pro Max for the design system, frontend-design for visuals, design guidelines for review."
 keywords: "UI UX Pro Max, frontend-design skill, web-design-guidelines, Claude Code UI, Anthropic skills, Vercel skills, AI UI design, UI review"
-tags: "Claude Code, Skills, UI UX, AI"
+tags: "Claude Code, Frontend, Skills, UI UX, AI"
 date: 2026-07-23
 updated: 2026-11-13
 cover: /images/blog/19-lam-ui-voi-claude-code-skills-v2.webp

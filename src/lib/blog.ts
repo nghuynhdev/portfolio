@@ -58,6 +58,50 @@ export function getPostsPage(page: number, lang: BlogLang = 'vi', scope: BlogSec
   return getIndexPosts(lang, scope).slice(start, start + POSTS_PER_PAGE)
 }
 
+/** URL segment of a tag: "Bảo mật AI" -> "bao-mat-ai". */
+export function tagSlug(tag: string): string {
+  return slugify(tag)
+}
+
+/** Tag pages list posts from both sections, so they live under the general blog. */
+export function tagUrl(tag: string, lang: BlogLang = 'vi'): string {
+  return `${SECTION_BASES.blog[lang]}/tag/${tagSlug(tag)}`
+}
+
+export interface TagInfo {
+  slug: string
+  /** Most common spelling of the tag in this language. */
+  label: string
+  count: number
+}
+
+/** Every tag used in one language, most used first. */
+export function getAllTags(lang: BlogLang = 'vi'): TagInfo[] {
+  const bySlug = new Map<string, { count: number; labels: Map<string, number> }>()
+  for (const post of getIndexPosts(lang, 'blog')) {
+    for (const tag of new Set(post.tags)) {
+      const slug = tagSlug(tag)
+      if (!slug) continue
+      const entry = bySlug.get(slug) ?? { count: 0, labels: new Map<string, number>() }
+      entry.count++
+      entry.labels.set(tag, (entry.labels.get(tag) ?? 0) + 1)
+      bySlug.set(slug, entry)
+    }
+  }
+  return [...bySlug.entries()]
+    .map(([slug, e]) => ({
+      slug,
+      label: [...e.labels.entries()].sort((a, b) => b[1] - a[1])[0][0],
+      count: e.count,
+    }))
+    .sort((a, b) => b.count - a.count || a.label.localeCompare(b.label))
+}
+
+/** Posts of both sections carrying a tag, newest first. */
+export function getPostsByTag(slug: string, lang: BlogLang = 'vi'): PostMeta[] {
+  return getIndexPosts(lang, 'blog').filter((p) => p.tags.some((t) => tagSlug(t) === slug))
+}
+
 marked.setOptions({ gfm: true, breaks: false })
 
 export interface PostMeta {

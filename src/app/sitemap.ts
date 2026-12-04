@@ -3,10 +3,12 @@ import {
   BLOG_LANGS,
   BLOG_SECTIONS,
   getAllPosts,
+  getAllTags,
   getTotalPages,
   getTranslations,
   pageUrl,
   postUrl,
+  tagUrl,
   type BlogLang,
 } from '@/lib/blog'
 
@@ -61,6 +63,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
           ...alternates(urls),
         })
       }
+    }
+  }
+
+  // Topic pages, one per tag; hreflang where both languages use the same tag.
+  for (const lang of BLOG_LANGS) {
+    for (const tag of getAllTags(lang)) {
+      const urls: Partial<Record<BlogLang, string>> = {}
+      for (const l of BLOG_LANGS) {
+        const match = getAllTags(l).find((t) => t.slug === tag.slug)
+        if (match) urls[l] = tagUrl(match.label, l)
+      }
+      entries.push({
+        url: `${SITE_URL}${tagUrl(tag.label, lang)}`,
+        changeFrequency: 'weekly',
+        priority: 0.4,
+        ...alternates(urls),
+      })
     }
   }
 

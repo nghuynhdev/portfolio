@@ -2,11 +2,10 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import Footer from '@/components/Footer'
 import FadeIn from '@/components/blog/FadeIn'
-import PostCover from '@/components/blog/PostCover'
+import PostCard from '@/components/blog/PostCard'
 import BlogSearch, { type SearchItem } from '@/components/blog/BlogSearch'
 import {
   BLOG_LANGS,
-  formatDate,
   getIndexPosts,
   getPostsPage,
   getTotalPages,
@@ -187,60 +186,7 @@ export default function BlogIndex({
           {posts.map((post, i) => (
             <li key={`${post.section}-${post.slug}`}>
               <FadeIn delay={Math.min(i * 0.03, 0.15)}>
-                <Link href={postUrl(post.slug, lang, post.section)} className="block group">
-                  <article className="relative flex flex-col sm:flex-row gap-5 rounded-2xl border border-black/[0.08] dark:border-white/[0.07] bg-card/70 dark:bg-card/40 p-4 sm:p-5 transition-all duration-300 hover:border-accent/40 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-accent/5">
-                    <PostCover
-                      post={post}
-                      sizes="(min-width: 640px) 240px, 100vw"
-                      priority={isFirst && i < 2}
-                      className="w-full sm:w-60 shrink-0 self-start"
-                    />
-
-                    <div className="flex-1 min-w-0">
-                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-gray-500 dark:text-gray-400 mb-2">
-                        {post.section === 'ai' ? (
-                          // Series posts carry their part number; on the mixed index they are also named.
-                          <span className="inline-flex items-center justify-center h-7 min-w-7 gap-1.5 rounded-full bg-accent/10 px-2 text-accent font-semibold">
-                            {scope === 'blog' && <span>{s.seriesName}</span>}
-                            {String(post.order).padStart(2, '0')}
-                          </span>
-                        ) : (
-                          <span className="inline-flex items-center h-7 rounded-full bg-sky-400/10 px-2.5 font-semibold text-sky-600 dark:text-sky-300">
-                            {s.techLabel}
-                          </span>
-                        )}
-                        <span>{formatDate(post.date, lang)}</span>
-                        <span aria-hidden>•</span>
-                        <span>{s.minRead(post.readingTime)}</span>
-                      </div>
-
-                      <h2 className="text-lg sm:text-xl font-semibold leading-snug text-gray-900 dark:text-white group-hover:text-accent transition-colors">
-                        {post.title}
-                      </h2>
-
-                      <p className="mt-2 text-sm sm:text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed line-clamp-3">
-                        {post.description}
-                      </p>
-
-                      <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-                        <div className="flex flex-wrap gap-2">
-                          {post.tags.slice(0, 3).map((tag) => (
-                            <span
-                              key={tag}
-                              className="text-xs px-2 py-1 rounded-md bg-gray-100 dark:bg-white/[0.06] text-gray-600 dark:text-gray-300"
-                            >
-                              {tag}
-                            </span>
-                          ))}
-                        </div>
-                        <span className="text-sm font-medium text-accent inline-flex items-center gap-1 group-hover:gap-2 transition-all">
-                          {s.readPost}
-                          <span aria-hidden>→</span>
-                        </span>
-                      </div>
-                    </div>
-                  </article>
-                </Link>
+                <PostCard post={post} lang={lang} showSeriesName={scope === 'blog'} priority={isFirst && i < 2} />
               </FadeIn>
             </li>
           ))}

@@ -68,6 +68,17 @@ export const blogStrings = {
     filterLabel: 'Lọc bài viết',
     filterAll: 'Tất cả bài viết',
     filterSeries: 'Series AI for Devs',
+    tags: 'Thẻ',
+    tagLabel: (t: string) => `Xem các bài có thẻ ${t}`,
+    tagPage: {
+      eyebrow: 'Chủ đề',
+      title: (t: string) => `Bài viết về ${t}`,
+      metaTitle: (t: string) => `${t}: bài viết cho developer`,
+      description: (t: string, n: number) =>
+        `${n} bài viết về ${t} cho developer: ghi chép thực chiến từ dự án thật, có code chạy được.`,
+      count: (n: number) => `${n} bài viết`,
+      allTags: 'Tất cả chủ đề',
+    },
     /** The /blog index: same keys as the series fields above. */
     blog: {
       name: 'Blog',
@@ -150,6 +161,17 @@ export const blogStrings = {
     filterLabel: 'Filter posts',
     filterAll: 'All posts',
     filterSeries: 'AI for Devs series',
+    tags: 'Tags',
+    tagLabel: (t: string) => `See posts tagged ${t}`,
+    tagPage: {
+      eyebrow: 'Topic',
+      title: (t: string) => `Posts about ${t}`,
+      metaTitle: (t: string) => `${t}: posts for developers`,
+      description: (t: string, n: number) =>
+        `${n} ${n === 1 ? 'post' : 'posts'} about ${t} for developers: practical notes from real projects, with code that runs.`,
+      count: (n: number) => `${n} ${n === 1 ? 'post' : 'posts'}`,
+      allTags: 'All topics',
+    },
     blog: {
       name: 'Blog',
       seriesTitle: 'Blog — Practical Web Tech and AI',
