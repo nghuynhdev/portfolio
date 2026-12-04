@@ -4,7 +4,7 @@ seoTitle: "HOL Guard: tường lửa mã nguồn mở cho AI agent"
 slug: hol-guard-tuong-lua-cho-ai-agent
 description: "HOL Guard dừng các thao tác rủi ro của Claude Code, Codex, Cursor trước khi chạy: đọc credential, cài package, lệnh phá huỷ, MCP lạ. Cách cài và giới hạn."
 keywords: "HOL Guard, AI agent security, Claude Code hook, bảo mật AI agent, supply chain, MCP security, git push --force"
-tags: "Bảo mật AI, Claude Code, AI Agent, MCP, AI"
+tags: "HOL Guard, Bảo mật AI, Claude Code, AI Agent, MCP, Security, Prompt Injection, Supply Chain, Git, Agent, AI"
 date: 2026-12-04
 cover: /images/blog/31-chan-git-push-force-cua-ai-agent-v3.webp
 ---

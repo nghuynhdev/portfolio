@@ -4,7 +4,7 @@ seoTitle: "HOL Guard: an Open-Source Firewall for AI Agents"
 slug: hol-guard-firewall-for-ai-agents
 description: "HOL Guard pauses risky AI agent actions before they run: credential reads, package installs, destructive commands, new MCP tools. Setup and limits."
 keywords: "HOL Guard, AI agent security, Claude Code hooks, AI agent firewall, supply chain, MCP security, git push --force"
-tags: "AI Security, Claude Code, AI Agent, MCP, AI"
+tags: "HOL Guard, AI Security, Claude Code, AI Agent, MCP, Security, Prompt Injection, Supply Chain, Git, Agent, AI"
 date: 2026-12-04
 cover: /images/blog/31-chan-git-push-force-cua-ai-agent-v3.webp
 ---
