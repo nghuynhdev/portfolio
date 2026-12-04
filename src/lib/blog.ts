@@ -205,10 +205,12 @@ function renderMarkdown(body: string, lang: BlogLang): { html: string; headings:
     return `<h${level} id="${id}">${inner}</h${level}>`
   })
   // External sources open in a new tab so readers keep their place on the blog.
-  const withExternal = withIds.replace(
-    /<a href="(https?:\/\/[^"]+)"/g,
-    '<a href="$1" target="_blank" rel="noopener noreferrer"',
-  )
+  // Affiliate links also get rel="sponsored", as Google asks for paid links.
+  const withExternal = withIds.replace(/<a href="(https?:\/\/[^"]+)"/g, (_, href: string) => {
+    const affiliate = /utm_medium=affiliate|^https?:\/\/[^/]+\/go\//.test(href)
+    const rel = affiliate ? 'sponsored noopener noreferrer' : 'noopener noreferrer'
+    return `<a href="${href}" target="_blank" rel="${rel}"`
+  })
   return { html: localizeInternalLinks(withExternal, lang), headings }
 }
 

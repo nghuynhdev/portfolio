@@ -88,7 +88,7 @@ export const blogStrings = {
     author: {
       label: 'Tác giả',
       homeAria: 'Về trang chủ Nguyễn Huỳnh',
-      role: 'Full Stack Developer · TP.HCM',
+      role: 'Senior Full Stack Developer · TP.HCM',
       bio: '5 năm kinh nghiệm React.js, Next.js, Node.js, NestJS. Mình viết về AI từ những gì đã làm thật trong dự án.',
       portfolio: 'Xem portfolio',
       contact: 'Liên hệ',
@@ -169,7 +169,7 @@ export const blogStrings = {
     author: {
       label: 'Author',
       homeAria: "Nguyen Huynh's homepage",
-      role: 'Full Stack Developer · Ho Chi Minh City',
+      role: 'Senior Full Stack Developer · Ho Chi Minh City',
       bio: '5 years with React.js, Next.js, Node.js and NestJS. I write about AI based on what I have shipped in real projects.',
       portfolio: 'View portfolio',
       contact: 'Contact',

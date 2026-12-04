@@ -187,6 +187,14 @@
       "source": "hand-authored SVG (source removed); brief in content/cover-prompts/blog/BRIEFS-28-30-v2-candidates.json",
       "file": "public/images/blog/30-astryx-design-system-cho-ai-agent-v2.webp",
       "method": "custom SVG illustration rasterized with sharp"
+    },
+    {
+      "n": 31,
+      "message": "HOL Guard stands between an AI agent and the machine: risky actions (reading .env, force push, a new MCP tool) pause for review, package installs get checked, a plain test run is allowed.",
+      "source": "hand-authored SVG (source removed); brief: post 31 VI+EN read in full, message = Guard pauses risky agent actions before they run, not complete protection",
+      "file": "public/images/blog/31-chan-git-push-force-cua-ai-agent-v3.webp",
+      "method": "custom SVG illustration rasterized with sharp",
+      "review": "Readable at 320x180; npm install labeled CHECK, not REVIEW, because Guard checks advisories rather than pausing every install."
     }
   ]
 }
