@@ -4,7 +4,7 @@ seoTitle: "Skills vs MCP vs Connectors vs Plugins in Claude"
 slug: skills-mcp-connectors-plugins-explained
 description: "How Skills, MCP, Connectors and Plugins differ, and how they fit together so Claude does the work instead of waiting for commands."
 keywords: "Claude skills, MCP, Claude connectors, Claude Code plugins, AI agent, AI automation"
-tags: "AI, Claude Code, Skills, MCP"
+tags: "Claude Code, Skills, MCP, AI"
 date: 2026-11-12
 updated: 2026-11-13
 cover: /images/blog/27-skill-mcp-connector-plugin-v2.webp
@@ -92,13 +92,6 @@ A plugin for a sales team might include:
 - A `/follow-up` command that drafts reminders for customers who haven't replied in 7 days.
 
 In Claude Code, plugins are installed from a [marketplace](https://code.claude.com/docs/en/discover-plugins) with the `/plugin` command inside a session. Like any package, a plugin can run code and hooks on your machine, so look at the source repo before installing. Choosing and vetting sources is covered in [the post on choosing Claude Code skills](/ai-for-devs/chon-skill-cho-claude-code).
-
-## The four-line summary
-
-- Skills teach the AI how to do it.
-- MCP is the plug standard for the AI to talk to apps.
-- Connectors are the cables into specific apps using that standard.
-- Plugins bundle it all for a single install.
 
 ## Where to start
 

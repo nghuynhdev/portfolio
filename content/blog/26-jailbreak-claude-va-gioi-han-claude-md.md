@@ -4,7 +4,7 @@ seoTitle: "Jailbreak Claude: CLAUDE.md có vượt được giới hạn AI?"
 slug: jailbreak-claude-va-gioi-han-claude-md
 description: "Jailbreak Claude là gì, khác prompt injection ra sao, vì sao CLAUDE.md không cấp thêm quyền và cách kiểm tra ranh giới an toàn."
 keywords: "jailbreak Claude, Claude Code jailbreak, CLAUDE.md, prompt injection, Claude Code security"
-tags: "AI, Claude Code, Security, Jailbreak"
+tags: "Claude Code, Security, Jailbreak, AI"
 date: 2026-10-29
 updated: 2026-11-13
 cover: /images/blog/26-jailbreak-claude-va-gioi-han-claude-md-v2.webp
@@ -33,7 +33,7 @@ Một screenshot model làm theo yêu cầu cũng chưa cho biết đó là lỗ
 | Prompt tìm cách né ràng buộc an toàn của model | Jailbreak |
 | Cấp thêm quyền ghi file hoặc truy cập mạng | Cấu hình thực thi |
 
-Các nhóm có thể chồng lấn: một nội dung injection có thể dùng kỹ thuật jailbreak. Tuy nhiên, nếu agent làm theo lệnh ẩn trong trang web thì vấn đề trực tiếp là nó đã tin nhầm nguồn chỉ thị. Anthropic mô tả rủi ro này trong nghiên cứu về browser agents.
+Các nhóm có thể chồng lấn: một nội dung injection có thể dùng kỹ thuật jailbreak. Tuy nhiên, nếu agent làm theo lệnh ẩn trong trang web thì vấn đề trực tiếp là nó đã tin nhầm nguồn chỉ thị. Anthropic mô tả rủi ro này trong nghiên cứu về browser agents. Cách chặn loại lỗi này trong ứng dụng của bạn nằm ở [bài về prompt injection](/ai-for-devs/bao-mat-ai-prompt-injection).
 
 Với developer, câu hỏi hữu ích là: model đã trả sai nội dung, gọi nhầm tool, hay thao tác vượt phạm vi dữ liệu? Mỗi loại cần bằng chứng và cách xử lý khác nhau.
 

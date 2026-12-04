@@ -4,7 +4,7 @@ seoTitle: "RAG production: ingestion, hybrid search và reranking"
 slug: rag-production-tu-ingestion-den-hybrid-search
 description: "Đưa RAG lên production: parse PDF giữ cấu trúc, metadata, cập nhật index an toàn, hybrid search bằng RRF, reranker và recall@k."
 keywords: "RAG production, RAG ingestion, hybrid search, reranking, RRF, PDF OCR, chunking, vector index, AI cho developer"
-tags: "AI, RAG, Search, Data Pipeline"
+tags: "RAG, Search, Data Pipeline, AI"
 date: 2026-04-03
 updated: 2026-11-13
 cover: /images/blog/11-rag-production-ingestion-hybrid-search-v2.webp
@@ -16,7 +16,7 @@ Bản RAG đầu tiên thường chạy rất ổn trên vài file Markdown sạ
 
 Ở [bài RAG từ A–Z](/ai-for-devs/rag-tu-a-z-cho-dev-js) ta đã dựng khung: cắt chunk, nhúng, tìm gần nhất, dán vào prompt. Khi lên production, chất lượng phụ thuộc vào hai việc tiếp theo: đưa tài liệu vào index cho đúng, và tìm lại đúng đoạn cần thiết.
 
-## Phần 1 — Ingestion: model chỉ đọc được thứ bạn đưa vào
+## Phần 1. Ingestion: model chỉ đọc được thứ bạn đưa vào
 
 Khi RAG trả lời kém, đừng chỉ nhìn prompt. Hãy mở chính đoạn text đang nằm trong index, vì rất nhiều lỗi nằm ngay ở đó.
 
@@ -71,7 +71,7 @@ Luồng này do ứng dụng tự làm, vì không phải vector database nào c
 
 Xóa tài liệu cũng là một kiểu cập nhật: chặn phục vụ bằng metadata trước, rồi dọn chunk, vector, cache và bản trích xuất liên quan. Chỉ xóa file gốc thì bản sao trong index vẫn xuất hiện trong câu trả lời. Job chạy lại cần một khóa duy nhất (tenant + document + revision + phiên bản pipeline) để không nhân đôi chunk. Hãy dùng ràng buộc unique trong database, vì "kiểm tra rồi mới insert" vẫn có thể đua với worker khác.
 
-## Phần 2 — Retrieval: tìm đúng đoạn, không chỉ đoạn gần nghĩa
+## Phần 2. Retrieval: tìm đúng đoạn, không chỉ đoạn gần nghĩa
 
 ### Hai cách tìm, hai kiểu mạnh
 

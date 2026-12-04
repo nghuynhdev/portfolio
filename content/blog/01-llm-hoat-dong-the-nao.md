@@ -4,7 +4,7 @@ seoTitle: "LLM là gì? Cách LLM hoạt động giải thích cho developer"
 slug: llm-hoat-dong-the-nao-cho-dev
 description: "Mental model để developer hiểu LLM: token, xác suất token kế tiếp, context window và vì sao model 'bịa'. Không cần toán."
 keywords: "LLM là gì, large language model, token, context window, hallucination, AI cho developer"
-tags: "AI, LLM, Developer, Fundamentals"
+tags: "LLM, Developer, Fundamentals, AI"
 date: 2025-11-14
 updated: 2026-11-13
 cover: /images/blog/01-llm-hoat-dong-the-nao-v2.webp
@@ -87,12 +87,8 @@ Ngoài việc sinh text, model còn biết biến một đoạn văn bản thàn
 
 Hai đoạn văn bản gần nghĩa nhau thì hai vector của chúng cũng gần nhau trong không gian. "chó" và "cún" gần nhau; "chó" và "hóa đơn thuế" xa nhau. Nhờ vậy ta tìm được theo nghĩa thay vì chỉ khớp từ khóa. RAG, semantic search hay gợi ý "bài liên quan" đều dựa trên ý tưởng này.
 
-## Vậy dev cần nhớ gì
+## Trước khi gọi model trong dự án
 
-- LLM đoán token kế tiếp theo xác suất, không hiểu, không tra cứu.
-- Token tiếng Việt tốn hơn tiếng Anh nhiều, ảnh hưởng trực tiếp tới tiền và tốc độ.
-- `temperature` thấp cho việc cần ổn định, cao cho việc cần sáng tạo. Đừng để mặc định rồi than.
-- "Trí nhớ" chỉ là bạn gửi lại lịch sử; càng dài càng đắt, quá cửa sổ là quên.
-- Nó bịa vì nó tối ưu "nghe hợp lý", không phải "đúng". Thứ gì cần đúng, đừng giao trọn cho nó. Mình là [Nguyễn Huỳnh](/), làm fullstack với React, Next.js và NestJS, và series này là những gì mình rút ra khi đưa AI vào sản phẩm thật.
+Đặt `temperature` rõ ràng cho từng tác vụ thay vì để mặc định. Giới hạn phần lịch sử hội thoại gửi lên, vì mỗi lượt đều tính tiền cho toàn bộ lịch sử và quá cửa sổ ngữ cảnh thì phần đầu bị cắt. Thứ gì phải đúng tuyệt đối, như số tiền hay câu truy vấn database, để code làm; model chỉ lo phần ngôn ngữ.
 
-Không cần biết một dòng toán nào, chỉ với mental model này bạn đã tránh được phần lớn những cú "ủa sao nó ngu vậy" khi làm sản phẩm với AI. Mấy bài sau trong series, mình sẽ đi vào từng phần cụ thể hơn, bắt đầu từ [cách viết prompt cho ra kết quả dùng được](/ai-for-devs/prompt-engineering-thuc-chien-cho-dev).
+Mình là [Nguyễn Huỳnh](/), làm fullstack với React, Next.js và NestJS. Series này ghi lại những gì mình rút ra khi đưa AI vào sản phẩm thật, và bài tiếp theo là [cách viết prompt cho ra kết quả dùng được](/ai-for-devs/prompt-engineering-thuc-chien-cho-dev).

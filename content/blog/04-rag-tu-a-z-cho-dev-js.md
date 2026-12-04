@@ -4,7 +4,7 @@ seoTitle: "RAG là gì? Hướng dẫn RAG từ A–Z cho dev JavaScript"
 slug: rag-tu-a-z-cho-dev-js
 description: "RAG cho dev fullstack JS: embedding, chunking, vector search, ghép context vào prompt. Kèm code tối giản và lỗi hay gặp."
 keywords: "RAG, retrieval augmented generation, embedding, vector database, chunking, semantic search, AI cho developer"
-tags: "AI, RAG, Embedding, Developer"
+tags: "RAG, Embedding, Developer, AI"
 date: 2025-12-26
 updated: 2026-11-13
 cover: /images/blog/04-rag-tu-a-z-cho-dev-js-v2.webp
@@ -95,7 +95,7 @@ async function ask(question: string) {
 }
 ```
 
-Phần `instructions` ép model bám ngữ cảnh và cho phép nó nói "không biết". Đây là cách giảm bịa hiệu quả nhất: thà nó nói không biết còn hơn tự chế ra một chính sách công ty không tồn tại.
+Phần `instructions` ép model bám ngữ cảnh và cho phép nó nói "không biết". Trong đoạn code này, đó là chỗ giảm bịa nhiều nhất: thà nó nói không biết còn hơn tự chế ra một chính sách công ty không tồn tại.
 
 ## Những chỗ quyết định chất lượng (và hay bị làm ẩu)
 

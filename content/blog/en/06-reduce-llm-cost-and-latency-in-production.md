@@ -4,7 +4,7 @@ seoTitle: "How to Reduce LLM Cost and Latency in Production"
 slug: reduce-llm-cost-and-latency-in-production
 description: "Cut LLM cost and latency in production: pick models per task, use prompt caching, trim tokens, stream responses and measure."
 keywords: "LLM cost, token optimization, prompt caching, model routing, LLM latency, AI for developers"
-tags: "AI, LLM, Performance, Cost, Developer"
+tags: "LLM, Performance, Cost, Developer, AI"
 date: 2026-01-23
 updated: 2026-11-13
 cover: /images/blog/06-giam-chi-phi-do-tre-llm-production-v2.webp
@@ -30,7 +30,7 @@ const { text } = await generateText({ model, prompt: question });
 
 If most queries land on the cheap branch, the bill already looks very different.
 
-## 2. Caching: free, and often forgotten
+## 2. Caching: two layers people forget
 
 Lots of questions repeat. If two people ask exactly the same thing, you don't need to call the model twice.
 
@@ -46,7 +46,7 @@ await redis.set(key, text, { EX: 3600 }); // keep for 1 hour
 return text;
 ```
 
-- **Provider [prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching).** If many requests share a long prompt prefix (system prompt, background documents), providers let you cache that prefix and charge much less for it next time. Put the fixed part at the *start* of the prompt and the changing part at the end, so the shared prefix is as long as possible.
+- **Provider [prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching).** If many requests share a long prompt prefix (system prompt, background documents), providers let you cache that prefix. Writing to the cache still costs money: with Claude, a write to the 5-minute cache is billed at 1.25 times the normal input price, while a read is usually 0.1 times ([pricing](https://platform.claude.com/docs/en/about-claude/pricing)). It only pays off when the same prefix is read several times while the cache is alive. Put the fixed part at the *start* of the prompt and the changing part at the end, so the shared prefix is as long as possible.
 
 ## 3. Trim unnecessary tokens
 

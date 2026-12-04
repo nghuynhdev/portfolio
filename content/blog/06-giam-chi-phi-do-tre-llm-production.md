@@ -4,7 +4,7 @@ seoTitle: "Tối ưu chi phí và độ trễ LLM trong production"
 slug: giam-chi-phi-do-tre-llm-production
 description: "Cách giảm chi phí và độ trễ LLM: chọn model theo tác vụ, prompt caching, cắt token thừa, streaming và đo lường thực tế."
 keywords: "chi phí LLM, tối ưu token, prompt caching, model routing, độ trễ LLM, AI cho developer"
-tags: "AI, LLM, Performance, Cost, Developer"
+tags: "LLM, Performance, Cost, Developer, AI"
 date: 2026-01-23
 updated: 2026-11-13
 cover: /images/blog/06-giam-chi-phi-do-tre-llm-production-v2.webp
@@ -30,7 +30,7 @@ const { text } = await generateText({ model, prompt: question });
 
 Chỉ cần phần lớn truy vấn rơi vào nhánh rẻ là hóa đơn đã khác hẳn.
 
-## 2. Cache: thứ miễn phí mà hay bị quên
+## 2. Cache: hai lớp hay bị bỏ quên
 
 Rất nhiều câu hỏi lặp lại. Nếu hai người hỏi y hệt, không cần gọi model hai lần.
 
@@ -46,7 +46,7 @@ await redis.set(key, text, { EX: 3600 }); // sống 1 giờ
 return text;
 ```
 
-- **[Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) của nhà cung cấp.** Nếu nhiều request dùng chung một đoạn đầu prompt dài (system prompt, tài liệu nền), các provider cho cache phần tiền tố đó và tính giá rẻ hơn hẳn cho lần sau. Nên đặt phần cố định lên *đầu* prompt, phần thay đổi xuống cuối, để tiền tố trùng nhau càng nhiều càng tốt.
+- **[Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) của nhà cung cấp.** Nếu nhiều request dùng chung một đoạn đầu prompt dài (system prompt, tài liệu nền), các provider cho cache phần tiền tố đó. Lần ghi cache vẫn tốn tiền: với Claude, ghi vào cache 5 phút tính 1,25 lần giá input thường, còn đọc lại thường chỉ 0,1 lần ([bảng giá](https://platform.claude.com/docs/en/about-claude/pricing)). Vì vậy nó chỉ có lời khi cùng một tiền tố được đọc lại nhiều lần trong thời gian cache còn sống. Nên đặt phần cố định lên *đầu* prompt, phần thay đổi xuống cuối, để tiền tố trùng nhau càng nhiều càng tốt.
 
 ## 3. Cắt token thừa
 

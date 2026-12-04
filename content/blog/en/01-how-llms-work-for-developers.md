@@ -4,7 +4,7 @@ seoTitle: "What Is an LLM? How LLMs Work, Explained for Developers"
 slug: how-llms-work-for-developers
 description: "A developer's mental model of LLMs: tokens, next-token probability, context windows and why models make things up. No math required."
 keywords: "what is an LLM, large language model, tokens, context window, hallucination, AI for developers"
-tags: "AI, LLM, Developer, Fundamentals"
+tags: "LLM, Developer, Fundamentals, AI"
 date: 2025-11-14
 updated: 2026-11-13
 cover: /images/blog/01-llm-hoat-dong-the-nao-v2.webp
@@ -87,12 +87,8 @@ Besides generating text, models can turn a piece of text into a vector: a list o
 
 Two pieces of text that mean similar things have vectors that sit close together in that space. "dog" and "puppy" are close; "dog" and "tax invoice" are far apart. That lets us search by meaning instead of just matching keywords. RAG, semantic search and "related posts" suggestions are all built on this idea.
 
-## What developers should remember
+## Before you call a model in your project
 
-- An LLM predicts the next token by probability. It doesn't understand, and it doesn't look things up.
-- Some languages need far more tokens than English for the same text, which directly affects cost and speed.
-- Low `temperature` for tasks that need stability, higher for tasks that need creativity. Don't leave the default and then complain.
-- "Memory" is just you resending the history; the longer it gets, the more it costs, and past the window it forgets.
-- It makes things up because it optimizes for "sounds plausible", not "is correct". If something has to be right, don't hand it over completely. I'm [Nguyen Huynh](/), a full-stack developer working with React, Next.js and NestJS, and this series is what I've learned from putting AI into real products.
+Set `temperature` explicitly for each task instead of leaving the default. Cap how much conversation history you send, because every turn pays for the whole history and anything past the context window gets cut from the start. Anything that must be exactly right, like amounts of money or database queries, should be done by code; the model only handles the language.
 
-You don't need a single line of math. This mental model alone will save you from most of the "why is it so dumb?" moments when building with AI. The following posts in the series go into each part in more detail, starting with [how to write prompts that produce usable results](/ai-for-devs/prompt-engineering-thuc-chien-cho-dev).
+I'm [Nguyen Huynh](/), a full-stack developer working with React, Next.js and NestJS. This series records what I've learned putting AI into real products, and the next post covers [how to write prompts that produce usable results](/ai-for-devs/prompt-engineering-thuc-chien-cho-dev).

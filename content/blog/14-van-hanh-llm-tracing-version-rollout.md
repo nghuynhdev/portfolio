@@ -4,7 +4,7 @@ seoTitle: "LLMOps: tracing, versioning và rollout LLM an toàn"
 slug: van-hanh-llm-tracing-version-rollout
 description: "Vận hành LLM như kỹ sư: tracing bằng OpenTelemetry, version prompt/model/index cùng nhau, rollout qua eval, canary và rollback."
 keywords: "LLM observability, AI tracing, OpenTelemetry, prompt versioning, canary release, shadow traffic, AI rollback, LLMOps, AI cho developer"
-tags: "AI, Observability, Deployment, Backend"
+tags: "Observability, Deployment, Backend, AI"
 date: 2026-05-15
 updated: 2026-11-13
 cover: /images/blog/14-van-hanh-llm-tracing-version-rollout-v2.webp
@@ -16,7 +16,7 @@ API trả 200, không exception, độ trễ trong ngưỡng, dashboard xanh rì
 
 Với ứng dụng AI, "hệ thống chạy được" và "kết quả dùng được" là hai câu hỏi khác nhau. Để trả lời câu hỏi thứ hai, bạn cần quan sát từng lần chạy và triển khai thay đổi sao cho luôn có đường quay về. Cả hai việc đều dựa trên cách nhìn prompt, model và dữ liệu truy xuất là các phần của cùng một phiên bản hành vi.
 
-## Phần 1 — Trace theo đường đi của một câu hỏi
+## Phần 1. Trace theo đường đi của một câu hỏi
 
 Với một request RAG, trace có thể gồm các span: xác thực, tạo embedding, tìm ứng viên, rerank, dựng context, gọi model, kiểm tra output. Agent có thêm span cho từng tool và từng vòng lặp.
 
@@ -60,7 +60,7 @@ Metric dùng nhãn có tập giá trị hữu hạn (loại tác vụ, nhóm l�
 
 Prompt, tool result và câu trả lời có thể chứa dữ liệu khách hàng. Mặc định chỉ ghi metadata. Nếu cần lưu mẫu nội dung để debug, quy định trước tỉ lệ lấy mẫu, cách che dữ liệu, ai được xem và lưu bao lâu. Ngay cả exception message cũng có thể chứa URL hay payload, nên helper ở trên chỉ ghi nhóm lỗi.
 
-## Phần 2 — Đóng gói thay đổi thành phiên bản
+## Phần 2. Đóng gói thay đổi thành phiên bản
 
 Một trace chỉ hữu ích khi nó cho biết bản nào đang chạy. Đừng chỉ lưu một biến `MODEL_NAME`; hãy có một manifest:
 
@@ -80,7 +80,7 @@ Gắn `release` vào mọi trace. Khi chất lượng giảm sau một đợt tr
 
 Tên thuộc tính như `app.prompt_version` là quy ước riêng của ứng dụng. Nếu muốn theo chuẩn chung, xem [semantic conventions GenAI](https://github.com/open-telemetry/semantic-conventions-genai) của OpenTelemetry đúng phiên bản bạn dùng.
 
-## Phần 3 — Rollout có đường quay về
+## Phần 3. Rollout có đường quay về
 
 ### Offline trước traffic thật
 

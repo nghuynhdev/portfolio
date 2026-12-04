@@ -4,7 +4,7 @@ seoTitle: "LLM Retries, Timeouts and Fallbacks: Reliable AI Apps"
 slug: llm-reliability-timeouts-retries-idempotency
 description: "Fault-tolerant LLM apps: request deadlines, retries with backoff and jitter, safe fallbacks and idempotent agent actions."
 keywords: "LLM retry, timeout, exponential backoff, jitter, model fallback, idempotency, durable AI workflow, outbox, AI agent, AI for developers"
-tags: "AI, Reliability, Agent, Backend"
+tags: "Reliability, Agent, Backend, AI"
 date: 2026-05-01
 updated: 2026-11-13
 cover: /images/blog/13-do-tin-cay-llm-timeout-retry-idempotency-v2.webp
@@ -19,7 +19,7 @@ Two very ordinary incidents when you put an LLM into production:
 
 Both come down to one question: what the system does when a call fails or its outcome is unknown. For read-only operations, the answer is controlled retries. For operations with side effects, the answer is idempotency and reconciliation.
 
-## Part 1 — Read-only operations: timeouts and budgeted retries
+## Part 1. Read-only operations: timeouts and budgeted retries
 
 ### Pick one owner for retries
 
@@ -76,7 +76,7 @@ A fallback model has to meet the same schema, language, tools and data policy. D
 
 Finally, limit concurrent requests and queue length. Google SRE treats overload handling as part of reliability: when the budget is gone, returning "try again later" beats letting every request hang and then fail together.
 
-## Part 2 — Operations with side effects: idempotency and durable workflows
+## Part 2. Operations with side effects: idempotency and durable workflows
 
 [The tool-calling loop](/ai-for-devs/ai-agent-dau-tien-function-calling) explains how a model chooses an action. To run it for real, you also have to answer: how does the work continue after an error, a timeout, or an approval wait that lasts hours? **Don't apply the retry function above to send/delete/payment tools.**
 

@@ -4,7 +4,7 @@ seoTitle: "Skill, MCP, Connector, Plugin khác nhau thế nào?"
 slug: skill-mcp-connector-plugin-khac-nhau-the-nao
 description: "Skill, MCP, Connector và Plugin khác nhau ra sao, ghép thế nào để Claude tự làm việc thay vì chờ bạn gõ từng lệnh."
 keywords: "Claude skill, MCP, Claude connector, Claude Code plugin, AI agent, tự động hóa với AI"
-tags: "AI, Claude Code, Skills, MCP"
+tags: "Claude Code, Skills, MCP, AI"
 date: 2026-11-12
 updated: 2026-11-13
 cover: /images/blog/27-skill-mcp-connector-plugin-v2.webp
@@ -92,13 +92,6 @@ Ví dụ một plugin cho đội bán hàng có thể gồm:
 - Lệnh `/follow-up` để soạn email nhắc cho những khách chưa phản hồi sau 7 ngày.
 
 Trong Claude Code, plugin được cài từ [marketplace](https://code.claude.com/docs/en/discover-plugins) bằng lệnh `/plugin` gõ ngay trong phiên làm việc. Như mọi gói cài đặt, plugin có thể chạy code và hook trên máy bạn, nên hãy xem repo nguồn trước khi cài. Cách chọn và kiểm tra nguồn được nói kỹ trong [bài chọn skill cho Claude Code](/ai-for-devs/chon-skill-cho-claude-code).
-
-## Tóm lại trong bốn dòng
-
-- Skill dạy AI cách làm.
-- MCP là chuẩn cắm để AI nói chuyện với app.
-- Connector là sợi dây nối vào một app cụ thể theo chuẩn đó.
-- Plugin gói tất cả lại để cài một lần.
 
 ## Nên bắt đầu từ đâu?
 

@@ -4,7 +4,7 @@ seoTitle: "Claude Code skills: nên cài skill nào và dùng khi nào"
 slug: chon-skill-cho-claude-code
 description: "Chọn skill cho Claude Code: UI UX Pro Max, Claude SEO, frontend-design, React, testing. Cách chọn, kiểm tra nguồn và đánh giá."
 keywords: "Claude Code skills, skill Claude, UI UX Pro Max, Claude SEO, agent skills"
-tags: "AI, Claude Code, Skills, Developer"
+tags: "Claude Code, Skills, Developer, AI"
 date: 2026-07-09
 updated: 2026-11-13
 cover: /images/blog/18-chon-skill-cho-claude-code-v2.webp
@@ -16,13 +16,9 @@ Nếu thường xuyên yêu cầu Claude thiết kế giao diện, sửa lỗi v
 
 Điều mình muốn từ một bộ skill là giảm số lần nhắc việc và tăng chất lượng đầu ra. Một danh sách cài đặt dài chưa chứng minh được điều này. Hãy bắt đầu từ loại công việc bạn làm mỗi tuần.
 
-## Phân biệt skill, plugin và MCP
+## Skill, plugin và MCP khác nhau
 
-Skill là hướng dẫn có cấu trúc cho một tác vụ hoặc lĩnh vực, thường có `SKILL.md` cùng tài nguyên phụ. Claude Code có thể tải skill phù hợp hoặc cho bạn gọi trực tiếp; chi tiết nằm trong [tài liệu skills](https://code.claude.com/docs/en/skills).
-
-Plugin đóng gói các thành phần như skill, agent, hook hoặc MCP server để cài như một đơn vị. [Tài liệu plugin của Claude Code](https://code.claude.com/docs/en/plugins) giải thích cách phân phối này. Vì thế một dự án được gọi là “skill pack” vẫn có thể được cài qua marketplace plugin.
-
-MCP kết nối đến công cụ và dữ liệu. Cần hướng dẫn review UI thì tìm skill; cần đọc dữ liệu từ dịch vụ ngoài thì xem khả năng kết nối. [Tài liệu MCP](https://code.claude.com/docs/en/mcp) mô tả phần kết nối, còn quyền thao tác phải được cấu hình riêng.
+Skill là hướng dẫn cho một loại việc, plugin là gói cài gồm skill cùng các thành phần khác, còn MCP là đường kết nối tới công cụ và dữ liệu. Vì vậy một dự án gọi là “skill pack” vẫn có thể được cài qua marketplace plugin. Cách bốn mảnh skill, MCP, connector và plugin ghép với nhau được giải thích trong [bài phân biệt skill, MCP, connector và plugin](/ai-for-devs/skill-mcp-connector-plugin-khac-nhau-the-nao). Bài này chỉ nói về việc chọn skill.
 
 ## Chọn theo việc sắp làm
 

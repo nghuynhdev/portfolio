@@ -4,7 +4,7 @@ seoTitle: "Khi nào nên fine-tune LLM? So sánh fine-tuning và RAG"
 slug: khi-nao-nen-fine-tune-llm
 description: "Khi nào nên fine-tune LLM thay vì prompt hay RAG: phân loại lỗi, chuẩn bị dữ liệu huấn luyện, đánh giá chất lượng và chi phí."
 keywords: "LLM fine tuning, LoRA, PEFT, training data, RAG vs fine tuning, AI cho developer"
-tags: "AI, Fine Tuning, Data, Developer"
+tags: "Fine Tuning, Data, Developer, AI"
 date: 2026-06-11
 updated: 2026-11-13
 cover: /images/blog/16-khi-nao-nen-fine-tune-llm-v2.webp

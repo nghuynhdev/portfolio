@@ -4,7 +4,7 @@ seoTitle: "Jailbreaking Claude: Can CLAUDE.md Bypass Its Limits?"
 slug: jailbreaking-claude-and-claude-md-limits
 description: "What jailbreaking Claude means, how it differs from prompt injection, why CLAUDE.md grants no extra permissions, how to test safely."
 keywords: "jailbreak Claude, Claude Code jailbreak, CLAUDE.md, prompt injection, Claude Code security"
-tags: "AI, Claude Code, Security, Jailbreak"
+tags: "Claude Code, Security, Jailbreak, AI"
 date: 2026-10-29
 updated: 2026-11-13
 cover: /images/blog/26-jailbreak-claude-va-gioi-han-claude-md-v2.webp
@@ -33,7 +33,7 @@ A screenshot of a model doing what was asked also doesn't tell you whether it wa
 | A prompt tries to evade the model's safety constraints | Jailbreak |
 | Granting extra permission to write files or access the network | Execution configuration |
 
-These can overlap: injected content may use jailbreak techniques. But if an agent follows instructions hidden in a web page, the direct problem is that it trusted the wrong source of instructions. Anthropic describes this risk in its research on browser agents.
+These can overlap: injected content may use jailbreak techniques. But if an agent follows instructions hidden in a web page, the direct problem is that it trusted the wrong source of instructions. Anthropic describes this risk in its research on browser agents. How to defend your own app against it is covered in [the post on prompt injection](/ai-for-devs/bao-mat-ai-prompt-injection).
 
 For developers, the useful question is: did the model return wrong content, call the wrong tool, or act beyond its data scope? Each type needs different evidence and a different fix.
 

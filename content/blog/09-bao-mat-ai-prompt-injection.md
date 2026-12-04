@@ -4,7 +4,7 @@ seoTitle: "Prompt injection là gì? Bảo mật AI cho developer"
 slug: bao-mat-ai-prompt-injection
 description: "Prompt injection là gì, khác injection truyền thống ra sao và cách phòng thủ: tách dữ liệu khỏi lệnh, giới hạn tool, lọc output."
 keywords: "prompt injection, bảo mật AI, LLM security, rò rỉ dữ liệu, jailbreak, AI cho developer"
-tags: "AI, Security, Prompt Injection, Developer"
+tags: "Security, Prompt Injection, Developer, AI"
 date: 2026-03-06
 updated: 2026-11-13
 cover: /images/blog/09-bao-mat-ai-prompt-injection-v2.webp
@@ -23,6 +23,8 @@ SQL injection có ranh giới rõ: lệnh là lệnh, dữ liệu là dữ liệ
 Hai dạng chính:
 - **Trực tiếp:** người dùng tự gõ lệnh chèn vào ô nhập.
 - **Gián tiếp:** lệnh ẩn trong dữ liệu bên ngoài mà agent của bạn đọc, như một trang web, một email hay một tài liệu trong kho RAG. Dạng này nguy hiểm hơn vì nạn nhân không chủ động gõ gì cả.
+
+Prompt injection khác jailbreak: jailbreak nhắm vào cơ chế an toàn của model, còn injection lợi dụng việc model không phân biệt được lệnh của bạn với dữ liệu. Phần khác nhau giữa hai loại được nói kỹ trong [bài về jailbreak Claude và giới hạn của CLAUDE.md](/ai-for-devs/jailbreak-claude-va-gioi-han-claude-md).
 
 ## Những hậu quả thật
 

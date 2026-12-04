@@ -4,7 +4,7 @@ seoTitle: "LLMOps: Tracing, Prompt Versioning and Safe Rollouts"
 slug: operating-llms-tracing-versioning-rollout
 description: "Operate LLMs like an engineer: OpenTelemetry tracing, versioning prompt, model and index together, rollout via evals and canaries."
 keywords: "LLM observability, AI tracing, OpenTelemetry, prompt versioning, canary release, shadow traffic, AI rollback, LLMOps, AI for developers"
-tags: "AI, Observability, Deployment, Backend"
+tags: "Observability, Deployment, Backend, AI"
 date: 2026-05-15
 updated: 2026-11-13
 cover: /images/blog/14-van-hanh-llm-tracing-version-rollout-v2.webp
@@ -16,7 +16,7 @@ The API returns 200, no exceptions, latency within limits, and the dashboard is 
 
 For AI applications, "the system runs" and "the results are usable" are two different questions. To answer the second one, you need to observe every run and ship changes so there's always a way back. Both depend on treating the prompt, the model and the retrieved data as parts of one behavior version.
 
-## Part 1 — Trace the path of a single question
+## Part 1. Trace the path of a single question
 
 For a RAG request, a trace might contain spans for: authentication, creating the embedding, finding candidates, reranking, building context, calling the model, checking the output. An agent adds spans for each tool and each loop iteration.
 
@@ -60,7 +60,7 @@ Metrics should use labels with a bounded set of values (task type, error categor
 
 Prompts, tool results and answers can contain customer data. Log only metadata by default. If you need content samples for debugging, decide upfront the sampling rate, how data is masked, who can see it and how long it's kept. Even exception messages can contain URLs or payloads, which is why the helper above records only an error category.
 
-## Part 2 — Package changes into versions
+## Part 2. Package changes into versions
 
 A trace is only useful if it tells you which version was running. Don't store just a `MODEL_NAME` variable; have a manifest:
 
@@ -80,7 +80,7 @@ Attach `release` to every trace. When quality drops after a deployment, you comp
 
 Attribute names like `app.prompt_version` are your application's own convention. If you want to follow a shared standard, look at the OpenTelemetry [GenAI semantic conventions](https://github.com/open-telemetry/semantic-conventions-genai) for the version you use.
 
-## Part 3 — Roll out with a way back
+## Part 3. Roll out with a way back
 
 ### Offline before real traffic
 

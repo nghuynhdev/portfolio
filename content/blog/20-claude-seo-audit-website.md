@@ -4,7 +4,7 @@ seoTitle: "Claude SEO: hướng dẫn audit SEO website bằng Claude Code"
 slug: claude-seo-audit-website
 description: "Audit SEO website bằng Claude SEO trong Claude Code: cài plugin, audit từng trang, kiểm tra technical SEO, schema và sửa có bằng chứng."
 keywords: "Claude SEO, Claude Code SEO skill, SEO audit, technical SEO, blog SEO, AgriciDaniel"
-tags: "AI, Claude Code, Skills, SEO"
+tags: "Claude Code, Skills, SEO, AI"
 date: 2026-08-06
 updated: 2026-11-13
 cover: /images/blog/20-claude-seo-audit-website-v2.webp

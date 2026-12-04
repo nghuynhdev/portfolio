@@ -4,7 +4,7 @@ seoTitle: "Prompt Injection Explained: AI Security for Developers"
 slug: ai-security-prompt-injection
 description: "What prompt injection is, how it differs from classic injection, and defenses: separate data from instructions, limit tools."
 keywords: "prompt injection, AI security, LLM security, data leakage, jailbreak, AI for developers"
-tags: "AI, Security, Prompt Injection, Developer"
+tags: "Security, Prompt Injection, Developer, AI"
 date: 2026-03-06
 updated: 2026-11-13
 cover: /images/blog/09-bao-mat-ai-prompt-injection-v2.webp
@@ -23,6 +23,8 @@ SQL injection has a clear boundary: commands are commands, data is data, and par
 Two main forms:
 - **Direct:** the user types injected instructions into the input box.
 - **Indirect:** instructions hidden in external data your agent reads, such as a web page, an email or a document in your RAG store. This form is more dangerous because the victim never typed anything.
+
+Prompt injection is different from a jailbreak: a jailbreak targets the model's safety training, while injection exploits the fact that the model can't tell your instructions from data. The difference is covered in more detail in [the post on jailbreaking Claude and the limits of CLAUDE.md](/ai-for-devs/jailbreak-claude-va-gioi-han-claude-md).
 
 ## The real consequences
 

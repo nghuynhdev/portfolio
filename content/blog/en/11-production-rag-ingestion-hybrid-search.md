@@ -4,7 +4,7 @@ seoTitle: "Production RAG: Ingestion, Hybrid Search and Reranking"
 slug: production-rag-ingestion-hybrid-search
 description: "Production RAG: structure-aware PDF parsing, metadata, safe index updates, hybrid search with RRF, reranking and recall@k."
 keywords: "production RAG, RAG ingestion, hybrid search, reranking, RRF, PDF OCR, chunking, vector index, AI for developers"
-tags: "AI, RAG, Search, Data Pipeline"
+tags: "RAG, Search, Data Pipeline, AI"
 date: 2026-04-03
 updated: 2026-11-13
 cover: /images/blog/11-rag-production-ingestion-hybrid-search-v2.webp
@@ -16,7 +16,7 @@ The first version of RAG usually works nicely on a handful of clean Markdown fil
 
 In [RAG from A to Z](/ai-for-devs/rag-tu-a-z-cho-dev-js) we built the skeleton: chunk, embed, find the nearest, paste into the prompt. In production, quality depends on two things that come next: getting documents into the index correctly, and retrieving exactly the passage you need.
 
-## Part 1 — Ingestion: the model can only read what you put in
+## Part 1. Ingestion: the model can only read what you put in
 
 When RAG answers badly, don't look only at the prompt. Open the actual text sitting in the index, because a lot of bugs live right there.
 
@@ -71,7 +71,7 @@ The application has to do this itself, because not every vector database provide
 
 Deleting a document is also an update: stop serving it via metadata first, then clean up the related chunks, vectors, caches and extracted copies. Deleting only the original file leaves its copies in the index, still showing up in answers. Re-run jobs need a unique key (tenant + document + revision + pipeline version) so chunks aren't duplicated. Use a unique constraint in the database, because "check, then insert" can still race with another worker.
 
-## Part 2 — Retrieval: find the right passage, not just a similar one
+## Part 2. Retrieval: find the right passage, not just a similar one
 
 ### Two ways to search, two kinds of strength
 

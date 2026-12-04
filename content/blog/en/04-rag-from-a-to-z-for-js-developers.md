@@ -4,7 +4,7 @@ seoTitle: "What Is RAG? A Complete Guide for JavaScript Developers"
 slug: rag-from-a-to-z-for-js-developers
 description: "RAG for full-stack JS developers: embeddings, chunking, vector search and prompt context, with minimal code and common pitfalls."
 keywords: "RAG, retrieval augmented generation, embeddings, vector database, chunking, semantic search, AI for developers"
-tags: "AI, RAG, Embedding, Developer"
+tags: "RAG, Embedding, Developer, AI"
 date: 2025-12-26
 updated: 2026-11-13
 cover: /images/blog/04-rag-tu-a-z-cho-dev-js-v2.webp

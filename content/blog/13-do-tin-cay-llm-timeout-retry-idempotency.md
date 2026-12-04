@@ -4,7 +4,7 @@ seoTitle: "Retry, timeout và fallback cho LLM: làm app AI chịu lỗi"
 slug: do-tin-cay-llm-timeout-retry-idempotency
 description: "Làm ứng dụng LLM chịu lỗi: deadline cho request, retry có backoff + jitter, fallback giữ hợp đồng và idempotency chống chạy trùng."
 keywords: "LLM retry, timeout, exponential backoff, jitter, model fallback, idempotency, durable AI workflow, outbox, AI agent, AI cho developer"
-tags: "AI, Reliability, Agent, Backend"
+tags: "Reliability, Agent, Backend, AI"
 date: 2026-05-01
 updated: 2026-11-13
 cover: /images/blog/13-do-tin-cay-llm-timeout-retry-idempotency-v2.webp
@@ -19,7 +19,7 @@ Hai sự cố rất đời thường khi đưa LLM lên production:
 
 Cả hai đều xoay quanh một câu hỏi: hệ thống làm gì khi một lần gọi thất bại hoặc không rõ kết quả. Với thao tác chỉ đọc, câu trả lời là retry có kiểm soát. Với thao tác có tác dụng phụ, câu trả lời là idempotency và đối soát.
 
-## Phần 1 — Thao tác chỉ đọc: timeout và retry có ngân sách
+## Phần 1. Thao tác chỉ đọc: timeout và retry có ngân sách
 
 ### Chọn một nơi sở hữu retry
 
@@ -76,7 +76,7 @@ Model dự phòng phải đáp ứng cùng schema, ngôn ngữ, tool và chính 
 
 Cuối cùng, giới hạn số request đồng thời và độ dài hàng đợi. Google SRE coi xử lý quá tải là một phần của độ tin cậy: khi hết ngân sách, trả về "thử lại sau" tốt hơn để mọi request treo rồi cùng thất bại.
 
-## Phần 2 — Thao tác có tác dụng phụ: idempotency và workflow bền vững
+## Phần 2. Thao tác có tác dụng phụ: idempotency và workflow bền vững
 
 [Vòng lặp tool calling](/ai-for-devs/ai-agent-dau-tien-function-calling) giải thích model chọn hành động ra sao. Để vận hành thật, còn phải trả lời: công việc tiếp tục thế nào sau lỗi, timeout, hay một lần chờ người duyệt kéo dài vài giờ? **Đừng áp hàm retry ở trên cho tool gửi/xóa/thanh toán.**
 

@@ -4,7 +4,7 @@ seoTitle: "webapp-testing: test web bằng Playwright với Claude Code"
 slug: webapp-testing-playwright-claude-code
 description: "Test webapp bằng Playwright với skill webapp-testing trong Claude Code: tái hiện tương tác, kiểm tra trạng thái và lưu bằng chứng."
 keywords: "webapp-testing skill, Claude Code Playwright, browser testing, E2E testing, Anthropic skills"
-tags: "AI, Claude Code, Skills, Testing"
+tags: "Claude Code, Skills, Testing, AI"
 date: 2026-09-03
 updated: 2026-11-13
 cover: /images/blog/22-webapp-testing-playwright-claude-code-v2.webp

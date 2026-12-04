@@ -4,7 +4,7 @@ seoTitle: "Làm UI với Claude Code: UI UX Pro Max và frontend-design"
 slug: lam-ui-voi-claude-code-skills
 description: "Làm UI với Claude Code bằng 3 skill: UI UX Pro Max chốt design system, frontend-design tạo hướng thị giác, guidelines để review."
 keywords: "UI UX Pro Max, frontend-design skill, web-design-guidelines, Claude Code UI, Anthropic skills, Vercel skills, AI thiết kế giao diện, UI review"
-tags: "AI, Claude Code, Skills, UI UX"
+tags: "Claude Code, Skills, UI UX, AI"
 date: 2026-07-23
 updated: 2026-11-13
 cover: /images/blog/19-lam-ui-voi-claude-code-skills-v2.webp
@@ -24,7 +24,7 @@ Ba vấn đề đó tương ứng ba bước của một quy trình làm UI, và
 
 Dùng cả ba theo thứ tự, mỗi bước có đầu ra riêng: quyết định thiết kế, giao diện, và danh sách vấn đề có bằng chứng. Nếu chưa rõ skill khác plugin và MCP thế nào, đọc trước bài [chọn skill cho Claude Code](/ai-for-devs/chon-skill-cho-claude-code).
 
-## Bước 1 — UI UX Pro Max: chốt design system trước khi vẽ
+## Bước 1. UI UX Pro Max: chốt design system trước khi vẽ
 
 UI UX Pro Max là skill cộng đồng của `nextlevelbuilder`, cung cấp hướng dẫn thiết kế kèm dữ liệu tra cứu về phong cách, bảng màu, typography và UX. [Repo gốc](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) là nơi kiểm tra hướng dẫn cài và bản cập nhật. Theo README, nhập trong phiên Claude Code (không phải terminal):
 
@@ -49,7 +49,7 @@ Kiểm tra cả mobile, empty state, loading và lỗi tải dữ liệu.
 
 Đừng chỉ nhận một ảnh chụp đẹp. Yêu cầu Claude ghi thành quy tắc dùng lại được: cỡ chữ, khoảng cách, màu semantic, nút chính/phụ, trạng thái focus. Repo đã có design token thì ánh xạ vào đó trước khi tạo token mới. Gợi ý trong `SKILL.md` của dự án là đầu vào tham khảo; quyết định cuối vẫn phải hợp brand và nội dung.
 
-## Bước 2 — frontend-design: tạo điểm nhấn có chủ đích
+## Bước 2. frontend-design: tạo điểm nhấn có chủ đích
 
 Skill frontend-design trong repo `anthropics/skills` tập trung vào hướng thị giác, typography và quyết định thiết kế có chủ đích, hợp khi xây UI mới hoặc làm lại diện mạo. Cài bằng Skills CLI trong terminal:
 
@@ -71,7 +71,7 @@ Chọn **một** điểm nhấn phục vụ nội dung: thư viện xử lý ả
 
 Hai lưu ý khi dùng chung với bước 1: giữ các token đã chốt làm ràng buộc, đừng để mỗi skill tự quyết một bảng màu; và không để AI tự chế testimonial, số liệu hay ảnh sản phẩm cho đủ bố cục.
 
-## Bước 3 — Web Design Guidelines: review có bằng chứng
+## Bước 3. Web Design Guidelines: review có bằng chứng
 
 Skill web-design-guidelines của Vercel review UI code theo [Web Interface Guidelines](https://vercel.com/design/guidelines). Nguồn ở `vercel-labs/agent-skills`:
 

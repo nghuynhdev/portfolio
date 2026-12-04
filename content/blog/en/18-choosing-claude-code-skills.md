@@ -4,7 +4,7 @@ seoTitle: "Best Claude Code Skills: What to Install and When"
 slug: choosing-claude-code-skills
 description: "Choosing Claude Code skills: UI UX Pro Max, Claude SEO, frontend-design, React and testing, and how to vet and evaluate each."
 keywords: "Claude Code skills, Claude skills, UI UX Pro Max, Claude SEO, agent skills"
-tags: "AI, Claude Code, Skills, Developer"
+tags: "Claude Code, Skills, Developer, AI"
 date: 2026-07-09
 updated: 2026-11-13
 cover: /images/blog/18-chon-skill-cho-claude-code-v2.webp
@@ -18,11 +18,7 @@ What I want from a set of skills is fewer reminders and better output. A long in
 
 ## Skills, plugins and MCP are different things
 
-A skill is structured guidance for a task or domain, usually a `SKILL.md` plus supporting resources. Claude Code can load a relevant skill automatically or let you invoke it directly; the details are in the [skills documentation](https://code.claude.com/docs/en/skills).
-
-A plugin bundles components such as skills, agents, hooks or MCP servers so they install as one unit. The Claude Code [plugin documentation](https://code.claude.com/docs/en/plugins) explains this distribution model. That's why a project described as a "skill pack" may still be installed through a plugin marketplace.
-
-MCP connects Claude to tools and data. If you need guidance for reviewing UI, look for a skill; if you need to read data from an external service, look at connections. The [MCP documentation](https://code.claude.com/docs/en/mcp) covers the connection side, while permissions to act have to be configured separately.
+A skill is guidance for one kind of task, a plugin is an installable bundle of skills and other components, and MCP is the connection to tools and data. That's why a project described as a "skill pack" may still be installed through a plugin marketplace. How skills, MCP, connectors and plugins fit together is covered in [the post comparing skills, MCP, connectors and plugins](/ai-for-devs/skill-mcp-connector-plugin-khac-nhau-the-nao). This post is only about choosing skills.
 
 ## Choose by the work in front of you
 

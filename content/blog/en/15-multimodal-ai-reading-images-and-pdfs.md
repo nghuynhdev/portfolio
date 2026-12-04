@@ -4,7 +4,7 @@ seoTitle: "Multimodal AI: Extracting Data from Images and PDFs"
 slug: multimodal-ai-reading-images-and-pdfs
 description: "Read images and PDFs with multimodal AI: pick the right pages, require evidence, allow missing data, check business rules in code."
 keywords: "multimodal AI, vision model, PDF extraction, OCR, document AI, AI for developers"
-tags: "AI, Multimodal, Documents, Developer"
+tags: "Multimodal, Documents, Developer, AI"
 date: 2026-05-28
 updated: 2026-11-13
 cover: /images/blog/15-multimodal-ai-doc-anh-va-pdf-v2.webp
@@ -54,7 +54,7 @@ After receiving output, validate it at runtime with [JSON Schema](https://json-s
 
 In the prompt, require the model not to fill in blurry characters, not to infer missing dates, and to number pages starting from 1. For a date like `03/04`, if the document doesn't state its convention and there isn't enough evidence, keep the original value for a later step to handle.
 
-## Evidence helps verification — but it can be wrong too
+## Evidence helps verification, but it can be wrong too
 
 A `quote` produced by the model isn't automatically a real quotation. If you have OCR text, check that the excerpt exists after reasonable normalization. If the evidence is in an image, the UI should open the right page and region for the reviewer.
 

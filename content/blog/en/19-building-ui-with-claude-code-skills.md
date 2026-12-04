@@ -4,7 +4,7 @@ seoTitle: "Building UI With Claude Code: UI UX Pro Max and More"
 slug: building-ui-with-claude-code-skills
 description: "Build UI with Claude Code skills: UI UX Pro Max for the design system, frontend-design for visuals, design guidelines for review."
 keywords: "UI UX Pro Max, frontend-design skill, web-design-guidelines, Claude Code UI, Anthropic skills, Vercel skills, AI UI design, UI review"
-tags: "AI, Claude Code, Skills, UI UX"
+tags: "Claude Code, Skills, UI UX, AI"
 date: 2026-07-23
 updated: 2026-11-13
 cover: /images/blog/19-lam-ui-voi-claude-code-skills-v2.webp
@@ -24,7 +24,7 @@ Those three problems map to three steps of a UI workflow, and each step has a ma
 
 Use all three in order; each step has its own output: design decisions, the interface, and a list of issues with evidence. If you're not sure how skills differ from plugins and MCP, read [choosing skills for Claude Code](/ai-for-devs/chon-skill-cho-claude-code) first.
 
-## Step 1 — UI UX Pro Max: settle the design system before drawing
+## Step 1. UI UX Pro Max: settle the design system before drawing
 
 UI UX Pro Max is a community skill by `nextlevelbuilder` that provides design guidance with lookup data on styles, color palettes, typography and UX. The [original repo](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) is where to check installation instructions and updates. According to the README, type these inside a Claude Code session (not the terminal):
 
@@ -49,7 +49,7 @@ Check mobile, empty state, loading and data-loading errors too.
 
 Don't settle for one nice screenshot. Ask Claude to write down reusable rules: type sizes, spacing, semantic colors, primary/secondary buttons, focus states. If the repo already has design tokens, map to those before creating new ones. Suggestions in the project's `SKILL.md` are reference input; the final decision still has to fit the brand and the content.
 
-## Step 2 — frontend-design: add deliberate emphasis
+## Step 2. frontend-design: add deliberate emphasis
 
 The frontend-design skill in the `anthropics/skills` repo focuses on visual direction, typography and deliberate design choices. It's a good fit when building new UI or reworking a look. Install it with the Skills CLI in the terminal:
 
@@ -71,7 +71,7 @@ Choose **one** point of emphasis that serves the content: an image-processing li
 
 Two notes when combining with step 1: keep the settled tokens as constraints rather than letting each skill pick its own palette; and don't let the AI invent testimonials, numbers or product images to fill the layout.
 
-## Step 3 — Web Design Guidelines: evidence-based review
+## Step 3. Web Design Guidelines: evidence-based review
 
 Vercel's web-design-guidelines skill reviews UI code against the [Web Interface Guidelines](https://vercel.com/design/guidelines). Its source is in `vercel-labs/agent-skills`:
 

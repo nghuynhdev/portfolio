@@ -4,7 +4,7 @@ seoTitle: "Prompt Engineering for Developers: A Practical Guide"
 slug: prompt-engineering-for-developers
 description: "Prompt engineering for developers: treat the prompt as a spec. System prompts, few-shot, schema-enforced JSON, injection delimiters."
 keywords: "prompt engineering, system prompt, few-shot, structured output, JSON schema, AI for developers"
-tags: "AI, LLM, Prompt Engineering, Developer"
+tags: "LLM, Prompt Engineering, Developer, AI"
 date: 2025-11-28
 updated: 2026-11-13
 cover: /images/blog/02-prompt-engineering-thuc-chien-v2.webp
