@@ -1,0 +1,38 @@
+{
+  "tool": "ImageGen",
+  "images": [
+    {
+      "id": "32",
+      "title": "REA",
+      "vi": "content/blog/32-rea-reverse-engineer-tinh-nang-app.md",
+      "en": "content/blog/en/32-rea-reverse-engineer-app-features.md",
+      "cover": "public/images/blog/32-rea-reverse-engineer-tinh-nang-app.webp",
+      "og": "public/images/blog/og/32-rea-reverse-engineer-tinh-nang-app.jpg",
+      "brief": "Kiểm tra phần có thể đọc được trong bản build của chính mình trước khi phát hành. Hai bản cùng mô tả bằng chứng REA trả về, cài và gỡ, hỗ trợ theo loại app, kiểm tra release, câu hỏi theo hành vi và các giới hạn về quyền, dữ liệu, phân tích tĩnh. Ảnh chọn lát cắt của bản build thay cho sơ đồ decompiler. Tấm đánh dấu là chi tiết minh hoạ.",
+      "prompt": "16:9 refined editorial photograph for an engineering blog, focusing on defensive review of your own packaged software before release. A single cobalt blue desktop app tile representing a photo preview tool, suspended in an exploded-view above three neatly aligned physical layers of translucent acetate on a matte charcoal inspection table. On the nearest sheet is the same simple mountain photo glyph as on top, plus an abstract file outline and a small amber removable inspection tab indicating something the owner should review before shipping. Precise perspective, tactile materials, luminous cool side light, crisp cut edges, intelligently restrained composition, one immediate focal point. It is a visual cutaway and not a security guarantee. Entire subject in center safe area. No text, code, logos, brand, lock icon, scary hacker imagery, watermark or technical exploit details.",
+      "review": "Ở 320 × 180 vẫn phân biệt được app, lớp gói và dấu kiểm tra màu hổ phách."
+    },
+    {
+      "id": "33",
+      "title": "Matt Pocock",
+      "vi": "content/blog/33-quy-trinh-ai-coding-matt-pocock.md",
+      "en": "content/blog/en/33-matt-pocock-ai-coding-workflow.md",
+      "cover": "public/images/blog/33-quy-trinh-ai-coding-matt-pocock.webp",
+      "og": "public/images/blog/og/33-quy-trinh-ai-coding-matt-pocock.jpg",
+      "brief": "Con người chuẩn bị và review, agent thực hiện một ticket qua các tầng. Hai bản cùng mô tả HITL/AFK, hỏi để chốt spec, tracer bullet, vòng lặp với test và quyền, review ngữ cảnh mới, tên skill và giới hạn khi thiếu phản hồi hoặc tác vụ rủi ro. Chọn cảnh giao ticket và review thay cho sơ đồ bốn bước.",
+      "prompt": "16:9 magazine editorial illustration for a software article about an AI coding workflow with human planning and review around unattended work. Wide triptych-like single seamless scene on ivory paper, refined hand-printed style, olive, rust and ink-black. A left hand at a desk offers a clearly marked small ticket; in the middle the ticket becomes one narrow amber vertical slice that cuts through a stack of three offset dark blue translucent plates, suggesting a single deliverable across the stack, with a crescent moon subtly above the middle where no person is present; on the right another human hand inspects the finished small slice under a desk lamp, with an empty checkbox. Strong unified left-to-right motion in a single illustration, generous breathing room, graphic shapes crisp at 320px, warm grain, thumbnail safe margins, no text, logo, watermark, clocks, autonomous computer attacking or accessing external systems.",
+      "review": "Ở 320 × 180 thấy rõ ticket xuyên qua các lớp và hai thao tác của con người ở hai đầu."
+    },
+    {
+      "id": "07",
+      "title": "Frontend System Design",
+      "vi": "content/posts/07-thiet-ke-he-thong-cho-frontend.md",
+      "en": "content/posts/en/07-frontend-system-design.md",
+      "cover": "public/images/blog/posts/07-thiet-ke-he-thong-cho-frontend.webp",
+      "og": "public/images/blog/posts/og/07-thiet-ke-he-thong-cho-frontend.jpg",
+      "brief": "Một trang sản phẩm chứa phần dữ liệu có độ mới khác nhau. Hai bản cùng trình bày SSG/ISR/SSR/CSR, hybrid rendering, cache theo header, tải trì hoãn, nơi đặt state, service worker và đo Web Vitals. Chọn bố cục bóc lớp trang sản phẩm thay cho sơ đồ cache, với giỏ hàng riêng và không gợi ý chung cache.",
+      "prompt": "16:9 editorial hero illustration for frontend system design, the central concept is multiple freshness requirements within a single product page. Show one crisp, large, mostly front-facing browser mockup of a store selling a muted green running shoe, neatly composed against a warm soft vermilion backdrop. The page's product photo and description area is anchored in place like a printed sheet. A small amber price card and a clearly distinct green stock chip sit just off the page in shallow exploded perspective aligned with where they belong. A separate deep navy cart icon card tilts forward from the top right of the browser, visibly personal and separate. One calm close-up composition with dimensional paper and subtle shadow, clear proportions and purposeful contrasts. No meaningful numbers, no fake copy or tiny text, no arrows leading cart to shared cache, no logos, watermark or framework names. Keep the entire browser and floating pieces safely inside central 82 percent.",
+      "review": "Ở 320 × 180 vẫn phân biệt được ảnh sản phẩm, giá, tồn kho và giỏ theo người dùng."
+    }
+  ]
+}

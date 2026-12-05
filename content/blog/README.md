@@ -1,8 +1,8 @@
 # Series blog: AI cho Developer
 
-31 bài chia sẻ kiến thức AI dưới góc nhìn fullstack JS/TS. Mỗi file là một bài, có frontmatter (title, slug, description, keywords, tags, date, updated tuỳ chọn, cover tuỳ chọn) và thân bài Markdown, được route `/ai-for-devs` đọc tự động. Bài 1–10 xây nền tảng; bài 11–17 đi sâu vào dữ liệu và vận hành sản phẩm AI; bài 18–25 hướng dẫn dùng skill và tổ chức công việc với Claude Code; bài 26 phân tích jailbreak và ranh giới chỉ thị/quyền thực thi; bài 27 phân biệt skill, MCP, connector và plugin; bài 28 giới thiệu skill Humanizer để sửa giọng văn AI; bài 29 gom các lớp harness quanh một AI agent doanh nghiệp; bài 30 giới thiệu design system Astryx của Meta cho người và AI agent; bài 31 giới thiệu HOL Guard, công cụ mã nguồn mở dừng các thao tác rủi ro của AI agent trên máy dev.
+33 bài chia sẻ kiến thức AI dưới góc nhìn fullstack JS/TS. Mỗi file là một bài, có frontmatter (title, slug, description, keywords, tags, date, updated tuỳ chọn, cover tuỳ chọn) và thân bài Markdown, được route `/ai-for-devs` đọc tự động. Bài 1–10 xây nền tảng; bài 11–17 đi sâu vào dữ liệu và vận hành sản phẩm AI; bài 18–25 hướng dẫn dùng skill và tổ chức công việc với Claude Code; bài 26 phân tích jailbreak và ranh giới chỉ thị/quyền thực thi; bài 27 phân biệt skill, MCP, connector và plugin; bài 28 giới thiệu skill Humanizer để sửa giọng văn AI; bài 29 gom các lớp harness quanh một AI agent doanh nghiệp; bài 30 giới thiệu design system Astryx của Meta cho người và AI agent; bài 31 giới thiệu HOL Guard, công cụ mã nguồn mở dừng các thao tác rủi ro của AI agent trên máy dev; bài 32 giới thiệu REA, công cụ cho AI agent đọc ứng dụng đã build để tìm hiểu tính năng mà không cần mã nguồn; bài 33 giới thiệu quy trình AI coding của Matt Pocock: grill, cắt ticket theo lát dọc, cho agent chạy AFK rồi review.
 
-Cả 31 bài đã có bản tiếng Anh trong `en/` (bài 1–27 dịch ngày 11/11/2026, bài 28–31 viết song song ngày 4/12/2026). Bản tiếng Anh nằm trong `en/`, cùng số thứ tự với bài gốc (ví dụ `en/01-how-llms-work-for-developers.md` ↔ `01-llm-hoat-dong-the-nao.md`), có slug tiếng Anh riêng và hiển thị ở `/en/ai-for-devs/<slug>`. Hai bản được ghép theo số thứ tự để sinh hreflang, sitemap và nút đổi ngôn ngữ; ảnh bìa dùng chung theo tên file tiếng Việt. Trong bài tiếng Anh, link nội bộ vẫn viết bằng URL tiếng Việt (`/ai-for-devs/<slug-vi>`); khi bài đích đã có bản tiếng Anh, link tự trỏ sang bản đó. Anchor `#...` lấy theo tiêu đề nên khác nhau giữa hai ngôn ngữ: bài tiếng Anh phải dùng anchor tiếng Anh (ví dụ bảng trong `en/18` trỏ vào các bước của bài 19). Khi sửa bài gốc, cập nhật bản dịch tương ứng.
+Cả 33 bài đã có bản tiếng Anh trong `en/` (bài 1–27 dịch ngày 11/11/2026, bài 28–31 viết song song ngày 4/12/2026, bài 32–33 ngày 6/12/2026). Bản tiếng Anh nằm trong `en/`, cùng số thứ tự với bài gốc (ví dụ `en/01-how-llms-work-for-developers.md` ↔ `01-llm-hoat-dong-the-nao.md`), có slug tiếng Anh riêng và hiển thị ở `/en/ai-for-devs/<slug>`. Hai bản được ghép theo số thứ tự để sinh hreflang, sitemap và nút đổi ngôn ngữ; ảnh bìa dùng chung theo tên file tiếng Việt. Trong bài tiếng Anh, link nội bộ vẫn viết bằng URL tiếng Việt (`/ai-for-devs/<slug-vi>`); khi bài đích đã có bản tiếng Anh, link tự trỏ sang bản đó. Anchor `#...` lấy theo tiêu đề nên khác nhau giữa hai ngôn ngữ: bài tiếng Anh phải dùng anchor tiếng Anh (ví dụ bảng trong `en/18` trỏ vào các bước của bài 19). Khi sửa bài gốc, cập nhật bản dịch tương ứng.
 
 Quy ước link nội bộ: mỗi bài có ít nhất một link về trang chủ (`/` hoặc `/#experience`, `/#skills`, `/#overview`, `/#contact`) với anchor text tự nhiên, khác nhau giữa các bài. Khi gộp hoặc đổi slug, thêm redirect 301 trong `next.config.ts`.
 
@@ -39,6 +39,8 @@ Quy ước link nội bộ: mỗi bài có ít nhất một link về trang ch�
 | 29 | Harness engineering: phần việc thật sự khi xây AI agent cho doanh nghiệp | `29-harness-engineering-ai-agent-doanh-nghiep.md` |
 | 30 | Astryx: design system của Meta viết cho cả người lẫn AI agent, cài thế nào và vướng ở đâu | `30-astryx-design-system-cho-ai-agent.md` |
 | 31 | HOL Guard: chặn AI agent đọc .env, cài package lạ và git push --force | `31-chan-git-push-force-cua-ai-agent.md` |
+| 32 | REA: cho AI agent mổ một ứng dụng để xem tính năng chạy thế nào, không cần mã nguồn | `32-rea-reverse-engineer-tinh-nang-app.md` |
+| 33 | Quy trình AI coding của Matt Pocock: người lên kế hoạch, agent tự code khi bạn rời bàn phím | `33-quy-trinh-ai-coding-matt-pocock.md` |
 
 Các bài mới có liên kết nội bộ bằng slug và nguồn tham khảo chính thức đặt cạnh phần giải thích liên quan. Ví dụ độc lập hoặc phần cần hạ tầng bổ sung được ghi rõ trong bài.
 
@@ -52,10 +54,12 @@ Gợi ý đọc tiếp theo nhu cầu:
 - Dùng AI trong công việc lập trình: bài 2 → 17.
 - Hiểu bức tranh tổng thể skill/MCP/connector/plugin: bài 27 → 10 → 18.
 - Chọn và dùng skill trong Claude Code: bài 18 → 24 → 25.
+- Giao việc cho agent chạy một mình mà vẫn kiểm soát được: bài 17 → 33, kèm bài 31 để chặn thao tác rủi ro.
 - Viết nội dung với AI mà không bị giọng máy: bài 25 → 28.
 - Thiết kế và kiểm tra frontend với Claude: bài 19 → 22; bài 21 cho hiệu năng React/Next.js; bài 30 nếu muốn agent dựng UI trên một design system có sẵn.
 - Audit SEO cho blog/portfolio bằng Claude SEO: bài 20.
 - Điều tra lỗi với quy trình Superpowers: bài 23, kết hợp bài 17 và 22 để xác minh.
 - Hiểu jailbreak và phân biệt chỉ thị với quyền thực thi trong Claude Code: bài 24 → 26, kèm bài 9 về prompt injection.
+- Tìm hiểu tính năng của app khác hoặc kiểm tra bản build của mình trước khi phát hành: bài 32, kèm bài 31 khi phân tích file lạ.
 
 Các bài 18–25 được đối chiếu tài liệu và repo nguồn ngày 11/11/2026. Lệnh cài nằm trong bài để người đọc tham khảo; việc viết bài không cài plugin/skill vào repo hoặc tài khoản. Mẫu `CLAUDE.md`, rules và `SKILL.md` chỉ là ví dụ trong Markdown. Cả 27 bài có ảnh bìa WebP riêng trong `public/images/blog/`, trùng tên file Markdown. Ảnh minh họa cơ chế chính của bài, chỉ dùng vài nhãn kỹ thuật tiếng Anh để dùng chung cho nội dung Anh/Việt; prompt nằm trong `content/cover-prompts/blog/PROMPTS.md` và `PROMPTS.json`.

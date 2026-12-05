@@ -1,0 +1,58 @@
+{
+  "tool": "ImageGen",
+  "active": true,
+  "images": [
+    {
+      "id": "28",
+      "review": "Một trang bản thảo với hai dòng dễ đọc và dấu sửa rõ ở 320 × 180. Câu về PDF vẫn còn nguyên ý.",
+      "prompt": "16:9 art-directed editorial illustration for a bilingual software-engineering blog. Depict a magazine editor's marked-up short release note, photographed as a striking single sheet on a textured dark forest-green desk, large slightly tilted sheet at center, sophisticated serif typography, realistic white paper, soft raking morning light. At middle of page exactly two clearly readable lines only: 'A leap forward.' crossed out by a vivid vermilion grease pencil stroke, and an intact line 'Export reports to PDF.' underlined neatly in green. The pencil is resting diagonally near the red markup. A few subtle pale grey rules elsewhere suggest an article without producing fake text. Make this feel like a tightly framed magazine cover image with purposeful asymmetry, premium restrained print design, simple enough for a 320x180 card. The visual subject is editorial correction of hype while leaving the feature fact intact. No PDF pictogram, no split panels, no headline, no other words or logo. Keep both lines and stroke close to the center and well clear of edges.",
+      "vi": "content/blog/28-humanizer-xoa-giong-van-ai.md",
+      "en": "content/blog/en/28-humanizer-remove-ai-writing-tells.md",
+      "cover": "public/images/blog/28-humanizer-xoa-giong-van-ai-v2.webp",
+      "og": "public/images/blog/og/28-humanizer-xoa-giong-van-ai.jpg",
+      "previous": {
+        "prompt": "Illustration-story. Create a widescreen 16:9 cover for a bilingual software blog about Humanizer editing the prose of a release note while preserving its concrete claim. Bold editorial cut-paper collage in cobalt blue, ivory and coral. Two large aligned proof sheets shown side by side, linked by a single short left-to-right arrow. On the left sheet, a bold coral proofreader stroke crosses out only the flourish 'A leap forward!', while below it a large cobalt PDF document icon shows a recognizable little bar chart. On the right sheet the exact same blue PDF icon and chart remain in the same relative position, plus a single short typeset line above it that reads exactly 'Export reports'. Render 'PDF' once inside each icon. No other text. Distinct deep blue backdrop, diagonal paper offcuts around outside, high contrast. This shows the same capability stated simply, with no invented metrics, detection scores or claims of fooling AI detectors. All essential content centered within safe margins, no logos, watermark or identifying branding.",
+        "review": "Biên tập release note, giữ chi tiết xuất PDF. Hai bản cùng nêu mẫu Wikipedia, khác biệt từ sáo theo ngôn ngữ, cài theo công cụ, chế độ sửa file và bắt giọng, giới hạn thêm chi tiết ở 4.0.0, giới hạn máy dò và quy trình review diff. Bản Anh rút gọn vài ví dụ từ sáo tiếng Việt. Hình hai bản in giữ cùng biểu tượng PDF, cụm từ sửa ngắn và còn đọc được ở 320 × 180."
+      }
+    },
+    {
+      "id": "29",
+      "review": "Cảnh quầy lễ tân đặt quyết định vào tay nhân viên. Nhãn và nét dẫn từ chat tới khay vẫn nhìn thấy ở 320 × 180.",
+      "prompt": "16:9 refined magazine editorial illustration on an AI booking agent's human approval boundary. A graphite-blue and rust ink risograph-style cutaway of a tiny contemporary homestay reception front desk, warm ivory backdrop. A small chat bubble at left feeds one rust-red request slip along a slim drawn path; the path ends in an in-tray just before a seated concierge who is reading the slip. A short horizontal dash of untraveled track between tray and the concierge visually signals the pending step, no arrow continuing into a paid outcome. Only one compact two-word label 'REFUND REQUEST' on the slip, sufficiently large. Art direction: intelligent architectural editorial illustration, sophisticated grain, sparse lines and broad color masses, one strong silhouette, generous margins. Keep all key details within central 80 percent of canvas, no other text, no logo, no watermark, no UI, no currency, no completed refund.",
+      "vi": "content/blog/29-harness-engineering-ai-agent-doanh-nghiep.md",
+      "en": "content/blog/en/29-harness-engineering-for-business-ai-agents.md",
+      "cover": "public/images/blog/29-harness-engineering-ai-agent-doanh-nghiep-v2.webp",
+      "og": "public/images/blog/og/29-harness-engineering-ai-agent-doanh-nghiep.jpg",
+      "previous": {
+        "prompt": "Illustration-story. 16:9 editorial cover for harness engineering, a business booking support agent sends a deposit refund for human review. A real staff hand reaches toward one bold cream request card sitting in an amber holding slot, clearly pending and untouched. The card reads exactly “REFUND REQUEST”. On the left a small generic chat bubble icon is connected to the slot by a short clear line with arrow pointing toward the card. A large pause symbol on the slot emphasizes waiting; the human hand is approaching the card, with no completed payment, money or approval check. Warm wood and terracotta counter seen in a cinematic overhead shot; tactile photographic realism; high contrast and simple large silhouette for thumbnail. Central 80% safe for crop, no extra text, brand, watermark or actual interface screenshot.",
+        "review": "Harness xử lý yêu cầu hoàn tiền qua hàng chờ nhân viên duyệt. Hai bản cùng trình bày model và harness, RAG, công cụ, quyền theo session, hàng chờ, cache/routing, eval/tracing và thứ tự triển khai. Ví dụ code lọc đơn theo session và tạo yêu cầu pending_approval. Hình khay chờ giữ rõ biểu tượng tạm dừng và bàn tay ở 320 × 180."
+      }
+    },
+    {
+      "id": "30",
+      "review": "CLI và bảng nổi bật nhờ tương phản sáng tối. Nhãn nhỏ hơn các ảnh khác nhưng đọc được ở 320 × 180. Câu lệnh được rút gọn thành hai dòng minh họa.",
+      "prompt": "Create a 16:9 widescreen editorial illustration for a technical blog about Astryx, an AI-friendly React component library. A Swiss-design studio composition shot as a realistic minimal paper maquette against a muted aubergine background. Foreground focal point: a luminous soft-ivory finished orders interface with a table showing three staggered periwinkle and pale green status chips in carefully aligned rows, stylized and text-free. Behind its left side, an offset smaller charcoal CLI panel with precisely two lines, 'astryx' and 'component Table', and a cursor. One airy thin lavender curved guide with a clear direction connects terminal to the top-left of the finished table, so it reads as component documentation informing the UI. Chic warm cream on aubergine, lime accent used once, deliberate negative space, no surrounding props, no glow or gradient overload, legible CLI at thumbnail. 16:9 centered crop-safe, no claims of guaranteed correctness, no logos, no watermark, no extra text.",
+      "vi": "content/blog/30-astryx-design-system-cho-ai-agent.md",
+      "en": "content/blog/en/30-astryx-design-system-for-ai-agents.md",
+      "cover": "public/images/blog/30-astryx-design-system-cho-ai-agent-v2.webp",
+      "og": "public/images/blog/og/30-astryx-design-system-cho-ai-agent.jpg",
+      "previous": {
+        "prompt": "Product-mockup editorial illustration for a 16:9 bilingual tech article. Build one visual sentence: a reference card from Astryx documents a Table component and a corresponding polished order-management UI uses that exact table pattern. The reference is a hefty lavender index card with only Astryx and Table printed legibly and a distinctive tiny table icon (three peach rows, purple header); a fine violet directional arrow guides the eye from this left reference card to a much bigger stylized order table with the same peach rows and purple header set into an abstract light UI on the right. No other words, code, logos, logos of Meta, stars, score or claims of correctness. Cream and lilac flat-lay art direction, crisp mild paper shadows, controlled whitespace with a single dominant finished table. Keep subjects in central 80% for 16:9 cropping.",
+        "review": "Agent tra component Table có sẵn rồi dùng mẫu tương ứng khi dựng giao diện. Hai bản cùng trình bày cài Next.js, thứ tự CSS/Tailwind, theme và swizzle, CLI/MCP, bài chấm hằng đêm, giới hạn beta và trường hợp phù hợp. Ví dụ CLI tra tài liệu và kiểm code, vẫn cần build và review. Tên Astryx và Table cùng hai mẫu bảng còn rõ ở 320 × 180."
+      }
+    },
+    {
+      "id": "31",
+      "review": "Biểu tượng tạm dừng và khoảng ngắt trước lịch sử Git rõ ở 320 × 180. Sơ đồ chỉ minh họa một thao tác đi qua Guard.",
+      "prompt": "Create a polished 16:9 editorial illustration for a software blog on HOL Guard. Subject: a risky Git operation paused before it reaches the remote history. Visual treatment: clean abstract screenprinted transit-map diagram on textured deep midnight navy, confident crisp linework in ivory with deliberately limited vermilion accent; feel like an expertly designed technical magazine cover. Across center one left-to-right line leads to a large vermilion pause marker, then a short clearly visible gap, then an untouched ivory Git commit line with three nodes and a restrained branch spur. Just above the incoming segment place one cream monospace caption exactly 'git push --force', rendered large and correctly spaced. Just below the pause marker place 'HOL Guard' in readable simple type. No other text, machinery or robot; no logo or watermark. Clear left-to-right reading with labels centered within the central 75% so safe in mobile cards. No force push occurs; the local guard pauses for review, with no all-protecting shield metaphor. Slightly irregular ink texture, precise foreground edges, no faux glowing screens.",
+      "vi": "content/blog/31-chan-git-push-force-cua-ai-agent.md",
+      "en": "content/blog/en/31-stop-ai-agent-git-push-force.md",
+      "cover": "public/images/blog/31-chan-git-push-force-cua-ai-agent-v3.webp",
+      "og": "public/images/blog/og/31-chan-git-push-force-cua-ai-agent.jpg",
+      "previous": {
+        "prompt": "Illustration-story. Generate a 16:9 editorial technology blog cover. One large charcoal command card displaying exactly “git push --force” is held halfway toward an intact remote Git branch by an unmistakable amber mechanical clamp. The clamp is attached to a small control panel labeled exactly “HOL Guard” with a large pause icon. On the right the branch is three aligned commit dots connected by a clean line; physical empty space separates the stopped card from the branch. Side-on dramatic macro composition, indigo metal and warm orange enamel, shadows and tactile brushed steel. This is an intercepted action before execution at a configured checkpoint, not a completed push and not a universal security guarantee. Keep all semantics within central 80% for 16:9 cropping; no additional text, logos or watermarks.",
+        "review": "HOL Guard tạm dừng lệnh force push trước khi cập nhật nhánh. Hai bản cùng nêu điểm gắn hook, các nhóm thao tác được review, biên nhận, so sánh quyền và branch protection, dry run, điểm mù và cách kiểm chứng. Hình kẹp cơ khí giữ rõ lệnh, nút tạm dừng và chuỗi commit tách rời ở 320 × 180."
+      }
+    }
+  ]
+}
