@@ -100,7 +100,7 @@ export const siteMetadata: Metadata = {
     card: 'summary_large_image',
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    creator: '@nghuynhit',
+    creator: '@nghuynhdev',
   },
   robots: {
     index: true,
@@ -138,7 +138,6 @@ export default function RootDocument({
     url: SITE_URL,
     image: `${SITE_URL}/assets/images/avt-v2.webp`,
     sameAs: [
-      'https://www.facebook.com/nghuynhit',
       'https://github.com/nghuynhdev',
       'https://www.linkedin.com/in/nghuynhdev/'
     ],
@@ -153,7 +152,6 @@ export default function RootDocument({
       addressCountry: 'Vietnam'
     },
     email: 'nghuynh.dev@gmail.com',
-    telephone: '+84327514700',
     knowsAbout: [
       'React.js',
       'Next.js', 

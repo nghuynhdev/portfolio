@@ -16,7 +16,6 @@ export const en = {
     title: "Senior Full-stack Developer",
     description: "5 years of experience with React.js, Next.js, Node.js and NestJS.\nI build web apps from the interface down to the APIs, queues and infrastructure.",
     email: "nghuynh.dev@gmail.com",
-    phone: "+84 327 514 700",
     location: "Ho Chi Minh, Vietnam",
     ctaContact: "Get in touch",
     ctaExperience: "See my experience"
@@ -113,7 +112,6 @@ export const en = {
     }
   },
   contact: {
-    phoneLabel: "Phone",
     locationLabel: "Location",
     title: "Get In Touch",
     subtitle: "Let's Connect",

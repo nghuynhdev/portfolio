@@ -16,7 +16,6 @@ export const vi = {
     title: "Lập trình viên Full-stack Senior",
     description: "5 năm kinh nghiệm với React.js, Next.js, Node.js và NestJS.\nMình làm ứng dụng web từ giao diện tới API, hàng đợi và hạ tầng phía sau.",
     email: "nghuynh.dev@gmail.com",
-    phone: "+84 327 514 700",
     location: "Thành phố Hồ Chí Minh, Việt Nam",
     ctaContact: "Liên hệ với mình",
     ctaExperience: "Xem kinh nghiệm"
@@ -113,7 +112,6 @@ export const vi = {
     }
   },
   contact: {
-    phoneLabel: "Điện thoại",
     locationLabel: "Địa điểm",
     title: "Liên hệ",
     subtitle: "Hãy kết nối",
