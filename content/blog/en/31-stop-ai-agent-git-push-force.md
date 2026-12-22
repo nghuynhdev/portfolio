@@ -6,6 +6,7 @@ description: "HOL Guard pauses risky AI agent actions before they run: credentia
 keywords: "HOL Guard, AI agent security, Claude Code hooks, AI agent firewall, supply chain, MCP security, git push --force"
 tags: "HOL Guard, AI Security, Claude Code, AI Agent, MCP, Security, Prompt Injection, Supply Chain, Git, Agent, AI"
 date: 2026-12-04
+hidden: true
 cover: /images/blog/31-chan-git-push-force-cua-ai-agent-v3.webp
 ---
 

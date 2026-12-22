@@ -7,6 +7,7 @@ keywords: "RAG production, RAG ingestion, hybrid search, reranking, RRF, PDF OCR
 tags: "RAG, Search, Data Pipeline, AI"
 date: 2026-04-03
 updated: 2026-11-13
+hidden: true
 cover: /images/blog/11-rag-production-ingestion-hybrid-search-v2.webp
 ---
 

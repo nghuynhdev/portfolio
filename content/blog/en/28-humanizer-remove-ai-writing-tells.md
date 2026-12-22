@@ -6,6 +6,7 @@ description: "Humanizer is an open-source skill that rewrites AI writing tells b
 keywords: "Humanizer skill, AI writing tells, Claude Code skill, Signs of AI writing, AI blog writing"
 tags: "Skills, Claude Code, Writing, AI"
 date: 2026-12-04
+hot: 5
 cover: /images/blog/28-humanizer-xoa-giong-van-ai-v2.webp
 ---
 

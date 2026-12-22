@@ -43,7 +43,7 @@ export default function PostCard({
 
       <div className="flex-1 min-w-0">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-gray-500 dark:text-gray-400 mb-2">
-          {post.hot && (
+          {post.hot !== null && (
             <span className="inline-flex items-center gap-1 h-7 rounded-full bg-orange-500/15 px-2.5 font-semibold text-orange-700 dark:text-orange-300">
               <span aria-hidden>🔥</span>
               {s.hotLabel}

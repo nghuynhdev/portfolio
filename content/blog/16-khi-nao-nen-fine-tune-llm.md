@@ -7,6 +7,7 @@ keywords: "LLM fine tuning, LoRA, PEFT, training data, RAG vs fine tuning, AI ch
 tags: "Fine Tuning, Data, Developer, AI"
 date: 2026-06-11
 updated: 2026-11-13
+hidden: true
 cover: /images/blog/16-khi-nao-nen-fine-tune-llm-v2.webp
 ---
 

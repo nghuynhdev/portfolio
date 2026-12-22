@@ -7,6 +7,7 @@ keywords: "prompt injection, AI security, LLM security, data leakage, jailbreak,
 tags: "Security, Prompt Injection, Developer, AI"
 date: 2026-03-06
 updated: 2026-11-13
+hot: 2
 cover: /images/blog/09-bao-mat-ai-prompt-injection-v2.webp
 ---
 

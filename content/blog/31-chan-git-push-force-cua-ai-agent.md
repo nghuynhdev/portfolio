@@ -6,6 +6,7 @@ description: "HOL Guard dừng các thao tác rủi ro của Claude Code, Codex,
 keywords: "HOL Guard, AI agent security, Claude Code hook, bảo mật AI agent, supply chain, MCP security, git push --force"
 tags: "HOL Guard, Bảo mật AI, Claude Code, AI Agent, MCP, Security, Prompt Injection, Supply Chain, Git, Agent, AI"
 date: 2026-12-04
+hidden: true
 cover: /images/blog/31-chan-git-push-force-cua-ai-agent-v3.webp
 ---
 

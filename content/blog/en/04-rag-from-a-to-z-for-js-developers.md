@@ -7,6 +7,7 @@ keywords: "RAG, retrieval augmented generation, embeddings, vector database, chu
 tags: "RAG, Embedding, Developer, AI"
 date: 2025-12-26
 updated: 2026-11-13
+hidden: true
 cover: /images/blog/04-rag-tu-a-z-cho-dev-js-v2.webp
 ---
 

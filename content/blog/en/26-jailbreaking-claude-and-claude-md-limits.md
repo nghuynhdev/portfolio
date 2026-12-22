@@ -7,7 +7,7 @@ keywords: "jailbreak Claude, Claude Code jailbreak, CLAUDE.md, prompt injection,
 tags: "Claude Code, Security, Jailbreak, AI"
 date: 2026-10-29
 updated: 2026-11-13
-hot: true
+hot: 1
 cover: /images/blog/26-jailbreak-claude-va-gioi-han-claude-md-v2.webp
 ---
 

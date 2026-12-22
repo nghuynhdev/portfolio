@@ -7,6 +7,7 @@ keywords: "LLM evals, đánh giá AI, LLM as judge, test prompt, AI regression, 
 tags: "Evals, Testing, Developer, AI"
 date: 2026-02-06
 updated: 2026-11-13
+hidden: true
 cover: /images/blog/07-evals-do-chat-luong-llm-v2.webp
 ---
 

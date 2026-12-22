@@ -6,6 +6,7 @@ description: "Humanizer là skill mã nguồn mở sửa các dấu hiệu văn 
 keywords: "Humanizer skill, giọng văn AI, Claude Code skill, Signs of AI writing, viết blog bằng AI"
 tags: "Skills, Claude Code, Viết nội dung, AI"
 date: 2026-12-04
+hot: 5
 cover: /images/blog/28-humanizer-xoa-giong-van-ai-v2.webp
 ---
 

@@ -53,11 +53,11 @@ export function getTotalPages(lang: BlogLang = 'vi', scope: BlogSection = 'ai'):
   return Math.max(1, Math.ceil(getIndexPosts(lang, scope).length / POSTS_PER_PAGE))
 }
 
-/** One index page. Posts marked `hot: true` are pinned first, then newest first. */
+/** One index page. Hot posts are pinned first in rank order, then newest first. */
 export function getPostsPage(page: number, lang: BlogLang = 'vi', scope: BlogSection = 'ai'): PostMeta[] {
   const start = (page - 1) * POSTS_PER_PAGE
   return getIndexPosts(lang, scope)
-    .sort((a, b) => Number(b.hot) - Number(a.hot))
+    .sort((a, b) => (a.hot ?? Infinity) === (b.hot ?? Infinity) ? 0 : (a.hot ?? Infinity) - (b.hot ?? Infinity))
     .slice(start, start + POSTS_PER_PAGE)
 }
 
@@ -121,8 +121,10 @@ export interface PostMeta {
   date: string
   /** Last substantive update (YYYY-MM-DD); empty when never updated. */
   updated: string
-  /** Popular post (`hot: true` in frontmatter): gets a badge and is pinned on the index. */
-  hot: boolean
+  /** Popular post (`hot: 1` in frontmatter): gets a badge and is pinned on the index, lowest rank first. */
+  hot: number | null
+  /** `hidden: true` in frontmatter: left out of every list, and its URL is a 404. */
+  hidden: boolean
   readingTime: number
   order: number
   /** Public path of the cover image, or null when the post has none. */
@@ -239,6 +241,22 @@ function localizeInternalLinks(html: string, lang: BlogLang): string {
   })
 }
 
+/** Turns links to hidden posts into plain text, so visible posts never link to a 404. */
+function unlinkHiddenPosts(html: string): string {
+  const hidden = new Set<string>()
+  for (const section of BLOG_SECTIONS) {
+    for (const lang of BLOG_LANGS) {
+      for (const file of listMarkdown(lang, section)) {
+        const { meta } = parseFile(file, lang, section)
+        if (meta.hidden) hidden.add(postUrl(meta.slug, lang, section))
+      }
+    }
+  }
+  return html.replace(/<a href="(\/[^"#]*)(?:#[^"]*)?"[^>]*>([\s\S]*?)<\/a>/g, (m, url: string, inner: string) =>
+    hidden.has(url) ? inner : m
+  )
+}
+
 /** Renders Markdown and gives every H2/H3 a stable id for anchor links. */
 function renderMarkdown(body: string, lang: BlogLang): { html: string; headings: Heading[] } {
   const headings: Heading[] = []
@@ -260,7 +278,7 @@ function renderMarkdown(body: string, lang: BlogLang): { html: string; headings:
     const rel = affiliate ? 'sponsored noopener noreferrer' : 'noopener noreferrer'
     return `<a href="${href}" target="_blank" rel="${rel}"`
   })
-  return { html: localizeInternalLinks(withExternal, lang), headings }
+  return { html: localizeInternalLinks(unlinkHiddenPosts(withExternal), lang), headings }
 }
 
 function parseFile(file: string, lang: BlogLang, section: BlogSection): { meta: PostMeta; content: string } {
@@ -284,7 +302,8 @@ function parseFile(file: string, lang: BlogLang, section: BlogSection): { meta: 
       .filter(Boolean),
     date: toIsoDate(data.date),
     updated: toIsoDate(data.updated),
-    hot: data.hot === true,
+    hot: typeof data.hot === 'number' ? data.hot : null,
+    hidden: data.hidden === true,
     // English reads a little faster per word than Vietnamese (more syllables per word).
     readingTime: Math.max(1, Math.round(words / (lang === 'en' ? 230 : 200))),
     order,
@@ -300,10 +319,11 @@ function byNewest(a: PostMeta, b: PostMeta): number {
   return b.date.localeCompare(a.date) || b.order - a.order
 }
 
-/** Every post of one section in one language, newest first. */
+/** Every visible post of one section in one language, newest first. */
 export function getAllPosts(lang: BlogLang = 'vi', section: BlogSection = 'ai'): PostMeta[] {
   return listMarkdown(lang, section)
     .map((f) => parseFile(f, lang, section).meta)
+    .filter((p) => !p.hidden)
     .sort(byNewest)
 }
 
@@ -315,7 +335,7 @@ function getSeriesPosts(lang: BlogLang): PostMeta[] {
 export function getPostBySlug(slug: string, lang: BlogLang = 'vi', section: BlogSection = 'ai'): Post | null {
   for (const file of listMarkdown(lang, section)) {
     const parsed = parseFile(file, lang, section)
-    if (parsed.meta.slug === slug) {
+    if (parsed.meta.slug === slug && !parsed.meta.hidden) {
       // Remove the first H1 from the body: the page renders the title separately.
       const body = parsed.content.replace(/^\s*#\s+.*(\r?\n)+/, '')
       const { html, headings } = renderMarkdown(body, lang)

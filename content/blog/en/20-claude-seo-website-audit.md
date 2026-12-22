@@ -7,6 +7,7 @@ keywords: "Claude SEO, Claude Code SEO skill, SEO audit, technical SEO, blog SEO
 tags: "Claude Code, Skills, SEO, AI"
 date: 2026-08-06
 updated: 2026-11-13
+hot: 4
 cover: /images/blog/20-claude-seo-audit-website-v2.webp
 ---
 

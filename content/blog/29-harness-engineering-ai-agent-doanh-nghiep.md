@@ -6,6 +6,7 @@ description: "Harness engineering là phần code bao quanh model: ngữ cảnh,
 keywords: "harness engineering, AI agent doanh nghiệp, agent harness, guardrails, prompt injection, prompt caching, orchestrator"
 tags: "AI Agent, Harness, Bảo mật AI, AI"
 date: 2026-12-04
+hidden: true
 cover: /images/blog/29-harness-engineering-ai-agent-doanh-nghiep-v2.webp
 ---
 

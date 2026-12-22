@@ -7,6 +7,7 @@ keywords: "UI UX Pro Max, frontend-design skill, web-design-guidelines, Claude C
 tags: "Claude Code, Frontend, Skills, UI UX, AI"
 date: 2026-07-23
 updated: 2026-11-13
+hot: 6
 cover: /images/blog/19-lam-ui-voi-claude-code-skills-v2.webp
 ---
 

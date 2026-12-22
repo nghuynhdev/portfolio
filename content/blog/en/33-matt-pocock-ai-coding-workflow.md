@@ -6,6 +6,7 @@ description: "Grill to align, slice tickets vertically, let an AFK loop work one
 keywords: "Matt Pocock, mattpocock skills, grill-me, to-tickets, tracer bullet, AFK agent, HITL, Ralph loop, Sandcastle, Claude Code, TDD"
 tags: "Claude Code, AI Agent, Workflow, TDD, Skill, AI"
 date: 2026-12-06
+hidden: true
 ---
 
 # Matt Pocock's AI Coding Workflow: You Plan, the Agent Codes While You're Away from the Keyboard

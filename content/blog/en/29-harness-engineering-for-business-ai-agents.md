@@ -6,6 +6,7 @@ description: "Harness engineering is the code around the model: context, tools, 
 keywords: "harness engineering, business AI agent, agent harness, guardrails, prompt injection, prompt caching, orchestrator"
 tags: "AI Agent, Harness, AI Security, AI"
 date: 2026-12-04
+hidden: true
 cover: /images/blog/29-harness-engineering-ai-agent-doanh-nghiep-v2.webp
 ---
 

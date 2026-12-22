@@ -120,7 +120,8 @@ export default function BlogPost({
   const base = SECTION_BASES[section][lang]
   const sectionName = inSeries ? s.seriesName : s.blog.name
   // Series numbering follows the Vietnamese original, so totals match across languages.
-  const totalPosts = getAllPosts('vi').length
+  // The highest number, not the count: hidden posts leave gaps in the numbering.
+  const totalPosts = Math.max(...getAllPosts('vi').map((p) => p.order))
   const isUpdated = Boolean(post.updated && post.updated > post.date)
   const related = getRelatedPosts(slug, 3, lang, section)
   const otherLang: BlogLang = lang === 'vi' ? 'en' : 'vi'

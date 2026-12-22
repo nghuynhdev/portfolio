@@ -7,6 +7,7 @@ keywords: "Superpowers Claude Code, obra superpowers, systematic debugging, veri
 tags: "Claude Code, Skills, Debugging, AI"
 date: 2026-09-17
 updated: 2026-11-13
+hidden: true
 cover: /images/blog/23-superpowers-debugging-claude-code-v2.webp
 ---
 

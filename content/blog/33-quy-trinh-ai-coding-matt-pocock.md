@@ -6,6 +6,7 @@ description: "Grill để thống nhất ý, cắt ticket theo lát dọc, cho a
 keywords: "Matt Pocock, mattpocock skills, grill-me, to-tickets, tracer bullet, AFK agent, HITL, Ralph loop, Sandcastle, Claude Code, TDD"
 tags: "Claude Code, AI Agent, Workflow, TDD, Skill, AI"
 date: 2026-12-06
+hidden: true
 ---
 
 # Quy trình AI coding của Matt Pocock: người lên kế hoạch, agent tự code khi bạn rời bàn phím

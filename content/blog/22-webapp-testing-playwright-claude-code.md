@@ -7,6 +7,7 @@ keywords: "webapp-testing skill, Claude Code Playwright, browser testing, E2E te
 tags: "Claude Code, Frontend, Skills, Testing, AI"
 date: 2026-09-03
 updated: 2026-11-13
+hot: 3
 cover: /images/blog/22-webapp-testing-playwright-claude-code-v2.webp
 ---
 
