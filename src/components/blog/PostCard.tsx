@@ -43,6 +43,12 @@ export default function PostCard({
 
       <div className="flex-1 min-w-0">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-gray-500 dark:text-gray-400 mb-2">
+          {post.hot && (
+            <span className="inline-flex items-center gap-1 h-7 rounded-full bg-orange-500/15 px-2.5 font-semibold text-orange-700 dark:text-orange-300">
+              <span aria-hidden>🔥</span>
+              {s.hotLabel}
+            </span>
+          )}
           {post.section === 'ai' ? (
             <span className="inline-flex items-center justify-center h-7 min-w-7 gap-1.5 rounded-full bg-accent/10 px-2 text-accent font-semibold">
               {showSeriesName && <span>{s.seriesName}</span>}

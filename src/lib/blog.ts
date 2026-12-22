@@ -53,9 +53,12 @@ export function getTotalPages(lang: BlogLang = 'vi', scope: BlogSection = 'ai'):
   return Math.max(1, Math.ceil(getIndexPosts(lang, scope).length / POSTS_PER_PAGE))
 }
 
+/** One index page. Posts marked `hot: true` are pinned first, then newest first. */
 export function getPostsPage(page: number, lang: BlogLang = 'vi', scope: BlogSection = 'ai'): PostMeta[] {
   const start = (page - 1) * POSTS_PER_PAGE
-  return getIndexPosts(lang, scope).slice(start, start + POSTS_PER_PAGE)
+  return getIndexPosts(lang, scope)
+    .sort((a, b) => Number(b.hot) - Number(a.hot))
+    .slice(start, start + POSTS_PER_PAGE)
 }
 
 /** URL segment of a tag: "Bảo mật AI" -> "bao-mat-ai". */
@@ -118,6 +121,8 @@ export interface PostMeta {
   date: string
   /** Last substantive update (YYYY-MM-DD); empty when never updated. */
   updated: string
+  /** Popular post (`hot: true` in frontmatter): gets a badge and is pinned on the index. */
+  hot: boolean
   readingTime: number
   order: number
   /** Public path of the cover image, or null when the post has none. */
@@ -279,6 +284,7 @@ function parseFile(file: string, lang: BlogLang, section: BlogSection): { meta: 
       .filter(Boolean),
     date: toIsoDate(data.date),
     updated: toIsoDate(data.updated),
+    hot: data.hot === true,
     // English reads a little faster per word than Vietnamese (more syllables per word).
     readingTime: Math.max(1, Math.round(words / (lang === 'en' ? 230 : 200))),
     order,

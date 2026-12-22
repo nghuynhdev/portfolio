@@ -65,6 +65,7 @@ export const blogStrings = {
     seriesName: 'AI for Devs',
     /** Label for general (non-series) posts. */
     techLabel: 'Công nghệ',
+    hotLabel: 'Hot',
     filterLabel: 'Lọc bài viết',
     filterAll: 'Tất cả bài viết',
     filterSeries: 'Series AI for Devs',
@@ -158,6 +159,7 @@ export const blogStrings = {
     translationLink: 'Đọc bản tiếng Việt',
     seriesName: 'AI for Devs',
     techLabel: 'Tech',
+    hotLabel: 'Hot',
     filterLabel: 'Filter posts',
     filterAll: 'All posts',
     filterSeries: 'AI for Devs series',
