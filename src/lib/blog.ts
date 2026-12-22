@@ -37,10 +37,18 @@ export function postUrl(slug: string, lang: BlogLang = 'vi', section: BlogSectio
   return `${SECTION_BASES[section][lang]}/${slug}`
 }
 
+/** Order of an index: 'hot' pins hot posts first, 'new' is purely by date. */
+export type PostSortOrder = 'hot' | 'new'
+
 /** Page 1 lives at the index root; later pages at <base>/page/N. */
-export function pageUrl(page: number, lang: BlogLang = 'vi', scope: BlogSection = 'ai'): string {
+export function pageUrl(
+  page: number,
+  lang: BlogLang = 'vi',
+  scope: BlogSection = 'ai',
+  sort: PostSortOrder = 'hot',
+): string {
   const base = SECTION_BASES[scope][lang]
-  return page <= 1 ? base : `${base}/page/${page}`
+  return `${page <= 1 ? base : `${base}/page/${page}`}${sort === 'new' ? '?sort=new' : ''}`
 }
 
 /** Posts listed on an index: the series only for 'ai', every post for 'blog'. */
@@ -53,12 +61,20 @@ export function getTotalPages(lang: BlogLang = 'vi', scope: BlogSection = 'ai'):
   return Math.max(1, Math.ceil(getIndexPosts(lang, scope).length / POSTS_PER_PAGE))
 }
 
-/** One index page. Hot posts are pinned first in rank order, then newest first. */
-export function getPostsPage(page: number, lang: BlogLang = 'vi', scope: BlogSection = 'ai'): PostMeta[] {
+/** One index page. By default hot posts are pinned first in rank order, then newest first. */
+export function getPostsPage(
+  page: number,
+  lang: BlogLang = 'vi',
+  scope: BlogSection = 'ai',
+  sort: PostSortOrder = 'hot',
+): PostMeta[] {
   const start = (page - 1) * POSTS_PER_PAGE
-  return getIndexPosts(lang, scope)
-    .sort((a, b) => (a.hot ?? Infinity) === (b.hot ?? Infinity) ? 0 : (a.hot ?? Infinity) - (b.hot ?? Infinity))
-    .slice(start, start + POSTS_PER_PAGE)
+  const posts = getIndexPosts(lang, scope)
+  if (sort === 'hot') {
+    const rank = (p: PostMeta) => p.hot ?? Number.MAX_SAFE_INTEGER
+    posts.sort((a, b) => rank(a) - rank(b))
+  }
+  return posts.slice(start, start + POSTS_PER_PAGE)
 }
 
 /** URL segment of a tag: "Bảo mật AI" -> "bao-mat-ai". */

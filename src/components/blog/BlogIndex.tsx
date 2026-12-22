@@ -3,6 +3,7 @@ import Link from 'next/link'
 import Footer from '@/components/Footer'
 import FadeIn from '@/components/blog/FadeIn'
 import PostCard from '@/components/blog/PostCard'
+import PostSort from '@/components/blog/PostSort'
 import BlogSearch, { type SearchItem } from '@/components/blog/BlogSearch'
 import {
   BLOG_LANGS,
@@ -13,6 +14,7 @@ import {
   postUrl,
   type BlogLang,
   type BlogSection,
+  type PostSortOrder,
 } from '@/lib/blog'
 import { SECTION_BASES, blogStrings, homeUrl } from '@/lib/blog-i18n'
 
@@ -182,21 +184,52 @@ export default function BlogIndex({
         <BlogSearch items={searchItems} lang={lang} className="mt-4" />
 
         {/* Posts */}
-        <ul className="mt-8 space-y-5">
-          {posts.map((post, i) => (
-            <li key={`${post.section}-${post.slug}`}>
-              <FadeIn delay={Math.min(i * 0.03, 0.15)}>
-                <PostCard post={post} lang={lang} showSeriesName={scope === 'blog'} priority={isFirst && i < 2} />
-              </FadeIn>
-            </li>
-          ))}
-        </ul>
-
-        {totalPages > 1 && <Pagination page={page} totalPages={totalPages} lang={lang} scope={scope} />}
+        <PostSort
+          lang={lang}
+          base={base}
+          hot={<PostList page={page} totalPages={totalPages} lang={lang} scope={scope} sort="hot" />}
+          newest={<PostList page={page} totalPages={totalPages} lang={lang} scope={scope} sort="new" />}
+        />
       </div>
 
       <Footer />
     </main>
+  )
+}
+
+/** One page of posts in one order, with pagination that keeps that order. */
+function PostList({
+  page,
+  totalPages,
+  lang,
+  scope,
+  sort,
+}: {
+  page: number
+  totalPages: number
+  lang: BlogLang
+  scope: BlogSection
+  sort: PostSortOrder
+}) {
+  return (
+    <>
+      <ul className="mt-3 space-y-5">
+        {getPostsPage(page, lang, scope, sort).map((post, i) => (
+          <li key={`${post.section}-${post.slug}`}>
+            <FadeIn delay={Math.min(i * 0.03, 0.15)}>
+              <PostCard
+                post={post}
+                lang={lang}
+                showSeriesName={scope === 'blog'}
+                // Only the default order is in the static HTML, so only its covers are worth preloading.
+                priority={sort === 'hot' && page <= 1 && i < 2}
+              />
+            </FadeIn>
+          </li>
+        ))}
+      </ul>
+      {totalPages > 1 && <Pagination page={page} totalPages={totalPages} lang={lang} scope={scope} sort={sort} />}
+    </>
   )
 }
 
@@ -206,11 +239,13 @@ function Pagination({
   totalPages,
   lang,
   scope,
+  sort,
 }: {
   page: number
   totalPages: number
   lang: BlogLang
   scope: BlogSection
+  sort: PostSortOrder
 }) {
   const s = blogStrings[lang]
   const pages = Array.from({ length: totalPages }, (_, i) => i + 1)
@@ -222,7 +257,7 @@ function Pagination({
   return (
     <nav aria-label={s.pagination} className="mt-12 flex flex-wrap items-center justify-center gap-2">
       {page > 1 && (
-        <Link href={pageUrl(page - 1, lang, scope)} rel="prev" className={`${base} ${idle}`}>
+        <Link href={pageUrl(page - 1, lang, scope, sort)} rel="prev" className={`${base} ${idle}`}>
           <span aria-hidden>←</span>
           <span className="ml-1">{s.prevPage}</span>
         </Link>
@@ -233,13 +268,13 @@ function Pagination({
             {p}
           </span>
         ) : (
-          <Link key={p} href={pageUrl(p, lang, scope)} className={`${base} ${idle}`} aria-label={s.page(p)}>
+          <Link key={p} href={pageUrl(p, lang, scope, sort)} className={`${base} ${idle}`} aria-label={s.page(p)}>
             {p}
           </Link>
         )
       )}
       {page < totalPages && (
-        <Link href={pageUrl(page + 1, lang, scope)} rel="next" className={`${base} ${idle}`}>
+        <Link href={pageUrl(page + 1, lang, scope, sort)} rel="next" className={`${base} ${idle}`}>
           <span className="mr-1">{s.nextPage}</span>
           <span aria-hidden>→</span>
         </Link>

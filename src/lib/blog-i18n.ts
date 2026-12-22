@@ -69,6 +69,9 @@ export const blogStrings = {
     filterLabel: 'Lọc bài viết',
     filterAll: 'Tất cả bài viết',
     filterSeries: 'Series AI for Devs',
+    sortLabel: 'Sắp xếp',
+    sortHot: 'Bài hot',
+    sortNewest: 'Mới nhất',
     tags: 'Thẻ',
     tagLabel: (t: string) => `Xem các bài có thẻ ${t}`,
     tagPage: {
@@ -163,6 +166,9 @@ export const blogStrings = {
     filterLabel: 'Filter posts',
     filterAll: 'All posts',
     filterSeries: 'AI for Devs series',
+    sortLabel: 'Sort by',
+    sortHot: 'Hot',
+    sortNewest: 'Newest',
     tags: 'Tags',
     tagLabel: (t: string) => `See posts tagged ${t}`,
     tagPage: {

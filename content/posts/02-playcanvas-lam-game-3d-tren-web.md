@@ -7,7 +7,6 @@ keywords: "PlayCanvas, PlayCanvas là gì, game 3D trên web, WebGL, WebGPU, Gau
 tags: "PlayCanvas, Frontend, WebGL, WebGPU, Game Dev"
 date: 2026-02-27
 updated: 2026-11-13
-hot: 7
 cover: /images/blog/posts/02-playcanvas-lam-game-3d-tren-web-v2.webp
 ---
 
