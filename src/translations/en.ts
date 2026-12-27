@@ -14,7 +14,7 @@ export const en = {
   hero: {
     name: "Nguyen Huynh",
     title: "Senior Full-stack Developer",
-    description: "5 years of experience with React.js, Next.js, Node.js and NestJS.\nI build web apps from the interface down to the APIs, queues and infrastructure.",
+    description: "I deliver software solutions and build custom tools for clients.\n5 years of experience with React.js, Next.js, Node.js and NestJS.\nI also write a blog about programming, especially AI.",
     email: "nghuynh.dev@gmail.com",
     location: "Ho Chi Minh, Vietnam",
     ctaContact: "Get in touch",
@@ -143,7 +143,7 @@ export const en = {
     title: "Overview",
     subtitle: "A short introduction to who I am and how I work",
     aboutTitle: "About Me",
-    aboutDescription: "I'm Nguyễn Huỳnh, also written Nguyen Huynh or Huynh Nguyen, a senior full stack developer working with modern web technologies. I like building products that solve a real problem for the people who use them.",
+    aboutDescription: "I'm Nguyễn Huỳnh, also written Nguyen Huynh or Huynh Nguyen, a senior full stack developer. I deliver solutions for clients and build custom tools to their requirements, from the interface down to the APIs and infrastructure. Alongside that, I write a blog to share what I know about programming, especially AI.",
     missionTitle: "My Mission",
     missionDescription: "To solve real problems with software, using code that stays clean and fast as the product grows.",
     approachTitle: "My Approach",

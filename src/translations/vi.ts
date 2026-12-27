@@ -14,7 +14,7 @@ export const vi = {
   hero: {
     name: "Nguyễn Huỳnh",
     title: "Lập trình viên Full-stack Senior",
-    description: "5 năm kinh nghiệm với React.js, Next.js, Node.js và NestJS.\nMình làm ứng dụng web từ giao diện tới API, hàng đợi và hạ tầng phía sau.",
+    description: "Mình cung cấp giải pháp và xây dựng tool theo yêu cầu khách hàng.\n5 năm kinh nghiệm với React.js, Next.js, Node.js và NestJS.\nMình cũng viết blog chia sẻ kiến thức lập trình, đặc biệt là AI.",
     email: "nghuynh.dev@gmail.com",
     location: "Thành phố Hồ Chí Minh, Việt Nam",
     ctaContact: "Liên hệ với mình",
@@ -143,7 +143,7 @@ export const vi = {
     title: "Tổng quan", 
     subtitle: "Giới thiệu ngắn về mình và cách mình làm việc",
     aboutTitle: "Về mình",
-    aboutDescription: "Mình là Nguyễn Huỳnh (Huynh Nguyen), lập trình viên full stack senior làm việc với các công nghệ web hiện đại. Mình thích làm những sản phẩm giải quyết được một vấn đề thật cho người dùng.",
+    aboutDescription: "Mình là Nguyễn Huỳnh (Huynh Nguyen), lập trình viên full stack senior. Mình chuyên cung cấp giải pháp cho khách hàng và xây dựng tool theo yêu cầu, từ giao diện tới API và hạ tầng phía sau. Song song đó, mình viết blog chia sẻ kiến thức lập trình, đặc biệt là AI.",
     missionTitle: "Sứ mệnh của mình",
     missionDescription: "Dùng phần mềm để giải quyết vấn đề thật, với code vẫn gọn và nhanh khi sản phẩm lớn dần.",
     approachTitle: "Cách mình làm việc", 
