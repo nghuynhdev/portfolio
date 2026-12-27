@@ -13,6 +13,11 @@ export default function Hero() {
     { name: "Node.js" },
     { name: "NestJS" },
     { name: "TypeScript" },
+    { name: "Puppeteer" },
+    { name: "Playwright" },
+    { name: "Browser Extensions" },
+    { name: "Chatbots" },
+    { name: "Docker" },
   ]
 
   const contactInfo = [

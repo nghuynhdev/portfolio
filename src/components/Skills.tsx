@@ -9,7 +9,7 @@ export default function Skills() {
     { title: t.skills.frontend, skills: ["React.js", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS", "HTML/CSS"] },
     { title: t.skills.backend, skills: ["Node.js", "NestJS", "GraphQL", "RESTful APIs", "Socket.IO", "Laravel", "PHP"] },
     { title: t.skills.database, skills: ["PostgreSQL", "MySQL", "MongoDB", "Redis", "Prisma", "Docker", "Kubernetes (KEDA)", "AWS S3"] },
-    { title: t.skills.mobile, skills: ["React Native", "Puppeteer", "Chatbots", "Browser Extensions", "Testing", "Agile/Scrum"] },
+    { title: t.skills.mobile, skills: ["React Native", "Puppeteer", "Playwright", "Chatbots", "Browser Extensions", "Testing", "Agile/Scrum"] },
   ]
 
   return (

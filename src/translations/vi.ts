@@ -14,7 +14,7 @@ export const vi = {
   hero: {
     name: "Nguyễn Huỳnh",
     title: "Lập trình viên Full-stack Senior",
-    description: "Mình cung cấp giải pháp và xây dựng tool theo yêu cầu khách hàng.\n5 năm kinh nghiệm với React.js, Next.js, Node.js và NestJS.\nMình cũng viết blog chia sẻ kiến thức lập trình, đặc biệt là AI.",
+    description: "Mình cung cấp giải pháp và xây dựng tool theo yêu cầu khách hàng.\n5 năm kinh nghiệm: web app, browser extension, chatbot, tool tự động hóa.\nMình cũng viết blog chia sẻ kiến thức lập trình, đặc biệt là AI.",
     email: "nghuynh.dev@gmail.com",
     location: "Thành phố Hồ Chí Minh, Việt Nam",
     ctaContact: "Liên hệ với mình",
@@ -63,7 +63,7 @@ export const vi = {
     frontend: "Công nghệ Frontend",
     backend: "Công nghệ Backend",
     database: "Cơ sở dữ liệu & Công cụ",
-    mobile: "Mobile & Khác",
+    mobile: "Automation, Mobile & Khác",
     coreStrengths: "Điểm mạnh cốt lõi",
     performance: {
       title: "Tối ưu hóa hiệu suất",
@@ -131,7 +131,7 @@ export const vi = {
     },
     availability: {
       title: "Hiện đang sẵn sàng",
-      description: "Nhận việc toàn thời gian, dự án freelance và tư vấn, chủ yếu về React.js, Next.js, Node.js và NestJS."
+      description: "Nhận việc toàn thời gian, dự án freelance, tư vấn và làm tool theo yêu cầu: web app, browser extension, chatbot, tự động hóa."
     },
     footer: "<b>© 2026</b> Website được thiết kế và phát triển bởi <b>Huynh.</b>"
   },
@@ -143,7 +143,7 @@ export const vi = {
     title: "Tổng quan", 
     subtitle: "Giới thiệu ngắn về mình và cách mình làm việc",
     aboutTitle: "Về mình",
-    aboutDescription: "Mình là Nguyễn Huỳnh (Huynh Nguyen), lập trình viên full stack senior. Mình chuyên cung cấp giải pháp cho khách hàng và xây dựng tool theo yêu cầu, từ giao diện tới API và hạ tầng phía sau. Song song đó, mình viết blog chia sẻ kiến thức lập trình, đặc biệt là AI.",
+    aboutDescription: "Mình là Nguyễn Huỳnh (Huynh Nguyen), lập trình viên full stack senior. Mình chuyên cung cấp giải pháp cho khách hàng và xây dựng tool theo yêu cầu: web app, browser extension, chatbot, tool tự động hóa. Mình chọn công nghệ theo bài toán, lo từ giao diện tới API và hạ tầng phía sau. Song song đó, mình viết blog chia sẻ kiến thức lập trình, đặc biệt là AI.",
     missionTitle: "Sứ mệnh của mình",
     missionDescription: "Dùng phần mềm để giải quyết vấn đề thật, với code vẫn gọn và nhanh khi sản phẩm lớn dần.",
     approachTitle: "Cách mình làm việc", 

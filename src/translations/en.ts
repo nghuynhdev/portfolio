@@ -14,7 +14,7 @@ export const en = {
   hero: {
     name: "Nguyen Huynh",
     title: "Senior Full-stack Developer",
-    description: "I deliver software solutions and build custom tools for clients.\n5 years of experience with React.js, Next.js, Node.js and NestJS.\nI also write a blog about programming, especially AI.",
+    description: "I deliver software solutions and build custom tools for clients.\n5 years of experience: web apps, browser extensions, chatbots, automation.\nI also write a blog about programming, especially AI.",
     email: "nghuynh.dev@gmail.com",
     location: "Ho Chi Minh, Vietnam",
     ctaContact: "Get in touch",
@@ -63,7 +63,7 @@ export const en = {
     frontend: "Frontend Technologies",
     backend: "Backend Technologies",
     database: "Databases & Tools",
-    mobile: "Mobile & Others",
+    mobile: "Automation, Mobile & Others",
     coreStrengths: "Core Strengths",
     performance: {
       title: "Performance Optimization",
@@ -131,7 +131,7 @@ export const en = {
     },
     availability: {
       title: "Currently Available",
-      description: "Open to full-time roles, freelance projects and consulting, mostly React.js, Next.js, Node.js and NestJS work."
+      description: "Open to full-time roles, freelance projects, consulting and custom tools: web apps, browser extensions, chatbots and automation."
     },
     footer: "<b>© 2026</b> Website designed and developed by <b>Huynh.</b>"
   },
@@ -143,7 +143,7 @@ export const en = {
     title: "Overview",
     subtitle: "A short introduction to who I am and how I work",
     aboutTitle: "About Me",
-    aboutDescription: "I'm Nguyễn Huỳnh, also written Nguyen Huynh or Huynh Nguyen, a senior full stack developer. I deliver solutions for clients and build custom tools to their requirements, from the interface down to the APIs and infrastructure. Alongside that, I write a blog to share what I know about programming, especially AI.",
+    aboutDescription: "I'm Nguyễn Huỳnh, also written Nguyen Huynh or Huynh Nguyen, a senior full stack developer. I deliver solutions for clients and build custom tools to their requirements: web apps, browser extensions, chatbots and automation. I pick the technology to fit the problem and handle everything from the interface down to the APIs and infrastructure. Alongside that, I write a blog to share what I know about programming, especially AI.",
     missionTitle: "My Mission",
     missionDescription: "To solve real problems with software, using code that stays clean and fast as the product grows.",
     approachTitle: "My Approach",
